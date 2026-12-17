@@ -1,470 +1,355 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProofCard from '../components/ProofCard.astro';
 import { SITE } from '../config/site';
 
-const strengths = [
+const selectedWork = [
   {
-    number: '01',
-    title: 'Problem Framing & Business Analysis',
-    problem:
-      'An idea, market question, or internal bottleneck feels important, but the options, assumptions, and trade-offs are still tangled together.',
-    outcome:
-      'A structured diagnosis separating known facts from assumptions, clear options with trade-offs, and a decision-ready recommendation.',
-    proofLabel: 'See Boss Kanin Case Study ↗',
-    proofHref: SITE.links.bossKanin,
+    index: '01',
+    badge: 'Simulated Startup',
+    badgeTone: 'green',
+    title: 'Boss Kanin',
+    summary:
+      'A simulated CPG venture testing early-stage GTM thinking, unit economics, offer design, and operations structure before spending capital.',
+    skills: ['Market reasoning', 'Business model logic', 'Operations structure', 'Decision memos'],
+    href: SITE.links.bossKanin,
+    ctaLabel: 'Explore the case study',
     external: true,
+    trackLabel: 'featured_boss_kanin',
   },
   {
-    number: '02',
-    title: 'Cross-Functional Project Ownership',
-    problem:
-      'Important initiatives stall because they cross research, content, design, vendors, or operations—and nobody owns the end-to-end thread.',
-    outcome:
-      'Defined scope, clear milestones, dependency tracking, review gates, and steady follow-through from rough brief to shipped output.',
-    proofLabel: 'See How I Made This Website →',
-    proofHref: '/how-i-made-this-website',
+    index: '02',
+    badge: 'Self-Directed Build',
+    badgeTone: 'charcoal',
+    title: 'How I Made This Website',
+    summary:
+      'How I scoped, vibe-coded, and shipped this static Astro site from five spec docs, using AI with strict human review gates instead of a paid website builder.',
+    skills: ['Product scoping', 'Context curation', 'AI workflow design', 'QA & trade-offs'],
+    href: '/how-i-made-this-website',
+    ctaLabel: 'Learn about the process',
     external: false,
-  },
-  {
-    number: '03',
-    title: 'Operations, Hiring & Workflow Design',
-    problem:
-      'Recurring work—hiring pipelines, onboarding, coordination, or reporting—still depends on ad-hoc messages and founder memory.',
-    outcome:
-      'Lightweight, workable processes with clear owners, review points, and practical tools that reduce coordination drag without adding bureaucracy.',
-    proofLabel: 'See How I Work →',
-    proofHref: '/how-i-work',
-    external: false,
-  },
-  {
-    number: '04',
-    title: 'Structured Documentation & Handoff',
-    problem:
-      'Decisions get lost in chat threads, context has to be re-explained, and work breaks the moment it changes hands.',
-    outcome:
-      'Clean written briefs, decision logs, flexible SOPs, and documented handoffs that any teammate or specialist can pick up cleanly.',
-    proofLabel: 'See Operating Method →',
-    proofHref: '/how-i-work#definition-of-done',
-    external: false,
+    trackLabel: 'featured_website_build',
   },
 ];
 
-const loopStages = [
-  { step: '01', name: 'Diagnose', desc: 'Clarify the real problem, constraints, and what success looks like before acting.' },
-  { step: '02', name: 'Structure', desc: 'Turn incomplete context into scope, priorities, review gates, and a workable sequence.' },
-  { step: '03', name: 'Build', desc: 'Execute the research, memo, workflow, or coordinated asset with steady momentum.' },
-  { step: '04', name: 'Review', desc: 'Check facts, edge cases, trade-offs, and alignment against the original goal.' },
-  { step: '05', name: 'Improve', desc: 'Tighten what is unclear, cut unnecessary complexity, and resolve weak spots.' },
-  { step: '06', name: 'Document', desc: 'Leave behind clean notes, decisions, and a repeatable handoff—not tribal knowledge.' },
+const deepDives = [
+  {
+    title: 'How I Work',
+    desc: 'Async-first rhythm, cross-functional strengths, and working boundaries.',
+    cta: 'See operating manual',
+    href: '/how-i-work',
+    external: false,
+    trackLabel: 'deep_dive_how_i_work',
+  },
+  {
+    title: 'Becoming AI-Native',
+    desc: 'Where AI tools fly in my workflow, and where human review takes over.',
+    cta: 'See AI workflow',
+    href: '/how-i-work#ai-review',
+    external: false,
+    trackLabel: 'deep_dive_ai_workflow',
+  },
+  {
+    title: 'What is a Founder’s Associate?',
+    desc: 'How to evaluate if you need one, when to hire one, and when to wait.',
+    cta: 'Read the essay',
+    href: '/what-is-a-founders-associate',
+    external: false,
+    trackLabel: 'deep_dive_fa_essay',
+  },
+  {
+    title: 'Essays and Playbooks',
+    desc: 'Thoughts and practical notes on early-stage ops, future of work, flexible SOPs, and startup problem-solving.',
+    cta: 'Browse writing',
+    href: SITE.links.substack,
+    external: true,
+    trackLabel: 'deep_dive_substack',
+  },
 ];
 
 const faqs = [
   {
-    q: 'How is a Founder’s Associate different from a Virtual Assistant or a Chief of Staff?',
-    a: 'A Virtual Assistant typically executes well-defined recurring tasks from explicit instructions. A Chief of Staff is usually a senior executive partner at a larger stage. A Founder’s Associate sits in the middle for early-stage teams: taking bounded, ambiguous, cross-functional projects that require business judgment, research, coordination, and structure—while keeping consequential decisions in the founder’s hands.',
+    q: 'What are some of the things you can own day to day?',
+    a: 'Scoped outcomes, not a random task queue: building and overseeing AI-assisted workflows, fixing broken ops handoffs, running hiring pipelines, testing pricing or market questions, and moving stalled cross-functional projects across the finish line.',
+    linkLabel: 'More in How I Work →',
+    linkHref: '/how-i-work',
   },
   {
-    q: 'What kind of scope works best?',
-    a: 'Bounded ownership with clear outcomes: market or feasibility research, cross-functional project coordination, hiring workflow setup, operational documentation, or turning an unstructured founder initiative into a working system. I do not take on unbounded 24/7 administration, cheap hourly task queues, or licensed specialist work such as legal or formal accounting.',
+    q: 'Founder’s Associate vs. Chief of Staff vs. EA?',
+    a: 'An EA protects your calendar and inbox. A Chief of Staff aligns an existing leadership team. A Founder’s Associate scales you early on by getting stuck into messy half-jobs and finishing them.',
+    linkLabel: 'More in What is a Founder’s Associate →',
+    linkHref: '/what-is-a-founders-associate',
   },
   {
-    q: 'How do you use AI in your work—and where do you draw the line?',
-    a: 'I use AI to accelerate research synthesis, drafting, workflow exploration, and lightweight prototyping. I never treat raw model output as finished work. Problem framing, source verification, trade-off judgment, privacy hygiene, and final review always remain human responsibilities.',
+    q: 'How do you use AI without producing slop?',
+    a: 'AI compresses my research, first drafts, and lightweight builds. Problem framing, source checks, human nuance, and final accountability stay with me.',
+    linkLabel: 'More in Becoming AI-Native →',
+    linkHref: '/how-i-work#ai-review',
   },
   {
-    q: 'How can we test fit without a heavy commitment?',
-    a: 'Start by inspecting the work on this site—especially the Boss Kanin case study and how this portfolio was scoped and built. If the thinking aligns with what you need, use the short contact form to share what you are working on. We can start with a low-pressure conversation or a clearly bounded initial project.',
+    q: 'What’s the best way to collaborate with you?',
+    a: 'I work best in a fully remote, async-first setup, paired with defined timezone overlap hours whenever a live call beats a long thread.',
+    linkLabel: 'More in How I Work →',
+    linkHref: '/how-i-work',
   },
 ];
 ---
 
 <BaseLayout>
-  <!-- 1. HERO -->
+  <!-- 01. HERO (ABOVE THE FOLD) -->
   <section class="section hero">
     <div class="container hero__grid">
       <div class="hero__content">
-        <p class="eyebrow">
-          <span class="eyebrow__rule" aria-hidden="true"></span>
-          Founder’s Associate · Founder-Side Generalist
-        </p>
-        <h1 class="hero__title">
-          Turning ambiguous founder work into framed decisions, coordinated execution, and clean handoffs.
-        </h1>
-        <p class="hero__sub">
-          I’m <strong>Raven Garcia</strong>. I work with early-stage founders and lean teams
-          (pre-seed through Series A) to carry bounded, cross-functional initiatives across research,
-          operations, hiring, and documentation—so important work moves forward without requiring
-          constant founder oversight.
-        </p>
-
+        <div class="hero__stack">
+          <h1 class="hero__lead-line">Work on ideas worth pursuing.</h1>
+          <p class="hero__name">Raven Garcia</p>
+          <p class="hero__role mono">Founder’s Associate | Startup Generalist</p>
+        </div>
         <div class="btn-group hero__actions">
           <a
-            href="#featured-work"
+            href="#value"
             class="btn btn--primary"
             data-track="proof_link_click"
-            data-track-label="hero_inspect_work"
+            data-track-label="hero_see_how_i_work"
           >
-            Inspect Selected Work <span aria-hidden="true">↓</span>
+            See how I work <span aria-hidden="true">↓</span>
           </a>
+        </div>
+      </div>
+
+      <figure class="portrait-frame portrait-frame--hero" aria-label="Portrait placeholder">
+        <div class="portrait-frame__backdrop" aria-hidden="true"></div>
+        <div class="portrait-frame__inner">
+          <span class="badge badge--green">Portrait Slot</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02. VALUE STATEMENT (WHAT I DO) -->
+  <section class="section section--alt" id="value">
+    <div class="container value__grid">
+      <div class="value__content">
+        <h2 class="section-title">What I Do</h2>
+        <p class="value__intro">
+          Hi! I’m Raven and I’m a Founder’s Associate for early-stage founders who are building and
+          scaling new ventures. I work best with zero-to-one teams that need a hands-on,
+          high-agency generalist to own cross-functional projects and support execution across
+          operations.
+        </p>
+
+        <div class="role-note card">
           <a
-            href="/how-i-work"
-            class="btn btn--secondary"
+            href="/what-is-a-founders-associate"
+            class="role-note__link mono"
             data-track="proof_link_click"
-            data-track-label="hero_how_i_work"
+            data-track-label="value_fa_essay"
           >
-            See How I Work <span aria-hidden="true">→</span>
+            Want to learn more about the role? Read: What is a Founder’s Associate? →
           </a>
         </div>
       </div>
 
-      <aside class="dossier card" aria-label="Operator quick brief">
-        <div class="dossier__header">
-          <span class="dossier__brand">
-            <img
-              src="/logo-mark-dark.webp"
-              alt="Raven Garcia mark"
-              width="24"
-              height="24"
-              class="dossier__logo"
-              decoding="async"
-            />
-            <span class="mono dossier__id">DOSSIER // V1.0</span>
-          </span>
-          <span class="badge badge--green">Proof-First</span>
+      <figure class="portrait-frame portrait-frame--mirror" aria-label="Secondary portrait placeholder">
+        <div class="portrait-frame__backdrop portrait-frame__backdrop--alt" aria-hidden="true"></div>
+        <div class="portrait-frame__inner">
+          <span class="badge">Photo Slot</span>
         </div>
-        <dl class="dossier__list">
-          <div class="dossier__row">
-            <dt class="mono">Role</dt>
-            <dd>Founder’s Associate & Founder-Side Generalist</dd>
-          </div>
-          <div class="dossier__row">
-            <dt class="mono">Best Fit</dt>
-            <dd>Pre-seed to Series A founders with cross-functional work outgrowing ad-hoc coordination</dd>
-          </div>
-          <div class="dossier__row">
-            <dt class="mono">Core Ownership</dt>
-            <dd>Problem framing, project execution, ops & hiring workflows, structured documentation</dd>
-          </div>
-          <div class="dossier__row">
-            <dt class="mono">AI Standard</dt>
-            <dd>AI-accelerated drafting & research under strict human judgment and verification</dd>
-          </div>
-        </dl>
-        <div class="dossier__footer">
-          <a
-            href={SITE.links.bossKanin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="dossier__link"
-            data-track="outbound_proof_click"
-            data-track-label="hero_dossier_boss_kanin"
-          >
-            Start with Boss Kanin Case Study (Simulated) ↗
-          </a>
-        </div>
-      </aside>
+      </figure>
     </div>
   </section>
 
-  <!-- 2. FOUNDER-RELEVANT NEED + ROLE DEFINITION -->
-  <section class="section section--alt" id="role">
-    <div class="container">
-      <div class="need-grid">
-        <div>
-          <p class="eyebrow">01 / The Gap</p>
-          <h2>Important work that outgrows informal coordination</h2>
-          <p>
-            In a lean startup, some of the highest-leverage work does not belong neatly to
-            engineering, design, or a permanent department yet. A market question needs real
-            investigation. A hiring workflow needs structure. A cross-functional launch needs
-            someone tracking dependencies, writing clear briefs, and closing loose ends.
-          </p>
-          <p>
-            Hiring a senior operations executive or a full specialist function is often premature.
-            Handing that work to a task-only assistant creates more management overhead for the
-            founder.
-          </p>
+  <!-- 03. 2-MINUTE INTRO -->
+  <section class="section" id="intro-video">
+    <div class="container container--prose">
+      <div class="video-card card">
+        <div class="video-card__top">
+          <span class="badge badge--green">2-MIN</span>
         </div>
-
-        <div class="card role-definition">
-          <p class="mono role-definition__label">What a Founder’s Associate does</p>
-          <h3>Bounded ownership, not just task execution</h3>
-          <p>
-            A Founder’s Associate takes an incomplete brief from the founder, clarifies the
-            underlying problem, gathers evidence, coordinates the moving parts, and delivers a
-            usable output—plus documentation so the team can repeat or hand off the process.
-          </p>
-          <ul class="role-definition__list">
-            <li><strong>Not a VA:</strong> focuses on judgment, synthesis, and ownership rather than inbox volume.</li>
-            <li><strong>Not a senior exec:</strong> executes closely alongside the founder without inflated title overhead.</li>
-            <li><strong>Not a software engineer:</strong> builds lightweight systems and coordinates technical work honestly.</li>
-          </ul>
-          <p class="role-definition__more">
-            <a
-              href="/what-is-a-founders-associate"
-              class="mono"
-              data-track="proof_link_click"
-              data-track-label="role_read_full_fa_guide"
-            >
-              Read the full guide: What is a Founder’s Associate? →
-            </a>
-          </p>
+        <div class="video-card__screen" aria-label="2-minute introduction video placeholder">
+          <span class="video-card__play" aria-hidden="true">▶</span>
+          <p class="mono video-card__placeholder-label">A quick hello from Raven!</p>
         </div>
+        <p class="video-card__caption">A quick hello from Raven!</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. CROSS-FUNCTIONAL STRENGTHS -->
-  <section class="section" id="strengths">
+  <!-- 04. SELECTED WORK -->
+  <section class="section section--alt" id="featured-work">
     <div class="container">
       <div class="section-header">
-        <p class="eyebrow">02 / Capabilities</p>
-        <h2>Four cross-functional areas I can own</h2>
-        <p>
-          Framed by the problems they solve and the outcomes they leave behind—each backed by
-          inspectable work rather than a generic skill list.
-        </p>
+        <h2 class="section-title">Selected Work</h2>
+        <p class="section-lead">See how I think and build</p>
       </div>
 
       <div class="grid-2">
-        {strengths.map((item) => (
-          <article class="strength-card card">
-            <div class="strength-card__top">
-              <span class="mono strength-card__num">{item.number}</span>
-              <h3>{item.title}</h3>
+        {selectedWork.map((item) => (
+          <article class="work-card card card--interactive">
+            <div class="work-card__top">
+              <span
+                class:list={[
+                  'badge',
+                  { 'badge--green': item.badgeTone === 'green' },
+                  { 'badge--charcoal': item.badgeTone === 'charcoal' },
+                ]}
+              >
+                {item.badge}
+              </span>
             </div>
-            <div class="strength-card__body">
-              <p>
-                <span class="strength-card__tag mono">Situation:</span> {item.problem}
-              </p>
-              <p>
-                <span class="strength-card__tag mono">Outcome:</span> {item.outcome}
-              </p>
+
+            <h3 class="work-card__title">{item.title}</h3>
+            <p class="work-card__summary">{item.summary}</p>
+
+            <div class="work-card__skills">
+              <span class="mono work-card__skills-label">Skills used</span>
+              <ul class="skill-tags">
+                {item.skills.map((skill) => (
+                  <li class="skill-tag mono">{skill}</li>
+                ))}
+              </ul>
             </div>
-            <a
-              href={item.proofHref}
-              target={item.external ? '_blank' : undefined}
-              rel={item.external ? 'noopener noreferrer' : undefined}
-              class="strength-card__link mono"
-              data-track={item.external ? 'outbound_proof_click' : 'proof_link_click'}
-              data-track-label={`strength_${item.number}`}
-            >
-              {item.proofLabel}
-            </a>
+
+            <div class="work-card__action">
+              <a
+                href={item.href}
+                class="btn btn--secondary"
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                data-track={item.external ? 'outbound_proof_click' : 'proof_link_click'}
+                data-track-label={item.trackLabel}
+              >
+                {item.ctaLabel} <span aria-hidden="true">{item.external ? '↗' : '→'}</span>
+              </a>
+            </div>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 4. FEATURED WORK -->
-  <section class="section section--alt" id="featured-work">
-    <div class="container">
-      <div class="section-header">
-        <p class="eyebrow">03 / Selected Work</p>
-        <h2>Inspect the reasoning, not just the headline</h2>
-        <p>
-          Every piece below is labeled honestly by what it is—simulated, self-directed, or
-          methodological—so you can judge how I frame problems, weigh trade-offs, and finish work.
-        </p>
-      </div>
-
-      <div class="grid-3">
-        <ProofCard
-          index="ARTIFACT 01"
-          label="Simulated Case"
-          labelTone="green"
-          title="Boss Kanin"
-          summary="An early-stage startup simulation built around single-serving hot-water prepped instant rice—testing customer problem, market alternatives, offer design, pricing, GTM, operating path, and risks before capital is committed."
-          demonstrates="Business logic, feasibility analysis, market reasoning, offer design, and structured founder-ready memos."
-          href={SITE.links.bossKanin}
-          ctaLabel="View Boss Kanin on Notion"
-          external={true}
-          trackLabel="featured_boss_kanin"
-        />
-
-        <ProofCard
-          index="ARTIFACT 02"
-          label="Self-Directed Build"
-          labelTone="charcoal"
-          title="How I Made This Website"
-          summary="A documented product build turning an incomplete portfolio goal into a static-first Astro site—covering PRD scope control, design guardrails, AI-assisted implementation boundaries, QA checks, and trade-offs."
-          demonstrates="Requirements writing, scope discipline, tool selection, human-in-the-loop AI review, and end-to-end project ownership."
-          href="/how-i-made-this-website"
-          ctaLabel="Read the Build Case Study"
-          external={false}
-          trackLabel="featured_website_build"
-        />
-
-        <ProofCard
-          index="ARTIFACT 03"
-          label="Operating Method"
-          labelTone="default"
-          title="How I Work"
-          summary="A practical breakdown of my six-stage operating loop, async-first collaboration rhythm, human review gates, Definition of Done, best-fit conditions, and clear working boundaries."
-          demonstrates="Low-overhead communication, repeatable execution habits, and clarity on what I do—and do not—own."
-          href="/how-i-work"
-          ctaLabel="Explore How I Work"
-          external={false}
-          trackLabel="featured_how_i_work"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. WORKING METHOD SNAPSHOT -->
-  <section class="section" id="method">
-    <div class="container">
-      <div class="section-header">
-        <p class="eyebrow">04 / Operating Loop</p>
-        <h2>How rough context becomes finished work</h2>
-        <p>
-          A consistent six-step loop keeps ambiguous work moving without forcing the founder to
-          micromanage every turn.
-        </p>
-      </div>
-
-      <ol class="loop-grid">
-        {loopStages.map((stage) => (
-          <li class="loop-step">
-            <span class="loop-step__num mono">{stage.step}</span>
-            <h3 class="loop-step__title">{stage.name}</h3>
-            <p class="loop-step__desc">{stage.desc}</p>
-          </li>
-        ))}
-      </ol>
-
-      <div class="method-cta">
-        <a
-          href="/how-i-work"
-          class="btn btn--secondary"
-          data-track="proof_link_click"
-          data-track-label="method_full_guide"
-        >
-          Read the Full Operating Guide <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. AI WORKFLOW STANDARD -->
-  <section class="section section--charcoal" id="ai-standard">
-    <div class="container">
-      <div class="section-header">
-        <p class="eyebrow">05 / AI Workflow Standard</p>
-        <h2>AI accelerates the draft. Human judgment owns the output.</h2>
-        <p>
-          I use AI tools deliberately to move faster on research and execution—never as a substitute
-          for thinking, verification, or accountability.
-        </p>
-      </div>
-
-      <div class="grid-3 ai-grid">
-        <div class="ai-card">
-          <p class="mono ai-card__label">01 // Where AI Helps</p>
-          <h3>Speed on structured exploration</h3>
-          <ul>
-            <li>Synthesizing rough notes and secondary research into first-pass briefs</li>
-            <li>Drafting variants of SOPs, checklists, and structured memos</li>
-            <li>Exploring workflow options and lightweight static prototyping</li>
-          </ul>
-        </div>
-
-        <div class="ai-card">
-          <p class="mono ai-card__label">02 // Where Human Review Occurs</p>
-          <h3>Framing, trade-offs, and QA</h3>
-          <ul>
-            <li>Defining the actual business problem and release boundaries</li>
-            <li>Checking sources, logic, tone, and fit with founder context</li>
-            <li>Reviewing every deliverable before it is shared or published</li>
-          </ul>
-        </div>
-
-        <div class="ai-card">
-          <p class="mono ai-card__label">03 // Never Trusted Automatically</p>
-          <h3>Hard guardrails</h3>
-          <ul>
-            <li>Unverified facts, market numbers, or invented citations</li>
-            <li>Consequential founder decisions, commitments, or external claims</li>
-            <li>Private data, credentials, or sensitive company context</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. VERIFIED REFERENCES NOTE (NO FABRICATED QUOTES) -->
-  <section class="section section--alt" id="references">
-    <div class="container">
-      <div class="reference-strip card">
-        <div>
-          <p class="eyebrow">06 / References & Verification</p>
-          <h2>No invented quotes or inflated metrics</h2>
-          <p>
-            Every claim on this site is tied to visible work you can inspect directly. Verified
-            references and recommendation documentation are shared on request during exploratory
-            conversations—never paraphrased or padded for marketing copy.
-          </p>
-        </div>
-        <div class="reference-strip__action">
+  <!-- 05. TESTIMONIAL -->
+  <section class="section" id="testimonial">
+    <div class="container testimonial-wrap">
+      <h2 class="section-title">From a founder I worked with</h2>
+      <div class="testimonial card">
+        <div class="testimonial__left">
+          <img
+            src="/images/testimonials/garett-thackeray.jpg"
+            alt="Garett Thackeray, Founder & CEO of AlphaWave Inc."
+            width="176"
+            height="176"
+            class="testimonial__photo"
+            loading="lazy"
+            decoding="async"
+          />
           <a
-            href="/contact"
-            class="btn btn--secondary"
-            data-track="contact_cta_click"
-            data-track-label="references_request"
+            href="https://alphawave.one"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="testimonial__logo-wrap"
+            aria-label="AlphaWave Inc."
           >
-            Request References via Contact <span aria-hidden="true">→</span>
+            <img
+              src="/images/testimonials/alphawave-logo.png"
+              alt="AlphaWave Inc. logo"
+              width="176"
+              height="42"
+              class="testimonial__logo"
+              loading="lazy"
+              decoding="async"
+            />
           </a>
         </div>
+        <div class="testimonial__body">
+          <blockquote class="testimonial__quote">
+            <p>
+              “I worked closely with Raven during a zero-to-one phase where we were operating with
+              limited resources, constant change, and a lot of under-defined problems. I had no
+              shortage of ideas, and what I needed was someone who could filter what truly mattered,
+              decide what should be acted on first, and then own the execution without needing to be
+              managed closely.
+            </p>
+            <p>
+              Raven made sense of messy situations, took full ownership, and moved work forward under
+              ambiguity. I could give her a rough direction and trust her to figure out what needed
+              to happen next. She did not just complete tasks. She carried the weight of the work
+              and made things easier for me.”
+            </p>
+          </blockquote>
+          <p class="mono testimonial__author">
+            —{' '}
+            <a href="https://www.linkedin.com/in/garett-thackeray/" target="_blank" rel="noopener noreferrer">Garett Thackeray</a>, Founder &amp; CEO of{' '}
+            <a href="https://alphawave.one" target="_blank" rel="noopener noreferrer">AlphaWave</a> Inc.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. ABOUT & FIT -->
-  <section class="section" id="about-fit">
+  <!-- 06. A DEEPER DIVE TO HOW I WORK -->
+  <section class="section section--charcoal" id="operating-rhythm">
     <div class="container">
       <div class="section-header">
-        <p class="eyebrow">07 / About & Fit</p>
-        <h2>Clear positioning, calm boundaries</h2>
-        <p>
-          I work best as a thoughtful, reliable founder-side operator for teams that value clear
-          writing, structured execution, and honest communication over performative busyness.
-        </p>
+        <h2>A deeper dive to how I work</h2>
       </div>
 
-      <div class="grid-2">
-        <div class="card fit-card fit-card--good">
-          <p class="mono fit-card__label">Strong Fit</p>
-          <h3>When we will work well together</h3>
-          <ul>
-            <li>You are an early-stage founder or lean team with cross-functional work that needs ownership.</li>
-            <li>You can share real context, delegate bounded outcomes, and review key decisions.</li>
-            <li>You prefer async-first written updates paired with focused overlap when needed.</li>
-            <li>You judge work by clarity, follow-through, and practical outcomes—not hours online.</li>
-          </ul>
-        </div>
-
-        <div class="card fit-card fit-card--boundary">
-          <p class="mono fit-card__label">Not the Right Fit</p>
-          <h3>Where I draw clear boundaries</h3>
-          <ul>
-            <li>Unbounded 24/7 personal administration or high-volume reactive inbox management.</li>
-            <li>Cheap hourly task-taking without context, priorities, or decision access.</li>
-            <li>Work requiring licensed or deep specialist credentials (legal, formal accounting, production software engineering).</li>
-            <li>Environments looking for inflated hype rather than methodical execution.</li>
-          </ul>
-        </div>
+      <div class="grid-2 dive-grid">
+        {deepDives.map((item) => (
+          <a
+            href={item.href}
+            class="dive-card"
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+            data-track={item.external ? 'outbound_proof_click' : 'proof_link_click'}
+            data-track-label={item.trackLabel}
+          >
+            <h3 class="dive-card__title">{item.title}</h3>
+            <p class="dive-card__desc">{item.desc}</p>
+            <span class="dive-card__cta mono">
+              {item.cta} <span aria-hidden="true">{item.external ? '↗' : '→'}</span>
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- 9. FAQ (4 CONCISE QUESTIONS, NATIVE ACCESSIBLE DETAILS) -->
-  <section class="section section--alt" id="faq">
+  <!-- 07. EXPLORATORY CALL CTA -->
+  <section class="section section--alt" id="explore">
+    <div class="container">
+      <div class="cta-poster card">
+        <h2 class="section-title">Let’s work on your ideas.</h2>
+        <p class="cta-poster__copy">
+          Have a problem on your plate you think I could own? Book a low-pressure call to see if
+          there’s a fit. Even if there’s no immediate alignment yet, fret not. We can still trade
+          notes and pick each other’s brains.
+        </p>
+        <div class="btn-group">
+          <a
+            href={SITE.links.calLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+            data-track="contact_cta_click"
+            data-track-label="homepage_book_exploratory_call"
+          >
+            Book an exploratory call <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="cta-poster__status mono">
+          <span class="status-dot" aria-hidden="true"></span>
+          {SITE.availability}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. FAQS (4 SHORT, SKIMMABLE QUESTIONS) -->
+  <section class="section" id="faq">
     <div class="container container--prose">
       <div class="section-header">
-        <p class="eyebrow">08 / Questions</p>
-        <h2>Four common questions, answered directly</h2>
+        <h2 class="section-title">FAQs</h2>
+        <p class="section-lead">Quick answers</p>
       </div>
 
       <div class="faq-list">
@@ -475,7 +360,14 @@ const faqs = [
               <span class="faq-item__icon mono" aria-hidden="true">+</span>
             </summary>
             <div class="faq-item__a">
-              <p>{item.a}</p>
+              <p>
+                {item.a}{' '}
+                {item.linkHref && (
+                  <a href={item.linkHref} class="mono faq-item__link">
+                    {item.linkLabel}
+                  </a>
+                )}
+              </p>
             </div>
           </details>
         ))}
@@ -483,395 +375,484 @@ const faqs = [
     </div>
   </section>
 
-  <!-- 10. FINAL CTA & CONTACT -->
-  <section class="section section--no-border final-cta" id="contact-cta">
-    <div class="container">
-      <div class="final-cta__box card">
-        <p class="eyebrow">09 / Next Step</p>
-        <h2>Have bounded, cross-functional work that needs a reliable owner?</h2>
-        <p class="final-cta__copy">
-          If the work and method above match what your team needs, send a short note with what you
-          are trying to move forward. No pressure and no sales pitch—just a direct conversation to
-          see if there is a fit.
-        </p>
-        <div class="btn-group">
-          <a
-            href="/contact"
-            class="btn btn--primary"
-            data-track="contact_cta_click"
-            data-track-label="homepage_final_contact_page"
-          >
-            Go to Contact Page <span aria-hidden="true">→</span>
-          </a>
+  <!-- 09. MORE ABOUT RAVEN -->
+  <section class="section section--alt" id="about">
+    <div class="container container--prose">
+      <h2 class="section-title">More About Raven</h2>
+      <p>
+        My foundation started on the ground floor of real operations: an accountancy degree,
+        internal auditing, running five-store hiring, tracking payroll and food costs, writing team
+        manuals people actually use, and all the unscripted, cross-functional work in between that
+        shaped my generalist nature. From there, I moved directly beside an early-stage founder to
+        own operations and special projects.
+      </p>
+      <p>
+        Coming from outside a traditional tech track gave me a practical instinct for business
+        logic, user empathy, and turning a half-formed vision into doable workflows. I zoom in, zoom
+        out, fill in blind spots, and keep things moving. I became a Founder’s Associate because I
+        wanted a role that was flexible, not boxed into one methodology or org chart. Something that
+        reflected the real, messy work of early-stage support.
+      </p>
+      <p class="about-closer">
+        If you read this and think, “I want someone like this on my side,” then maybe I already am.
+      </p>
+    </div>
+  </section>
+
+  <!-- 10. CONTACT -->
+  <section class="section section--no-border" id="contact">
+    <div class="container container--prose">
+      <div class="contact-box card">
+        <div class="contact-box__header">
+          <div>
+            <h2 class="section-title">Contact</h2>
+            <p class="section-lead contact-box__lead">Send Raven a message</p>
+          </div>
           <a
             href={SITE.links.contactForm}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn--secondary"
+            class="mono contact-box__ext"
             data-track="contact_cta_click"
-            data-track-label="homepage_final_google_form"
+            data-track-label="homepage_form_new_tab"
           >
-            Open Short Contact Form ↗
+            Open form in new tab ↗
           </a>
         </div>
-        <p class="final-cta__availability mono">{SITE.availability}</p>
+
+        <iframe
+          src={SITE.links.contactFormEmbed}
+          title="Send Raven a message"
+          class="contact-box__iframe"
+          loading="lazy"
+        >
+          Loading form… If it does not appear, open the form in a new tab.
+        </iframe>
+
+        <div class="direct-links">
+          <span class="mono direct-links__label">Direct:</span>
+          <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href={SITE.links.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a href={SITE.links.email}>Email</a>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  /* Hero */
+  /* Shared Section Titles & Leads */
+  .section-title {
+    font-size: clamp(2.15rem, 4vw, 3rem);
+    line-height: 1.1;
+    margin-bottom: var(--space-3);
+  }
+
+  .section-lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    color: var(--color-ink-muted);
+    line-height: 1.35;
+    margin-top: 0;
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-box__lead {
+    margin-bottom: 0;
+  }
+
+  /* 01. Hero */
   .hero {
-    padding-block: clamp(3rem, 7vw, 5.5rem);
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
   }
 
   .hero__grid {
     display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: clamp(2rem, 4vw, 3.5rem);
-    align-items: start;
-  }
-
-  .eyebrow__rule {
-    display: inline-block;
-    width: 1.75rem;
-    height: 1.5px;
-    background-color: var(--color-accent);
-  }
-
-  .hero__title {
-    margin-bottom: var(--space-5);
-  }
-
-  .hero__sub {
-    font-size: var(--text-lg);
-    color: var(--color-ink-soft);
-    max-width: 39rem;
-    margin-bottom: var(--space-8);
-  }
-
-  .hero__sub strong {
-    color: var(--color-ink);
-    font-weight: 600;
-  }
-
-  /* Operator Dossier Card */
-  .dossier {
-    box-shadow: var(--shadow-brutal);
-    padding: var(--space-6);
-    background-color: var(--color-surface);
-  }
-
-  .dossier__header {
-    display: flex;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
     align-items: center;
-    justify-content: space-between;
-    padding-bottom: var(--space-4);
-    margin-bottom: var(--space-4);
-    border-bottom: 1.5px solid var(--color-ink);
   }
 
-  .dossier__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .dossier__logo {
-    width: 1.45rem;
-    height: 1.45rem;
-    object-fit: contain;
-    display: block;
-  }
-
-  .dossier__id {
-    font-size: 0.74rem;
-    letter-spacing: 0.08em;
-    color: var(--color-ink-muted);
-  }
-
-  .dossier__list {
-    margin: 0;
-  }
-
-  .dossier__row {
-    padding-block: var(--space-3);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .dossier__row:last-child {
-    border-bottom: none;
-  }
-
-  .dossier__row dt {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-accent);
-    margin-bottom: 0.2rem;
-  }
-
-  .dossier__row dd {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--color-ink);
-    line-height: 1.45;
-  }
-
-  .dossier__footer {
-    margin-top: var(--space-4);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .dossier__link {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--color-accent);
-    text-decoration: none;
-  }
-
-  .dossier__link:hover {
-    text-decoration: underline;
-    color: var(--color-ink);
-  }
-
-  /* Founder-relevant Need */
-  .need-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: clamp(2rem, 4vw, 3.5rem);
-    align-items: start;
-  }
-
-  .role-definition {
-    background-color: var(--color-surface);
-    box-shadow: var(--shadow-brutal);
-  }
-
-  .role-definition__label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-accent);
-    margin-bottom: var(--space-2);
-  }
-
-  .role-definition__list {
-    margin-top: var(--space-4);
-    margin-bottom: 0;
-    padding-left: 1.15rem;
-  }
-
-  .role-definition__list li {
-    font-size: var(--text-sm);
-  }
-
-  .role-definition__list strong {
-    color: var(--color-ink);
-  }
-
-  .role-definition__more {
-    margin-top: var(--space-5);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border);
-    margin-bottom: 0;
-  }
-
-  .role-definition__more a {
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--color-accent);
-    text-decoration: none;
-  }
-
-  .role-definition__more a:hover {
-    text-decoration: underline;
-    color: var(--color-ink);
-  }
-
-  /* Strengths */
-  .strength-card {
+  .hero__stack {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+    margin-bottom: var(--space-8);
   }
 
-  .strength-card__top {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-3);
-    padding-bottom: var(--space-3);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .strength-card__num {
-    font-size: var(--text-xs);
-    color: var(--color-accent);
+  .hero__lead-line {
+    font-family: var(--font-display);
     font-weight: 500;
-  }
-
-  .strength-card__top h3 {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    color: var(--color-ink);
+    line-height: 1.04;
+    letter-spacing: -0.026em;
     margin: 0;
   }
 
-  .strength-card__body p {
-    font-size: var(--text-sm);
-  }
-
-  .strength-card__tag {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-ink);
+  .hero__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
     font-weight: 500;
-  }
-
-  .strength-card__link {
-    margin-top: auto;
-    font-size: 0.8rem;
-    font-weight: 500;
-    text-decoration: none;
     color: var(--color-accent);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0;
   }
 
-  .strength-card__link:hover {
-    text-decoration: underline;
-    color: var(--color-ink);
+  .hero__role {
+    font-size: var(--text-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    margin: 0;
   }
 
-  /* Operating Loop */
-  .loop-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-    list-style: none;
+  /* Portrait Placeholder Frames (Editorial Cutout + Shape) */
+  .portrait-frame {
+    position: relative;
+    margin: 0;
     padding: 0;
-    margin: 0 0 var(--space-8);
   }
 
-  .loop-step {
+  .portrait-frame__backdrop {
+    position: absolute;
+    inset: 14px -10px -10px 14px;
+    background-color: var(--color-accent-tint);
+    border: 1.5px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    z-index: 0;
+  }
+
+  .portrait-frame__backdrop--alt {
+    background-color: var(--color-surface-tint);
+    border-color: var(--color-ink);
+  }
+
+  .portrait-frame__inner {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    text-align: center;
+    padding: var(--space-6);
     background-color: var(--color-surface);
     border: 1.5px solid var(--color-ink);
-    border-radius: var(--radius-sm);
-    padding: var(--space-5);
-    margin: 0;
-  }
-
-  .loop-step__num {
-    display: inline-block;
-    font-size: 0.72rem;
-    color: var(--color-accent);
-    background-color: var(--color-accent-tint);
-    border: 1px solid var(--color-accent-border);
-    padding: 0.12rem 0.45rem;
-    border-radius: var(--radius-sm);
-    margin-bottom: var(--space-3);
-  }
-
-  .loop-step__title {
-    font-size: 1.25rem;
-    margin-bottom: var(--space-2);
-  }
-
-  .loop-step__desc {
-    font-size: var(--text-sm);
-    margin: 0;
-  }
-
-  .method-cta {
-    display: flex;
-    justify-content: flex-start;
-  }
-
-  /* AI Standard (Charcoal) */
-  .ai-card {
-    background-color: rgba(244, 240, 230, 0.04);
-    border: 1px solid rgba(244, 240, 230, 0.2);
     border-radius: var(--radius-md);
-    padding: var(--space-6);
-  }
-
-  .ai-card__label {
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent-tint);
-    margin-bottom: var(--space-3);
-  }
-
-  .ai-card h3 {
-    margin-bottom: var(--space-4);
-  }
-
-  .ai-card ul {
-    margin: 0;
-    padding-left: 1.1rem;
-  }
-
-  .ai-card li {
-    font-size: var(--text-sm);
-    margin-bottom: var(--space-3);
-  }
-
-  .ai-card li:last-child {
-    margin-bottom: 0;
-  }
-
-  /* References Strip */
-  .reference-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-8);
-    padding: var(--space-8);
     box-shadow: var(--shadow-brutal);
   }
 
-  .reference-strip p:last-child {
-    max-width: 42rem;
+  .portrait-frame__caption {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+    margin: 0;
+    line-height: 1.5;
   }
 
-  .reference-strip__action {
-    flex-shrink: 0;
+  /* 02. Value Statement */
+  .value__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
   }
 
-  /* Fit Cards */
-  .fit-card__label {
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: var(--space-2);
+  .role-note {
+    margin-top: var(--space-6);
+    padding: var(--space-5) var(--space-6);
+    border-left: 4px solid var(--color-accent);
+    box-shadow: var(--shadow-brutal-sm);
   }
 
-  .fit-card--good {
-    border-top: 4px solid var(--color-accent);
+  .role-note__text {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-4);
   }
 
-  .fit-card--good .fit-card__label {
-    color: var(--color-accent);
+  .role-note__text strong {
+    color: var(--color-ink);
   }
 
-  .fit-card--boundary {
-    border-top: 4px solid var(--color-ink-muted);
+  .role-note__link {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
   }
 
-  .fit-card--boundary .fit-card__label {
+  .role-note__link:hover {
+    text-decoration: underline;
+  }
+
+  /* 03. 2-Min Intro Video */
+  .video-card {
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .video-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: var(--space-4);
+  }
+
+  .video-card__screen {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    background-color: var(--color-charcoal);
+    color: var(--color-charcoal-ink);
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-4);
+  }
+
+  .video-card__play {
+    width: 3.5rem;
+    height: 3.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: #f8f7f3;
+    border: 1.5px solid var(--color-paper);
+    font-size: 1.1rem;
+    padding-left: 3px;
+  }
+
+  .video-card__placeholder-label {
+    font-size: 0.78rem;
+    color: var(--color-charcoal-muted);
+    margin: 0;
+  }
+
+  .video-card__caption {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  /* 04. Selected Work */
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-6);
+  }
+
+  .work-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .work-card__index {
+    font-size: var(--text-xs);
     color: var(--color-ink-muted);
   }
 
-  .fit-card ul {
-    margin-bottom: 0;
-  }
-
-  .fit-card li {
-    font-size: var(--text-sm);
+  .work-card__title {
+    font-size: 1.6rem;
     margin-bottom: var(--space-3);
   }
 
-  /* FAQ */
+  .work-card__summary {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-5);
+  }
+
+  .work-card__skills {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    margin-bottom: var(--space-5);
+  }
+
+  .work-card__skills-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .skill-tag {
+    font-size: 0.73rem;
+    padding: 0.2rem 0.5rem;
+    background-color: var(--color-surface-tint);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink-soft);
+    margin: 0;
+  }
+
+  .work-card__action {
+    display: flex;
+  }
+
+  /* 05. Testimonial */
+  .testimonial-wrap {
+    max-width: 60rem;
+  }
+
+  .testimonial {
+    display: grid;
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(2rem, 4vw, 3rem);
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .testimonial__left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    padding-right: clamp(1.25rem, 3vw, 2.25rem);
+    border-right: 1px solid var(--color-border);
+  }
+
+  .testimonial__photo {
+    width: 11rem;
+    height: 11rem;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 50%;
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-brutal-sm);
+    flex-shrink: 0;
+  }
+
+  .testimonial__logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+
+  .testimonial__logo {
+    height: 2.5rem;
+    width: auto;
+    max-width: 11rem;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+
+  .testimonial__quote {
+    margin: 0 0 var(--space-5);
+  }
+
+  .testimonial__quote p {
+    font-family: var(--font-display);
+    font-size: clamp(1.12rem, 1.9vw, 1.32rem);
+    line-height: 1.5;
+    color: var(--color-ink);
+    margin-bottom: var(--space-4);
+  }
+
+  .testimonial__quote p:last-child {
+    margin-bottom: 0;
+  }
+
+  .testimonial__author {
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  /* 06. A deeper dive to how I work (Charcoal) */
+  .dive-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-6);
+    background-color: rgba(244, 240, 230, 0.04);
+    border: 1px solid rgba(244, 240, 230, 0.22);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .dive-card:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--color-accent-tint);
+    background-color: rgba(244, 240, 230, 0.08);
+  }
+
+  .dive-card__title {
+    color: var(--color-charcoal-ink);
+    margin-bottom: var(--space-2);
+  }
+
+  .dive-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-charcoal-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  .dive-card__cta {
+    margin-top: auto;
+    font-size: 0.78rem;
+    color: var(--color-accent-tint);
+  }
+
+  /* 07. Exploratory Call CTA */
+  .cta-poster {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-left: 6px solid var(--color-accent);
+    box-shadow: var(--shadow-brutal-lg);
+  }
+
+  .cta-poster__copy {
+    font-size: var(--text-lg);
+    max-width: 40rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .cta-poster__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    margin-bottom: 0;
+    font-size: 0.76rem;
+    color: var(--color-ink-muted);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  /* 08. FAQs */
   .faq-list {
     display: flex;
     flex-direction: column;
@@ -914,54 +895,108 @@ const faqs = [
   }
 
   .faq-item__a {
-    padding: 0 var(--space-6) var(--space-5);
+    padding: var(--space-4) var(--space-6) var(--space-5);
     border-top: 1px solid var(--color-border);
-    padding-top: var(--space-4);
   }
 
   .faq-item__a p {
     font-size: var(--text-sm);
   }
 
-  /* Final CTA */
-  .final-cta__box {
-    padding: clamp(2rem, 5vw, 3.5rem);
-    background-color: var(--color-surface);
-    box-shadow: var(--shadow-brutal-lg);
-    border-left: 6px solid var(--color-accent);
+  .faq-item__link {
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 
-  .final-cta__copy {
-    font-size: var(--text-lg);
-    max-width: 42rem;
-    margin-bottom: var(--space-6);
-  }
-
-  .final-cta__availability {
+  /* 09. More About Raven */
+  .about-closer {
     margin-top: var(--space-6);
-    font-size: 0.76rem;
+    padding-left: var(--space-5);
+    border-left: 3px solid var(--color-accent);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    color: var(--color-ink);
+    line-height: 1.35;
+  }
+
+  /* 10. Contact */
+  .contact-box {
+    position: relative;
+    z-index: 0;
+    box-shadow: var(--shadow-brutal);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .contact-box__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-5);
+  }
+
+  .contact-box__header h2 {
+    margin-bottom: 0;
+  }
+
+  .contact-box__ext {
+    font-size: 0.78rem;
+    text-decoration: none;
+  }
+
+  .contact-box__ext:hover {
+    text-decoration: underline;
+  }
+
+  .contact-box__iframe {
+    width: 100%;
+    min-height: 520px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-paper);
+  }
+
+  .direct-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+  }
+
+  .direct-links__label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--color-ink-muted);
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 900px) {
     .hero__grid,
-    .need-grid {
+    .value__grid {
       grid-template-columns: 1fr;
     }
 
-    .loop-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .reference-strip {
-      flex-direction: column;
-      align-items: flex-start;
+    .portrait-frame {
+      max-width: 22rem;
     }
   }
 
-  @media (max-width: 600px) {
-    .loop-grid {
+  @media (max-width: 760px) {
+    .testimonial {
       grid-template-columns: 1fr;
+    }
+
+    .testimonial__left {
+      padding-right: 0;
+      padding-bottom: var(--space-5);
+      border-right: none;
+      border-bottom: 1px solid var(--color-border);
     }
   }
 </style>

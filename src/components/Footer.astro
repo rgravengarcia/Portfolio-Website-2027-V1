@@ -25,10 +25,6 @@ const currentYear = new Date().getFullYear();
             <p class="site-footer__role">{SITE.tagline}</p>
           </div>
         </div>
-        <p class="site-footer__summary">
-          Taking bounded, ambiguous, cross-functional founder work from incomplete context to
-          framed decisions, coordinated execution, and documented handoffs.
-        </p>
         <p class="site-footer__status">
           <span class="status-dot" aria-hidden="true"></span>
           {SITE.availability}
@@ -70,23 +66,12 @@ const currentYear = new Date().getFullYear();
           <li>
             <a href="/how-i-work">How I Work</a>
           </li>
-          <li>
-            <a
-              href={SITE.links.contactForm}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="contact_cta_click"
-              data-track-label="footer_contact_form"
-            >
-              Contact Form (Google Forms) ↗
-            </a>
-          </li>
         </ul>
       </div>
     </div>
 
     <div class="site-footer__bottom">
-      <p>© {currentYear} {SITE.name}. Built static-first with Astro.</p>
+      <p>© {currentYear} {SITE.name}</p>
       <p class="mono">ravengarcia.me</p>
     </div>
   </div>
