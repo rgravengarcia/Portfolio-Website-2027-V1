@@ -1,0 +1,122 @@
+---
+import { SITE } from '../config/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+}
+
+const {
+  title = SITE.defaultTitle,
+  description = SITE.defaultDescription,
+  image = SITE.ogImage,
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, SITE.url).toString();
+const ogImageURL = new URL(image, SITE.url).toString();
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const isGtm = Boolean(gaMeasurementId && gaMeasurementId.startsWith('GTM-'));
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonicalURL,
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.name,
+    jobTitle: SITE.role,
+    description: SITE.defaultDescription,
+    url: SITE.url,
+  },
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<meta name="google-site-verification" content="rK7sRDn5ARZdqmn-nsoEO8P_lcwQMlR-0ydRIVzFHU4" />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{noindex ? (
+  <meta name="robots" content="noindex, nofollow" />
+) : (
+  <meta name="robots" content="index, follow" />
+)}
+
+<!-- Favicon & App Icons -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#F4F0E6" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={ogImageURL} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageURL} />
+
+<!-- Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+<!-- Typography: Newsreader (editorial display), Plus Jakarta Sans (body), IBM Plex Mono (metadata) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+
+{gaMeasurementId && (
+  <>
+    <script
+      async
+      src={
+        isGtm
+          ? `https://www.googletagmanager.com/gtm.js?id=${gaMeasurementId}`
+          : `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`
+      }
+    ></script>
+    <script is:inline define:vars={{ gaMeasurementId, isGtm }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      if (isGtm) {
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      } else {
+        gtag('config', gaMeasurementId, { anonymize_ip: true });
+      }
+
+      document.addEventListener('click', function (event) {
+        const target = event.target.closest('[data-track]');
+        if (!target) return;
+        const eventName = target.getAttribute('data-track');
+        const label = target.getAttribute('data-track-label') || target.textContent.trim();
+        const linkUrl = target.getAttribute('href') || '';
+        if (isGtm) {
+          window.dataLayer.push({ event: eventName, event_label: label, link_url: linkUrl });
+        } else {
+          gtag('event', eventName, { event_label: label, link_url: linkUrl });
+        }
+      });
+    </script>
+  </>
+)}

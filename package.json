@@ -1,0 +1,21 @@
+{
+  "name": "ravengarcia-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Raven Garcia — Founder's Associate & Founder-Side Generalist portfolio website",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.2"
+  }
+}

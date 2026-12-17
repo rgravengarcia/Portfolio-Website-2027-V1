@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact — Raven Garcia"
+  description="Start a low-pressure conversation with Raven Garcia about Founder’s Associate roles or bounded founder-side engagements."
+>
+  <section class="section page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact // Low-Pressure Next Step</p>
+      <h1 class="page-hero__title">Start a conversation</h1>
+      <p class="page-hero__deck">
+        If you are an early-stage founder or lean team with bounded, cross-functional work that
+        needs a reliable owner—or if you are hiring for a Founder’s Associate role—use the short
+        form below to share a few lines of context.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--no-border">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <div class="card contact-card">
+          <p class="mono contact-card__label">Helpful context to include</p>
+          <h2>Keep it short and practical</h2>
+          <ul>
+            <li>What you are building and what stage your team is at.</li>
+            <li>The specific problem, project, or role you are thinking about.</li>
+            <li>Whether you prefer an async reply or a short exploratory call.</li>
+          </ul>
+
+          <div class="contact-fallback">
+            <p class="mono contact-fallback__label">Prefer opening the form directly?</p>
+            <p>
+              If the embedded form does not load cleanly on your browser or mobile device, open the
+              hosted Google Form directly in a new tab.
+            </p>
+            <a
+              href={SITE.links.contactForm}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+              data-track="contact_cta_click"
+              data-track-label="contact_page_direct_google_form"
+            >
+              Open Contact Form in New Tab ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="card card--flat privacy-note">
+          <p class="mono privacy-note__label">Privacy & data note</p>
+          <p>
+            Submissions are handled via Google Forms and used only to respond to your inquiry.
+            Please avoid sending confidential credentials or sensitive personal data through the
+            initial form.
+          </p>
+          <p class="mono privacy-note__status">{SITE.availability}</p>
+        </div>
+      </div>
+
+      <div class="contact-embed card">
+        <div class="contact-embed__bar">
+          <span class="mono">GOOGLE FORMS // DIRECT INQUIRY</span>
+          <a
+            href={SITE.links.contactForm}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mono contact-embed__ext"
+            data-track="contact_cta_click"
+            data-track-label="contact_embed_header_open"
+          >
+            Open standalone ↗
+          </a>
+        </div>
+        <iframe
+          src={SITE.links.contactFormEmbed}
+          title="Raven Garcia Contact Form"
+          class="contact-embed__iframe"
+          loading="lazy"
+        >
+          Loading contact form… If it does not appear, please use the direct link to open the form.
+        </iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--color-paper-alt);
+  }
+
+  .page-hero__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .page-hero__deck {
+    font-size: var(--text-lg);
+    max-width: 44rem;
+    color: var(--color-ink-soft);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.25fr;
+    gap: clamp(2rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .contact-card {
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .contact-card__label,
+  .contact-fallback__label,
+  .privacy-note__label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-2);
+  }
+
+  .contact-card ul {
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-card li {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+  }
+
+  .contact-fallback {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .contact-fallback p {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-4);
+  }
+
+  .privacy-note p {
+    font-size: var(--text-sm);
+  }
+
+  .privacy-note__status {
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.74rem;
+    color: var(--color-ink-muted);
+  }
+
+  .contact-embed {
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-brutal);
+    background-color: var(--color-surface);
+  }
+
+  .contact-embed__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    background-color: var(--color-charcoal);
+    color: var(--color-charcoal-ink);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    border-bottom: 1.5px solid var(--color-ink);
+  }
+
+  .contact-embed__ext {
+    color: var(--color-accent-tint);
+    text-decoration: none;
+    font-size: 0.72rem;
+  }
+
+  .contact-embed__ext:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  .contact-embed__iframe {
+    display: block;
+    width: 100%;
+    min-height: 720px;
+    border: 0;
+    background-color: #ffffff;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-embed__iframe {
+      min-height: 640px;
+    }
+  }
+</style>

@@ -1,0 +1,233 @@
+---
+import { SITE, NAV_ITEMS } from '../config/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <div class="site-footer__mark-row">
+          <span class="site-footer__mark">
+            <img
+              src="/logo-mark-light.webp"
+              alt=""
+              width="34"
+              height="34"
+              class="site-footer__logo"
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <div>
+            <p class="site-footer__name">{SITE.name}</p>
+            <p class="site-footer__role">{SITE.tagline}</p>
+          </div>
+        </div>
+        <p class="site-footer__summary">
+          Taking bounded, ambiguous, cross-functional founder work from incomplete context to
+          framed decisions, coordinated execution, and documented handoffs.
+        </p>
+        <p class="site-footer__status">
+          <span class="status-dot" aria-hidden="true"></span>
+          {SITE.availability}
+        </p>
+      </div>
+
+      <div class="site-footer__col">
+        <p class="site-footer__heading">Portfolio</p>
+        <ul class="site-footer__list">
+          <li><a href="/">Home</a></li>
+          {NAV_ITEMS.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <p class="site-footer__heading">Selected Artifacts</p>
+        <ul class="site-footer__list">
+          <li>
+            <a
+              href={SITE.links.bossKanin}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="proof_link_click"
+              data-track-label="footer_boss_kanin"
+            >
+              Boss Kanin Case Study (Notion) ↗
+            </a>
+          </li>
+          <li>
+            <a href="/what-is-a-founders-associate">What is a Founder’s Associate?</a>
+          </li>
+          <li>
+            <a href="/how-i-made-this-website">How I Made This Website</a>
+          </li>
+          <li>
+            <a href="/how-i-work">How I Work</a>
+          </li>
+          <li>
+            <a
+              href={SITE.links.contactForm}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="contact_cta_click"
+              data-track-label="footer_contact_form"
+            >
+              Contact Form (Google Forms) ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {currentYear} {SITE.name}. Built static-first with Astro.</p>
+      <p class="mono">ravengarcia.me</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-charcoal);
+    color: var(--color-charcoal-ink);
+    border-top: 2px solid var(--color-ink);
+    padding-block: var(--space-16) var(--space-8);
+    background-image: radial-gradient(rgba(244, 240, 230, 0.04) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1.2fr;
+    gap: var(--space-10);
+    padding-bottom: var(--space-10);
+    border-bottom: 1px solid rgba(242, 238, 228, 0.16);
+  }
+
+  .site-footer__mark-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .site-footer__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0.25rem;
+    background-color: rgba(244, 240, 230, 0.08);
+    border: 1px solid rgba(244, 240, 230, 0.28);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  .site-footer__logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .site-footer__name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-charcoal-ink);
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .site-footer__role {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent-tint);
+    margin: 2px 0 0;
+  }
+
+  .site-footer__summary {
+    color: var(--color-charcoal-muted);
+    font-size: var(--text-sm);
+    max-width: 32rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .site-footer__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-accent-tint);
+    margin: 0;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #6ea884;
+    flex-shrink: 0;
+  }
+
+  .site-footer__heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-tint);
+    margin-bottom: var(--space-4);
+  }
+
+  .site-footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .site-footer__list li {
+    margin-bottom: var(--space-2);
+  }
+
+  .site-footer__list a {
+    color: var(--color-charcoal-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__list a:hover {
+    color: var(--color-paper);
+    text-decoration: underline;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+  }
+
+  .site-footer__bottom p {
+    font-size: var(--text-xs);
+    color: var(--color-charcoal-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 820px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

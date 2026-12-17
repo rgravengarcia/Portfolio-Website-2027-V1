@@ -1,0 +1,582 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const toc = [
+  { id: 'operating-loop', label: '01 · Operating Loop' },
+  { id: 'ai-review', label: '02 · AI & Human Review' },
+  { id: 'strengths', label: '03 · Cross-Functional Strengths' },
+  { id: 'collaboration', label: '04 · Collaboration Rhythm' },
+  { id: 'fit-boundaries', label: '05 · Fit & Boundaries' },
+  { id: 'definition-of-done', label: '06 · Definition of Done' },
+  { id: 'tools', label: '07 · Tools by Purpose' },
+];
+
+const loopDetails = [
+  {
+    num: '01',
+    name: 'Diagnose',
+    text: 'Before producing deliverables, I separate the stated request from the underlying business problem. I clarify constraints, what is already known, what is assumed, and what decision the work needs to support.',
+  },
+  {
+    num: '02',
+    name: 'Structure',
+    text: 'I turn rough founder context into a bounded scope: explicit goals, non-goals, dependencies, owners, and human review gates. Good structure prevents expensive rework later.',
+  },
+  {
+    num: '03',
+    name: 'Build',
+    text: 'I execute the research, memo, hiring workflow, operational tracker, or coordinated asset in visible increments rather than disappearing for two weeks and returning with a surprise.',
+  },
+  {
+    num: '04',
+    name: 'Review',
+    text: 'I verify facts, check edge cases, stress-test trade-offs, and confirm the output answers the original question—not just the easiest version of it.',
+  },
+  {
+    num: '05',
+    name: 'Improve',
+    text: 'I tighten unclear writing, remove unnecessary steps, and fix friction discovered during testing or founder review.',
+  },
+  {
+    num: '06',
+    name: 'Document',
+    text: 'Every finished piece leaves behind a clean decision trail and handoff notes so the founder, a teammate, or a future specialist can pick it up without starting from zero.',
+  },
+];
+
+const tools = [
+  {
+    category: 'Thinking, Documentation & Coordination',
+    items: 'Notion, Google Docs, Google Sheets, structured memos, decision logs, and lightweight trackers.',
+  },
+  {
+    category: 'Research & AI-Assisted Workflows',
+    items: 'Modern LLM workspaces and research tools used under explicit human verification—for synthesis, drafting, and structured comparison.',
+  },
+  {
+    category: 'Web & Lightweight Prototyping',
+    items: 'Static-first web tools (Astro, Git/GitHub, Cloudflare Pages) and forms (Google Forms) for fast, low-maintenance shipping.',
+  },
+  {
+    category: 'Communication',
+    items: 'Async-first written updates, structured Loom/screen walkthroughs when visual context saves time, and focused live syncs for high-stakes decisions.',
+  },
+];
+---
+
+<BaseLayout
+  title="How I Work — Raven Garcia"
+  description="Raven Garcia’s operating loop, human-in-the-loop AI review standard, cross-functional strengths, collaboration preferences, Definition of Done, and working boundaries."
+  ogType="article"
+>
+  <section class="section page-hero">
+    <div class="container">
+      <p class="eyebrow">Operating Method // Founder’s Associate</p>
+      <h1 class="page-hero__title">How I Work</h1>
+      <p class="page-hero__deck">
+        Good founder-side work should reduce management overhead, not add to it. This page explains
+        how I turn incomplete context into structured execution, how I use AI responsibly, and where
+        I draw clear boundaries.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--no-border">
+    <div class="container doc-layout">
+      <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc__box card">
+          <p class="mono doc-toc__title">On this page</p>
+          <ul class="doc-toc__list">
+            {toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="doc-content">
+        <!-- 01 OPERATING LOOP -->
+        <section id="operating-loop" class="doc-block">
+          <p class="eyebrow">01 / Operating Loop</p>
+          <h2>Six stages from ambiguous brief to clean handoff</h2>
+          <p>
+            Whether the work is a market feasibility study, a hiring pipeline, or a self-directed
+            website build, I rely on the same six-stage loop to keep scope controlled and quality
+            inspectable.
+          </p>
+
+          <figure class="diagram-frame">
+            <svg
+              viewBox="0 0 820 148"
+              role="img"
+              aria-label="Six-stage operating loop diagram: Diagnose, Structure, Build, Review, Improve, Document"
+              class="diagram-svg"
+            >
+              <rect x="8" y="28" width="116" height="84" rx="3" fill="#FAF8F2" stroke="#1D201C" stroke-width="1.75" />
+              <text x="20" y="54" font-family="monospace" font-size="11" fill="#294936">01</text>
+              <text x="20" y="78" font-family="Georgia, serif" font-size="16" font-weight="600" fill="#1D201C">Diagnose</text>
+              <text x="20" y="96" font-family="sans-serif" font-size="10.5" fill="#585D55">Frame problem</text>
+
+              <path d="M128 70 H144" stroke="#294936" stroke-width="1.75" marker-end="url(#arrow)" />
+
+              <rect x="148" y="28" width="116" height="84" rx="3" fill="#FAF8F2" stroke="#1D201C" stroke-width="1.75" />
+              <text x="160" y="54" font-family="monospace" font-size="11" fill="#294936">02</text>
+              <text x="160" y="78" font-family="Georgia, serif" font-size="16" font-weight="600" fill="#1D201C">Structure</text>
+              <text x="160" y="96" font-family="sans-serif" font-size="10.5" fill="#585D55">Scope &amp; gates</text>
+
+              <path d="M268 70 H284" stroke="#294936" stroke-width="1.75" marker-end="url(#arrow)" />
+
+              <rect x="288" y="28" width="116" height="84" rx="3" fill="#FAF8F2" stroke="#1D201C" stroke-width="1.75" />
+              <text x="300" y="54" font-family="monospace" font-size="11" fill="#294936">03</text>
+              <text x="300" y="78" font-family="Georgia, serif" font-size="16" font-weight="600" fill="#1D201C">Build</text>
+              <text x="300" y="96" font-family="sans-serif" font-size="10.5" fill="#585D55">Ship slices</text>
+
+              <path d="M408 70 H424" stroke="#294936" stroke-width="1.75" marker-end="url(#arrow)" />
+
+              <rect x="428" y="28" width="116" height="84" rx="3" fill="#DCE6DD" stroke="#294936" stroke-width="1.75" />
+              <text x="440" y="54" font-family="monospace" font-size="11" fill="#294936">04</text>
+              <text x="440" y="78" font-family="Georgia, serif" font-size="16" font-weight="600" fill="#1D201C">Review</text>
+              <text x="440" y="96" font-family="sans-serif" font-size="10.5" fill="#1D201C">Human check</text>
+
+              <path d="M548 70 H564" stroke="#294936" stroke-width="1.75" marker-end="url(#arrow)" />
+
+              <rect x="568" y="28" width="116" height="84" rx="3" fill="#FAF8F2" stroke="#1D201C" stroke-width="1.75" />
+              <text x="580" y="54" font-family="monospace" font-size="11" fill="#294936">05</text>
+              <text x="580" y="78" font-family="Georgia, serif" font-size="16" font-weight="600" fill="#1D201C">Improve</text>
+              <text x="580" y="96" font-family="sans-serif" font-size="10.5" fill="#585D55">Tighten &amp; cut</text>
+
+              <path d="M688 70 H704" stroke="#294936" stroke-width="1.75" marker-end="url(#arrow)" />
+
+              <rect x="708" y="28" width="104" height="84" rx="3" fill="#242823" stroke="#1D201C" stroke-width="1.75" />
+              <text x="720" y="54" font-family="monospace" font-size="11" fill="#DCE6DD">06</text>
+              <text x="720" y="78" font-family="Georgia, serif" font-size="15.5" font-weight="600" fill="#F4F0E6">Document</text>
+              <text x="720" y="96" font-family="sans-serif" font-size="10.5" fill="#C6C9C1">Clean handoff</text>
+
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#294936" />
+                </marker>
+              </defs>
+            </svg>
+            <figcaption class="diagram-caption mono">
+              Fig 1. Core operating loop—Stage 04 (Review) acts as an explicit quality gate before refinement and handoff.
+            </figcaption>
+          </figure>
+
+          <div class="stage-list">
+            {loopDetails.map((stage) => (
+              <div class="stage-row">
+                <span class="mono stage-row__num">{stage.num}</span>
+                <div>
+                  <h3>{stage.name}</h3>
+                  <p>{stage.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 02 AI & HUMAN REVIEW -->
+        <section id="ai-review" class="doc-block">
+          <p class="eyebrow">02 / AI & Human Review</p>
+          <h2>Controlled AI-assisted execution</h2>
+          <p>
+            AI is useful for speed, synthesis, and first drafts—not for outsourcing judgment. Every
+            AI-assisted workflow follows a strict boundary between generated drafts and verified
+            business output.
+          </p>
+
+          <figure class="diagram-frame">
+            <svg
+              viewBox="0 0 820 154"
+              role="img"
+              aria-label="Controlled AI workflow diagram: Curated Inputs lead to AI-Assisted Draft, then Human Review Gate, then Verified Output, then Business Use, all protected by Safeguards"
+              class="diagram-svg"
+            >
+              <rect x="8" y="18" width="144" height="74" rx="3" fill="#FAF8F2" stroke="#1D201C" stroke-width="1.5" />
+              <text x="20" y="45" font-family="monospace" font-size="10" fill="#294936">INPUTS</text>
+              <text x="20" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#1D201C">Curated context</text>
+              <text x="20" y="82" font-family="sans-serif" font-size="10.5" fill="#585D55">&amp; clear constraints</text>
+
+              <path d="M156 55 H174" stroke="#294936" stroke-width="1.5" marker-end="url(#arrow2)" />
+
+              <rect x="178" y="18" width="144" height="74" rx="3" fill="#FAF8F2" stroke="#1D201C" stroke-width="1.5" />
+              <text x="190" y="45" font-family="monospace" font-size="10" fill="#294936">PROCESS</text>
+              <text x="190" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#1D201C">AI-assisted draft</text>
+              <text x="190" y="82" font-family="sans-serif" font-size="10.5" fill="#585D55">or exploration</text>
+
+              <path d="M326 55 H344" stroke="#294936" stroke-width="1.5" marker-end="url(#arrow2)" />
+
+              <rect x="348" y="18" width="148" height="74" rx="3" fill="#242823" stroke="#1D201C" stroke-width="1.75" />
+              <text x="360" y="45" font-family="monospace" font-size="10" fill="#DCE6DD">GATE</text>
+              <text x="360" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#F4F0E6">Human review</text>
+              <text x="360" y="82" font-family="sans-serif" font-size="10.5" fill="#C6C9C1">Facts, tone, logic</text>
+
+              <path d="M500 55 H518" stroke="#294936" stroke-width="1.5" marker-end="url(#arrow2)" />
+
+              <rect x="522" y="18" width="134" height="74" rx="3" fill="#DCE6DD" stroke="#294936" stroke-width="1.5" />
+              <text x="534" y="45" font-family="monospace" font-size="10" fill="#294936">OUTPUT</text>
+              <text x="534" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#1D201C">Verified asset</text>
+              <text x="534" y="82" font-family="sans-serif" font-size="10.5" fill="#1D201C">&amp; assumptions</text>
+
+              <path d="M660 55 H678" stroke="#294936" stroke-width="1.5" marker-end="url(#arrow2)" />
+
+              <rect x="682" y="18" width="130" height="74" rx="3" fill="#FAF8F2" stroke="#1D201C" stroke-width="1.5" />
+              <text x="694" y="45" font-family="monospace" font-size="10" fill="#294936">USE</text>
+              <text x="694" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#1D201C">Business decision</text>
+              <text x="694" y="82" font-family="sans-serif" font-size="10.5" fill="#585D55">or team handoff</text>
+
+              <rect x="8" y="108" width="804" height="34" rx="3" fill="#EAE4D5" stroke="#1D201C" stroke-width="1.25" stroke-dasharray="4 3" />
+              <text x="410" y="129" text-anchor="middle" font-family="monospace" font-size="11" fill="#1D201C">
+                SAFEGUARDS: No unverified claims · No private data leaks · Explicit source &amp; assumption labels · Human sign-off
+              </text>
+
+              <defs>
+                <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#294936" />
+                </marker>
+              </defs>
+            </svg>
+            <figcaption class="diagram-caption mono">
+              Fig 2. Inputs → process → human review → output → business use, bounded by non-negotiable safeguards.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- 03 CROSS-FUNCTIONAL STRENGTHS -->
+        <section id="strengths" class="doc-block">
+          <p class="eyebrow">03 / Cross-Functional Strengths</p>
+          <h2>Where I add practical leverage</h2>
+          <ul class="detail-list">
+            <li>
+              <strong>Project ownership & coordination:</strong> scoping initiatives, tracking dependencies, managing review gates, and keeping work moving across people and tools.
+              (<a href="/how-i-made-this-website">Evidence: How I Made This Website</a>)
+            </li>
+            <li>
+              <strong>Business analysis & synthesis:</strong> turning scattered market research, customer observations, and financial/unit assumptions into clear memos and options.
+              (<a href={SITE.links.bossKanin} target="_blank" rel="noopener noreferrer">Evidence: Boss Kanin Case Study ↗</a>)
+            </li>
+            <li>
+              <strong>Hiring & operations support:</strong> structuring role scorecards, candidate trackers, onboarding checklists, and lightweight recurring processes.
+            </li>
+            <li>
+              <strong>Documentation & handoff design:</strong> writing crisp briefs, flexible SOPs, and decision logs that keep context intact as teams grow.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 04 COLLABORATION RHYTHM -->
+        <section id="collaboration" class="doc-block">
+          <p class="eyebrow">04 / Collaboration Rhythm</p>
+          <h2>Async-first, predictable, low-noise</h2>
+          <div class="grid-2">
+            <div class="card card--flat">
+              <h3>Written updates over status meetings</h3>
+              <p>
+                Default to concise async updates covering what moved forward, what decisions are
+                needed, and what risks or blockers surfaced. Save live calls for alignment, complex
+                trade-offs, or ambiguity that is faster to resolve together.
+              </p>
+            </div>
+            <div class="card card--flat">
+              <h3>Clear review gates & escalation</h3>
+              <p>
+                I flag assumptions early and pause at consequential decision points rather than
+                guessing silently. Routine execution moves forward independently; high-stakes
+                commitments always get founder sign-off.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 FIT & BOUNDARIES -->
+        <section id="fit-boundaries" class="doc-block">
+          <p class="eyebrow">05 / Fit & Boundaries</p>
+          <h2>Best-fit conditions vs. clear boundaries</h2>
+          <div class="grid-2">
+            <div class="card card--flat">
+              <h3>Best-fit conditions</h3>
+              <ul>
+                <li>Bounded problems with a clear owner and visible outcome.</li>
+                <li>Direct access to founder context so decisions reflect real priorities.</li>
+                <li>Async-friendly communication with agreed overlap windows for reviews.</li>
+                <li>Mutual respect for evidence, honest trade-offs, and written clarity.</li>
+              </ul>
+            </div>
+            <div class="card card--flat">
+              <h3>Not-right-fit conditions</h3>
+              <ul>
+                <li>Unbounded 24/7 personal errands or reactive inbox-only administration.</li>
+                <li>Vague “help with anything” task dumping without priorities or context.</li>
+                <li>Cheap hourly labor framing where speed is measured by busyness.</li>
+                <li>Licensed legal/accounting advice or production software engineering.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 DEFINITION OF DONE -->
+        <section id="definition-of-done" class="doc-block">
+          <p class="eyebrow">06 / Definition of Done</p>
+          <h2>What “finished” actually means</h2>
+          <div class="card dod-card">
+            <ol class="dod-list">
+              <li><strong>Goal verified:</strong> the deliverable answers the agreed question or solves the bounded problem.</li>
+              <li><strong>Facts checked:</strong> assumptions are labeled, sources are checked, and nothing is fabricated.</li>
+              <li><strong>Owner clear:</strong> next actions, owners, and open risks are explicitly stated.</li>
+              <li><strong>Documented handoff:</strong> files, links, and context live in the agreed workspace so anyone can pick them up.</li>
+              <li><strong>QA completed:</strong> links, formatting, edge cases, and readability are reviewed before delivery.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 07 TOOLS BY PURPOSE -->
+        <section id="tools" class="doc-block">
+          <p class="eyebrow">07 / Tools Snapshot</p>
+          <h2>Tools grouped by purpose</h2>
+          <p>
+            Tools change quickly and are never a substitute for judgment. Here is what I currently
+            use to keep work lightweight and portable.
+          </p>
+          <div class="grid-2">
+            {tools.map((group) => (
+              <div class="card card--flat">
+                <p class="mono tool-cat">{group.category}</p>
+                <p>{group.items}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- NEXT ACTION -->
+        <div class="doc-next card">
+          <div>
+            <p class="mono doc-next__label">Next step</p>
+            <h3>See this method applied in practice</h3>
+            <p>
+              Inspect the Boss Kanin case study or read how this website was scoped, built, and QA’d.
+            </p>
+          </div>
+          <div class="btn-group">
+            <a href="/how-i-made-this-website" class="btn btn--secondary">
+              How I Made This Website →
+            </a>
+            <a href="/contact" class="btn btn--primary" data-track="contact_cta_click" data-track-label="how_i_work_contact">
+              Start a Conversation →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--color-paper-alt);
+  }
+
+  .page-hero__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .page-hero__deck {
+    font-size: var(--text-lg);
+    max-width: 44rem;
+    color: var(--color-ink-soft);
+  }
+
+  .doc-layout {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .doc-toc {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .doc-toc__box {
+    padding: var(--space-5);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+
+  .doc-toc__title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .doc-toc__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .doc-toc__list li {
+    margin-bottom: var(--space-2);
+  }
+
+  .doc-toc__list a {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    display: block;
+    padding-block: 0.2rem;
+  }
+
+  .doc-toc__list a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .doc-block {
+    padding-bottom: var(--space-12);
+    margin-bottom: var(--space-12);
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: 6rem;
+  }
+
+  .doc-block:last-of-type {
+    border-bottom: none;
+    margin-bottom: var(--space-8);
+    padding-bottom: 0;
+  }
+
+  .diagram-frame {
+    margin: var(--space-6) 0;
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-md);
+  }
+
+  .diagram-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .diagram-caption {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.74rem;
+    color: var(--color-ink-muted);
+  }
+
+  .stage-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .stage-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .stage-row__num {
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    font-weight: 500;
+    padding-top: 2px;
+  }
+
+  .stage-row h3 {
+    margin-bottom: var(--space-1);
+    font-size: 1.2rem;
+  }
+
+  .stage-row p {
+    font-size: var(--text-sm);
+  }
+
+  .detail-list {
+    padding-left: 1.25rem;
+  }
+
+  .detail-list li {
+    margin-bottom: var(--space-4);
+  }
+
+  .detail-list strong {
+    color: var(--color-ink);
+  }
+
+  .dod-card {
+    box-shadow: var(--shadow-brutal);
+    border-left: 5px solid var(--color-accent);
+  }
+
+  .dod-list {
+    margin: 0;
+    padding-left: 1.35rem;
+  }
+
+  .dod-list li {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .dod-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  .dod-list strong {
+    color: var(--color-ink);
+  }
+
+  .tool-cat {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-2);
+  }
+
+  .doc-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-brutal);
+    background-color: var(--color-surface);
+  }
+
+  .doc-next__label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-1);
+  }
+
+  @media (max-width: 920px) {
+    .doc-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .doc-toc {
+      position: static;
+    }
+  }
+</style>

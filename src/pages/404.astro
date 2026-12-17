@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Raven Garcia"
+  description="The page you requested could not be found on ravengarcia.me."
+  noindex={true}
+>
+  <section class="section section--no-border not-found">
+    <div class="container container--prose">
+      <div class="card not-found__card">
+        <p class="eyebrow">404 // Route Not Found</p>
+        <h1>That page does not exist.</h1>
+        <p>
+          The link may be outdated or mistyped. You can return to the homepage, inspect how I work,
+          or head straight to the contact page.
+        </p>
+        <div class="btn-group">
+          <a href="/" class="btn btn--primary">Back to Homepage →</a>
+          <a href="/how-i-work" class="btn btn--secondary">How I Work</a>
+          <a href="/contact" class="btn btn--secondary">Contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(4rem, 10vw, 7rem);
+  }
+
+  .not-found__card {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    box-shadow: var(--shadow-brutal-lg);
+  }
+
+  .not-found__card p {
+    margin-bottom: var(--space-6);
+  }
+</style>

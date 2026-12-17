@@ -1,0 +1,128 @@
+---
+export interface Props {
+  index: string;
+  label: string;
+  labelTone?: 'green' | 'default' | 'charcoal';
+  title: string;
+  summary: string;
+  demonstrates: string;
+  href: string;
+  ctaLabel: string;
+  external?: boolean;
+  trackLabel: string;
+}
+
+const {
+  index,
+  label,
+  labelTone = 'green',
+  title,
+  summary,
+  demonstrates,
+  href,
+  ctaLabel,
+  external = false,
+  trackLabel,
+} = Astro.props;
+---
+
+<article class="proof-card card card--interactive">
+  <div class="proof-card__top">
+    <span class="proof-card__index mono">{index}</span>
+    <span
+      class:list={[
+        'badge',
+        { 'badge--green': labelTone === 'green' },
+        { 'badge--charcoal': labelTone === 'charcoal' },
+      ]}
+    >
+      {label}
+    </span>
+  </div>
+
+  <h3 class="proof-card__title">{title}</h3>
+  <p class="proof-card__summary">{summary}</p>
+
+  <div class="proof-card__meta">
+    <span class="proof-card__meta-label mono">What it demonstrates</span>
+    <p class="proof-card__meta-value">{demonstrates}</p>
+  </div>
+
+  <div class="proof-card__action">
+    <a
+      href={href}
+      class="btn btn--secondary proof-card__btn"
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      data-track={external ? 'outbound_proof_click' : 'proof_link_click'}
+      data-track-label={trackLabel}
+    >
+      {ctaLabel}
+      <span aria-hidden="true">{external ? '↗' : '→'}</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .proof-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-6);
+  }
+
+  .proof-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .proof-card__index {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+
+  .proof-card__title {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .proof-card__summary {
+    font-size: var(--text-sm);
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-5);
+  }
+
+  .proof-card__meta {
+    margin-top: auto;
+    padding: var(--space-4);
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-5);
+  }
+
+  .proof-card__meta-label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: var(--space-1);
+  }
+
+  .proof-card__meta-value {
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .proof-card__btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+</style>
