@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1800" viewBox="0 0 1440 1800" fill="none">
+  <!-- Saddle-stitch binding marks on far left & right margins -->
+  <g stroke="#1f1d1a" stroke-width="2">
+    <line x1="36" y1="0" x2="36" y2="1800" stroke-dasharray="12 18" />
+    <line x1="1404" y1="0" x2="1404" y2="1800" stroke-dasharray="12 18" />
+  </g>
+
+  <!-- Seamless vertical meandering editorial stitch thread (matches x=1180 & slope at y=0 and y=1800) -->
+  <path
+    d="M 1180 0 C 1280 300, 220 500, 240 900 C 260 1300, 1080 1500, 1180 1800"
+    stroke="#2b4c8c"
+    stroke-width="3.2"
+    stroke-dasharray="12 12"
+  />
+  <path
+    d="M 1196 0 C 1296 300, 236 500, 256 900 C 276 1300, 1096 1500, 1196 1800"
+    stroke="#d94426"
+    stroke-width="1.8"
+  />
+
+  <!-- Upper-left orbital vinyl rings & registration crosshair -->
+  <g stroke="#1f1d1a" stroke-width="2.2">
+    <circle cx="170" cy="310" r="220" stroke-dasharray="6 10" />
+    <circle cx="170" cy="310" r="158" />
+    <line x1="170" y1="60" x2="170" y2="560" stroke-dasharray="4 10" />
+    <line x1="-80" y1="310" x2="420" y2="310" stroke-dasharray="4 10" />
+  </g>
+
+  <!-- Upper-right acid-graphics 4-point star -->
+  <path
+    d="M 1285 470 L 1302 513 L 1345 530 L 1302 547 L 1285 590 L 1268 547 L 1225 530 L 1268 513 Z"
+    fill="#d94426"
+  />
+
+  <!-- Mid-right concentric vinyl rings & Swiss grid box -->
+  <g stroke="#2b4c8c" stroke-width="2.4">
+    <circle cx="1275" cy="960" r="250" />
+    <circle cx="1275" cy="960" r="185" stroke-dasharray="14 10" />
+    <circle cx="1275" cy="960" r="115" />
+  </g>
+  <g stroke="#1f1d1a" stroke-width="2">
+    <rect x="96" y="880" width="150" height="150" stroke-dasharray="8 8" />
+    <line x1="96" y1="880" x2="246" y2="1030" />
+  </g>
+
+  <!-- Lower-left botanical/compass petals -->
+  <g stroke="#2b543e" stroke-width="2.4">
+    <circle cx="165" cy="1460" r="225" stroke-dasharray="6 10" />
+    <path d="M 165 1270 Q 260 1365 165 1460 Q 70 1365 165 1270 Z" />
+    <path d="M 165 1460 Q 260 1555 165 1650 Q 70 1555 165 1460 Z" />
+    <path d="M 165 1460 Q 260 1365 355 1460 Q 260 1555 165 1460 Z" />
+  </g>
+
+  <!-- Lower-right registration target & mustard 4-point star -->
+  <g stroke="#1f1d1a" stroke-width="2.2">
+    <line x1="1205" y1="1490" x2="1335" y2="1490" />
+    <line x1="1270" y1="1425" x2="1270" y2="1555" />
+    <circle cx="1270" cy="1490" r="44" />
+  </g>
+  <path
+    d="M 1110 1620 L 1125 1655 L 1160 1670 L 1125 1685 L 1110 1720 L 1095 1685 L 1060 1670 L 1095 1655 Z"
+    fill="#e0ad34"
+  />
+</svg>

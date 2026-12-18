@@ -88,7 +88,10 @@ const currentYear = new Date().getFullYear();
       </div>
     </header>
 
-    <main id="main-content">
+    <main id="main-content" class="z-main">
+      <!-- Continuous top-to-bottom subtle editorial print watermark layer -->
+      <div class="z-bg-stitch" aria-hidden="true"></div>
+
       <slot />
     </main>
 
@@ -197,6 +200,24 @@ const currentYear = new Date().getFullYear();
 </html>
 
 <style>
+  .z-main {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .z-bg-stitch {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url('/images/home/bg-watermark.svg?v=2');
+    background-repeat: repeat-y;
+    background-position: top center;
+    background-size: 1440px 1800px;
+    mix-blend-mode: multiply;
+    opacity: 0.16;
+  }
+
   .z-header {
     position: sticky;
     top: 0;

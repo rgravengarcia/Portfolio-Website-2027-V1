@@ -225,11 +225,11 @@ const headFrames = [
         <div class="z-selfie-cutout__backing" aria-hidden="true"></div>
         <div class="z-selfie-cutout__frame">
           <img
-            src="/images/home/selfie-retro.webp"
+            src="/images/home/selfie-zine.webp"
             alt="Raven Garcia in a charcoal striped polo"
             width="720"
             height="900"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         </div>
@@ -365,8 +365,8 @@ const headFrames = [
             </p>
             <p>
               Raven made sense of messy situations, took full ownership, and moved work forward under
-              ambiguity. I could give her a rough direction and trust her to figure out what needed
-              to happen next. She did not just complete tasks. She carried the weight of the work
+              ambiguity. I could give him a rough direction and trust him to figure out what needed
+              to happen next. He did not just complete tasks. He carried the weight of the work
               and made things easier for me.”
             </p>
           </blockquote>
@@ -533,11 +533,11 @@ const headFrames = [
       <div class="z-about__collage" data-cutout data-delay="2" aria-label="Scrapbook collage of Raven's workspace and symbols">
         <figure class="z-desk-print">
           <img
-            src="/images/home/desk-citypop.webp"
+            src="/images/home/desk-zine.webp"
             alt="Raven Garcia working at a dual-monitor desk surrounded by handwritten goal notes"
             width="1200"
             height="580"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         </figure>
@@ -781,14 +781,16 @@ const headFrames = [
   }
 
   .z-section--parchment {
-    background-color: rgba(233, 222, 198, 0.72);
+    background-color: rgba(233, 222, 198, 0.52);
   }
 
   .z-section--kraft {
-    background-color: rgba(223, 208, 179, 0.68);
+    background-color: rgba(223, 208, 179, 0.5);
   }
 
   .z-section--charcoal {
+    position: relative;
+    z-index: 2;
     background-color: var(--z-charcoal);
     color: var(--z-charcoal-ink);
     background-image: radial-gradient(rgba(243, 235, 218, 0.08) 1.2px, transparent 0);

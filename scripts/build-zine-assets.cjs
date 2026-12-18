@@ -230,39 +230,124 @@ async function headFrame(srcFile, outName, { mirror = false } = {}) {
 }
 
 // ============================================================
-// 2) SELFIE — full-color warm retro magazine paper print (clear face, no heavy filter)
+// Helper: Matte Zine Print Filter (shared by Selfie & Desk photo)
+// - Desaturated analog print color (clear, recognizable face/scene)
+// - Lifted blacks into warm charcoal / deep slate navy (matte magazine stock)
+// - Visible fine 35mm film grain (mono + subtle color speckle)
+// - Blended fibrous paper texture + soft creased paper overlay (applied AFTER graphics too!)
 // ============================================================
-async function selfie() {
-  const W = 720, H = 900;
-  const { data, info } = await sharp(path.join(ORIG, 'selfie.jpg'))
+async function applyMatteZineFilter(srcPath, W, H, overlaySvgBuf, outName) {
+  const { data } = await sharp(srcPath)
     .rotate()
     .resize(W, H, { fit: 'cover', position: 'centre' })
-    .modulate({ saturation: 0.9, brightness: 1.03 })
+    .modulate({ saturation: 0.78, brightness: 1.03 })
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  const w = info.width, h = info.height;
-  const mott = makeMottle(w, h, 110, 21);
-  const out = Buffer.alloc(w * h * 4);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x, o = i * 4;
-      let r = data[o], g = data[o + 1], b = data[o + 2];
-      // Subtle matte uncoated paper curve: lift deep blacks slightly toward warm charcoal,
-      // gently warm highlights toward cream paper stock — keeps skin tones & face crisp and clear.
-      r = clamp(r * 0.94 + 14, 0, 255);
-      g = clamp(g * 0.93 + 12, 0, 255);
-      b = clamp(b * 0.89 + 10, 0, 255);
-      // Very fine tactile paper grain (non-grungy)
-      const grain = (hash(x, y, 13) - 0.5) * 11 + (mott[i] - 0.5) * 7;
-      out[o] = clamp(r + grain, 0, 255);
-      out[o + 1] = clamp(g + grain, 0, 255);
-      out[o + 2] = clamp(b + grain, 0, 255);
-      out[o + 3] = 255;
+
+  const { data: paper } = await sharp(path.join(GEN, 'paper-texture.jpg'))
+    .resize(W, H, { fit: 'cover' })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const { data: dist } = await sharp(path.join(GEN, 'distress-overlay.jpg'))
+    .resize(W, H, { fit: 'cover' })
+    .greyscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  // Step 1: Matte analog tone curve (lifted navy-charcoal blacks + warm cream highlights)
+  const graded = Buffer.alloc(W * H * 4);
+  for (let i = 0; i < W * H; i++) {
+    const o = i * 4;
+    let r = data[o] / 255;
+    let g = data[o + 1] / 255;
+    let b = data[o + 2] / 255;
+
+    // Visibly lifted blacks -> warm charcoal/slate navy; softened highlights -> warm uncoated paper
+    r = 0.165 + r * 0.775;
+    g = 0.158 + g * 0.755;
+    b = 0.178 + b * 0.680;
+
+    graded[o] = clamp(r * 255, 0, 255);
+    graded[o + 1] = clamp(g * 255, 0, 255);
+    graded[o + 2] = clamp(b * 255, 0, 255);
+    graded[o + 3] = 255;
+  }
+
+  // Step 2: Composite selective hand-drawn print graphics onto the graded photo
+  const { data: comp } = await sharp(graded, { raw: { width: W, height: H, channels: 4 } })
+    .composite([{ input: overlaySvgBuf, blend: 'over' }])
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  // Step 3: Blend paper fibers, creased paper overlay, and fine film grain over EVERYTHING
+  const finalBuf = Buffer.alloc(W * H * 4);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      const o = i * 4;
+      let r = comp[o];
+      let g = comp[o + 1];
+      let b = comp[o + 2];
+
+      const pr = paper[o] / 255;
+      const pg = paper[o + 1] / 255;
+      const pb = paper[o + 2] / 255;
+      r = r * (0.62 + 0.38 * pr);
+      g = g * (0.62 + 0.38 * pg);
+      b = b * (0.62 + 0.38 * pb);
+
+      const crease = (dist[i] - 128) * 0.36;
+      const gMono = (hash(x, y, 37) - 0.5) * 32;
+      const gR = (hash(x, y, 41) - 0.5) * 10;
+      const gG = (hash(x, y, 43) - 0.5) * 8;
+      const gB = (hash(x, y, 47) - 0.5) * 10;
+      const speck = hash(x, y, 89) > 0.9975 ? 48 : 0;
+
+      finalBuf[o] = clamp(r + crease + gMono + gR + speck, 0, 255);
+      finalBuf[o + 1] = clamp(g + crease + gMono + gG + speck, 0, 255);
+      finalBuf[o + 2] = clamp(b + crease + gMono + gB + speck, 0, 255);
+      finalBuf[o + 3] = 255;
     }
   }
-  await save(out, w, h, 'selfie-retro.webp', { quality: 86 });
-  console.log('selfie-retro done');
+
+  await save(finalBuf, W, H, outName, { quality: 88 });
+  console.log(outName, 'done');
+}
+
+// ============================================================
+// 2) SELFIE — Matte Zine Print Filter + Selective Hand-Drawn Print Graphics
+// ============================================================
+async function selfie() {
+  const W = 720, H = 900;
+  const overlaySvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <g fill="#E0AD34" stroke="#22201D" stroke-width="5" stroke-linejoin="round" opacity="0.94">
+      <polygon points="492,158 536,112 562,132 512,174" />
+      <polygon points="546,204 624,162 638,194 558,224" />
+      <polygon points="574,264 652,250 656,282 578,284" />
+      <polygon points="564,318 626,332 618,358 558,338" />
+    </g>
+    <path d="M -20 112 Q 55 44 112 96 T 216 54" fill="none" stroke="#D94426" stroke-width="24" stroke-linecap="round" opacity="0.9" />
+    <g transform="translate(86, 770) rotate(-12)" opacity="0.94">
+      <polygon
+        points="0,-90 18,-28 76,-56 32,-8 90,16 28,22 50,80 4,32 -24,86 -18,24 -80,32 -28,-6 -74,-50 -16,-26"
+        fill="#E0AD34"
+        stroke="#D94426"
+        stroke-width="6"
+        stroke-linejoin="miter"
+      />
+    </g>
+    <g stroke="#2B4C8C" stroke-width="3.5" fill="none" opacity="0.88">
+      <circle cx="640" cy="825" r="24" />
+      <line x1="604" y1="825" x2="676" y2="825" />
+      <line x1="640" y1="789" x2="640" y2="861" />
+    </g>
+  </svg>`);
+
+  await applyMatteZineFilter(path.join(ORIG, 'selfie.jpg'), W, H, overlaySvg, 'selfie-zine.webp');
 }
 
 // ============================================================
@@ -305,41 +390,29 @@ async function ravenBooks() {
 }
 
 // ============================================================
-// 3) DESK — city-pop tritone with halftone grain
+// 3) DESK — Matte Zine Print Filter + Selective Hand-Drawn Print Graphics
 // ============================================================
 async function desk() {
-  const W = 1200;
-  const { data, info } = await sharp(path.join(ORIG, 'desk.png'))
-    .resize(W)
-    .clahe({ width: 80, height: 80, maxSlope: 2 })
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const w = info.width, h = info.height;
-  const mott = makeMottle(w, h, 120, 31);
-  const out = Buffer.alloc(w * h * 4);
-  const dark = C.navy, mid = C.orange, light = [246, 226, 188];
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x, o = i * 4;
-      let l = lum(data[o], data[o + 1], data[o + 2]);
-      l = clamp(Math.pow(l, 0.85) * 1.12);
-      const px = [0, 0, 0];
-      // tritone gradient
-      for (let c = 0; c < 3; c++) {
-        px[c] = l < 0.5 ? dark[c] + (mid[c] - dark[c]) * (l / 0.5) : mid[c] + (light[c] - mid[c]) * ((l - 0.5) / 0.5);
-      }
-      // halftone texture: lighten paper through dots in shadows
-      const ht = dot(x, y, clamp(1 - l), 4.5, 30);
-      const k = 0.18 * (1 - ht);
-      px[0] += (light[0] - px[0]) * k; px[1] += (light[1] - px[1]) * k; px[2] += (light[2] - px[2]) * k;
-      // grain
-      const g = (hash(x, y, 2) - 0.5) * 22 + (mott[i] - 0.5) * 16;
-      out[o] = clamp(px[0] + g, 0, 255); out[o + 1] = clamp(px[1] + g, 0, 255); out[o + 2] = clamp(px[2] + g, 0, 255); out[o + 3] = 255;
-    }
-  }
-  await save(out, w, h, 'desk-citypop.webp', { quality: 80 });
-  console.log('desk done');
+  const W = 1200, H = 580;
+  const overlaySvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <g fill="#E0AD34" stroke="#22201D" stroke-width="4.5" stroke-linejoin="round" opacity="0.92">
+      <polygon points="1020,165 1068,118 1090,136 1040,180" />
+      <polygon points="1076,205 1146,178 1156,204 1086,222" />
+      <polygon points="1095,258 1164,254 1164,280 1094,276" />
+    </g>
+    <g stroke="#D94426" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.9">
+      <path d="M 38 96 L 38 38 L 118 38" />
+      <path d="M 48 106 L 48 48 L 106 48" stroke-width="2" stroke-dasharray="6 6" />
+    </g>
+    <g stroke="#2B4C8C" stroke-width="3.5" fill="none" opacity="0.88">
+      <circle cx="64" cy="516" r="22" />
+      <line x1="32" y1="516" x2="96" y2="516" />
+      <line x1="64" y1="484" x2="64" y2="548" />
+    </g>
+    <path d="M 790 42 L 799 68 L 825 77 L 799 86 L 790 112 L 781 86 L 755 77 L 781 68 Z" fill="#E0AD34" stroke="#22201D" stroke-width="3" opacity="0.92" />
+  </svg>`);
+
+  await applyMatteZineFilter(path.join(ORIG, 'desk.png'), W, H, overlaySvg, 'desk-zine.webp');
 }
 
 // ============================================================
