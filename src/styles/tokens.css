@@ -1,42 +1,52 @@
 /* ==========================================================================
-   Design Tokens — Raven Garcia Portfolio (V1)
-   Direction: Light softened brutalism · Editorial poster & print influence
+   Design Tokens — Raven Garcia Portfolio (V2)
+   Direction: Tactile Editorial Print · Risograph / Analog Zine
    ========================================================================== */
 
 :root {
-  /* Paper & Surface Palette */
-  --color-paper: #f4f0e6;
-  --color-paper-alt: #eae4d5;
-  --color-surface: #faf8f2;
-  --color-surface-tint: #f0ece1;
+  /* Paper & Kraft Grounds */
+  --color-paper: #f3ebda;
+  --color-paper-alt: #e9dec6;
+  --color-paper-kraft: #dfd0b3;
+  --color-surface: #faf4e6;
+  --color-surface-tint: #f2e8d2;
 
   /* Textured Charcoal Ink (never flat #000000) */
-  --color-ink: #1d201c;
-  --color-ink-soft: #373c35;
-  --color-ink-muted: #585d55;
-  --color-charcoal: #242823;
-  --color-charcoal-deep: #1b1e1a;
-  --color-charcoal-ink: #f2eee4;
-  --color-charcoal-muted: #c6c9c1;
+  --color-ink: #1f1d1a;
+  --color-ink-soft: #35312c;
+  --color-ink-muted: #5a544b;
+  --color-charcoal: #22201d;
+  --color-charcoal-deep: #181614;
+  --color-charcoal-ink: #f3ebda;
+  --color-charcoal-muted: #cdc3ae;
 
-  /* Muted Editorial Green */
-  --color-accent: #294936;
-  --color-accent-hover: #365e47;
-  --color-accent-tint: #dce6dd;
-  --color-accent-border: #adc2b0;
+  /* Limited-Ink Risograph Accents */
+  --color-accent: #d94426;
+  --color-accent-hover: #b83319;
+  --color-accent-tint: #f6d5c8;
+  --color-accent-border: #d94426;
+
+  --color-cobalt: #2b4c8c;
+  --color-cobalt-tint: #d5dfef;
+  --color-forest: #2b543e;
+  --color-forest-tint: #d6e4da;
+  --color-mustard: #e0ad34;
+  --color-mustard-tint: #f7e6b7;
 
   /* Structural Borders & Dividers */
-  --color-border: #cdc6b6;
-  --color-border-strong: #1d201c;
+  --color-border: #c5b89e;
+  --color-border-strong: #1f1d1a;
 
   /* Typography */
-  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-poster: 'Archivo Black', 'Impact', sans-serif;
+  --font-display: 'Fraunces', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-script: 'Caveat', cursive;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Type Scale */
   --text-xs: 0.78rem;
-  --text-sm: 0.89rem;
+  --text-sm: 0.9rem;
   --text-base: 1.03rem;
   --text-lg: 1.18rem;
   --text-xl: 1.38rem;
@@ -59,18 +69,18 @@
   --space-24: 6rem;
 
   /* Layout */
-  --container-max: 70rem;
-  --container-prose: 45rem;
+  --container-max: 74rem;
+  --container-prose: 48rem;
   --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-md: 2px;
 
-  /* Softened Brutalist Elevation */
-  --shadow-brutal-sm: 2px 2px 0 var(--color-ink);
-  --shadow-brutal: 3px 3px 0 var(--color-ink);
-  --shadow-brutal-lg: 5px 5px 0 var(--color-ink);
+  /* Hard Print Offset Shadows */
+  --shadow-brutal-sm: 3px 3px 0 var(--color-ink);
+  --shadow-brutal: 5px 5px 0 var(--color-ink);
+  --shadow-brutal-lg: 8px 8px 0 var(--color-ink);
 
-  /* Motion (restrained, purposeful) */
+  /* Motion (stepped / tactile) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 140ms;
-  --duration-base: 220ms;
+  --duration-fast: 110ms;
+  --duration-base: 180ms;
 }

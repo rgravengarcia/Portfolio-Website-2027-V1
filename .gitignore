@@ -22,3 +22,7 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 .vscode/
+
+# local raw design staging
+design-assets/
+scripts/preview-assets.cjs

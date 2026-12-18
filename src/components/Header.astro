@@ -14,7 +14,7 @@ function isActive(href: string) {
     <a href="/" class="brand" aria-label={`${SITE.name} — Home`}>
       <span class="brand__mark">
         <img
-          src="/logo-mark-dark.webp"
+          src="/images/home/rg-logo-ink.png"
           alt=""
           width="34"
           height="34"
@@ -40,7 +40,7 @@ function isActive(href: string) {
         <path
           d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5"
           stroke="currentColor"
-          stroke-width="1.75"
+          stroke-width="2"
           stroke-linecap="square"
         />
       </svg>
@@ -100,9 +100,9 @@ function isActive(href: string) {
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: rgba(244, 240, 230, 0.94);
-    backdrop-filter: blur(8px);
-    border-bottom: 1.5px solid var(--color-ink);
+    background-color: rgba(243, 235, 218, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--color-ink);
   }
 
   .site-header__inner {
@@ -111,13 +111,13 @@ function isActive(href: string) {
     justify-content: space-between;
     gap: var(--space-4);
     min-height: 4.5rem;
-    padding-block: var(--space-3);
+    padding-block: 0.7rem;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: 0.75rem;
     text-decoration: none;
     color: var(--color-ink);
   }
@@ -126,14 +126,14 @@ function isActive(href: string) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.55rem;
-    height: 2.55rem;
-    padding: 0.24rem;
-    background-color: var(--color-surface);
-    border-radius: var(--radius-sm);
-    border: 1.5px solid var(--color-ink);
-    box-shadow: 2px 2px 0 var(--color-accent);
+    width: 2.65rem;
+    height: 2.65rem;
+    padding: 0.25rem;
+    background-color: var(--color-mustard);
+    border: 2px solid var(--color-ink);
+    box-shadow: 3px 3px 0 var(--color-accent);
     flex-shrink: 0;
+    transform: rotate(-2deg);
   }
 
   .brand__logo {
@@ -146,20 +146,21 @@ function isActive(href: string) {
   .brand__text {
     display: flex;
     flex-direction: column;
-    line-height: 1.15;
+    line-height: 1.1;
   }
 
   .brand__name {
     font-family: var(--font-display);
-    font-size: 1.18rem;
-    font-weight: 600;
+    font-size: 1.22rem;
+    font-weight: 800;
     color: var(--color-ink);
+    letter-spacing: -0.02em;
   }
 
   .brand__role {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-ink-muted);
     margin-top: 2px;
@@ -173,8 +174,7 @@ function isActive(href: string) {
     padding: 0.45rem 0.85rem;
     background-color: var(--color-surface);
     color: var(--color-ink);
-    border: 1.5px solid var(--color-ink);
-    border-radius: var(--radius-sm);
+    border: 2px solid var(--color-ink);
     box-shadow: var(--shadow-brutal-sm);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
@@ -186,7 +186,7 @@ function isActive(href: string) {
   .site-nav__list {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 0.35rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -199,45 +199,45 @@ function isActive(href: string) {
   .site-nav__link {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
-    padding: 0.4rem 0.85rem;
-    font-size: var(--text-sm);
+    min-height: 38px;
+    padding: 0.35rem 0.78rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: var(--color-ink);
     text-decoration: none;
-    border-radius: var(--radius-sm);
     border: 1.5px solid transparent;
-    transition:
-      background-color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
   }
 
   .site-nav__link:hover {
-    background-color: var(--color-paper-alt);
+    background-color: var(--color-mustard-tint);
+    border-color: var(--color-ink);
     color: var(--color-ink);
   }
 
   .site-nav__link--active {
     border-color: var(--color-ink);
-    background-color: var(--color-surface);
+    background-color: var(--color-mustard-tint);
   }
 
   .site-nav__link--cta {
     background-color: var(--color-accent);
-    color: #f8f7f3;
-    border-color: var(--color-ink);
-    box-shadow: var(--shadow-brutal-sm);
-    font-weight: 600;
-    margin-left: var(--space-2);
+    color: #fdf7ec;
+    border: 2px solid var(--color-ink);
+    box-shadow: 3px 3px 0 var(--color-ink);
+    margin-left: 0.4rem;
   }
 
   .site-nav__link--cta:hover {
-    background-color: var(--color-accent-hover);
-    color: #ffffff;
+    background-color: var(--color-ink);
+    color: var(--color-mustard);
+    border-color: var(--color-ink);
+    box-shadow: 4px 4px 0 var(--color-accent);
   }
 
-  @media (max-width: 780px) {
+  @media (max-width: 860px) {
     .nav-toggle {
       display: inline-flex;
     }
@@ -249,7 +249,7 @@ function isActive(href: string) {
       left: 0;
       right: 0;
       background-color: var(--color-paper);
-      border-bottom: 1.5px solid var(--color-ink);
+      border-bottom: 2px solid var(--color-ink);
       padding: var(--space-4) clamp(1.15rem, 4vw, 2.5rem) var(--space-6);
     }
 
@@ -260,21 +260,20 @@ function isActive(href: string) {
     .site-nav__list {
       flex-direction: column;
       align-items: stretch;
-      gap: var(--space-2);
+      gap: 0.45rem;
     }
 
     .site-nav__link {
       min-height: 46px;
       padding: 0.65rem 0.9rem;
-      border: 1px solid var(--color-border);
+      border: 1.5px solid var(--color-ink);
       background-color: var(--color-surface);
     }
 
     .site-nav__link--cta {
       margin-left: 0;
-      margin-top: var(--space-2);
+      margin-top: 0.4rem;
       justify-content: center;
-      border-color: var(--color-ink);
     }
   }
 </style>

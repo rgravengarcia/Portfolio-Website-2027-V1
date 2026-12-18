@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeZineLayout from '../layouts/HomeZineLayout.astro';
 import { SITE } from '../config/site';
 
 const selectedWork = [
@@ -39,6 +39,7 @@ const deepDives = [
     href: '/how-i-work',
     external: false,
     trackLabel: 'deep_dive_how_i_work',
+    accent: 'vermilion',
   },
   {
     title: 'Becoming AI-Native',
@@ -47,6 +48,7 @@ const deepDives = [
     href: '/how-i-work#ai-review',
     external: false,
     trackLabel: 'deep_dive_ai_workflow',
+    accent: 'mustard',
   },
   {
     title: 'What is a Founder’s Associate?',
@@ -55,6 +57,7 @@ const deepDives = [
     href: '/what-is-a-founders-associate',
     external: false,
     trackLabel: 'deep_dive_fa_essay',
+    accent: 'cobalt',
   },
   {
     title: 'Essays and Playbooks',
@@ -63,6 +66,7 @@ const deepDives = [
     href: SITE.links.substack,
     external: true,
     trackLabel: 'deep_dive_substack',
+    accent: 'forest',
   },
 ];
 
@@ -92,58 +96,117 @@ const faqs = [
     linkHref: '/how-i-work',
   },
 ];
+
+const headFrames = [
+  { key: 'c', src: '/images/home/head-c.webp' },
+  { key: 'u', src: '/images/home/head-u.webp' },
+  { key: 'd', src: '/images/home/head-d.webp' },
+  { key: 'l', src: '/images/home/head-l.webp' },
+  { key: 'r', src: '/images/home/head-r.webp' },
+  { key: 'ul', src: '/images/home/head-ul.webp' },
+  { key: 'ur', src: '/images/home/head-ur.webp' },
+];
 ---
 
-<BaseLayout>
+<HomeZineLayout>
   <!-- 01. HERO (ABOVE THE FOLD) -->
-  <section class="section hero">
-    <div class="container hero__grid">
-      <div class="hero__content">
-        <div class="hero__stack">
-          <h1 class="hero__lead-line">Work on ideas worth pursuing.</h1>
-          <p class="hero__name">Raven Garcia</p>
-          <p class="hero__role mono">Founder’s Associate | Startup Generalist</p>
+  <section class="z-section z-hero">
+    <div class="z-container z-hero__shell">
+      <span class="z-reg z-hero__reg-tl" aria-hidden="true"></span>
+      <span class="z-reg z-hero__reg-tr" aria-hidden="true"></span>
+      <span class="z-reg z-hero__reg-bl" aria-hidden="true"></span>
+      <span class="z-reg z-hero__reg-br" aria-hidden="true"></span>
+
+      <div class="z-hero__grid">
+        <div class="z-hero__content">
+          <div class="z-hero__stack">
+            <h1 class="z-hero__lead-line">Work on ideas worth pursuing.</h1>
+            <div class="z-hero__identity">
+              <p class="z-hero__name">Raven Garcia</p>
+              <p class="z-hero__role mono">Founder’s Associate | Startup Generalist</p>
+            </div>
+          </div>
+
+          <div class="z-hero__actions">
+            <a
+              href="#value"
+              class="z-btn z-btn--primary"
+              data-track="proof_link_click"
+              data-track-label="hero_see_how_i_work"
+            >
+              See how I work <span aria-hidden="true">↓</span>
+            </a>
+            <img
+              src="/images/home/rg-logo-vermilion.png"
+              alt=""
+              width="52"
+              height="52"
+              class="z-hero__monogram"
+              aria-hidden="true"
+            />
+          </div>
         </div>
-        <div class="btn-group hero__actions">
-          <a
-            href="#value"
-            class="btn btn--primary"
-            data-track="proof_link_click"
-            data-track-label="hero_see_how_i_work"
+
+        <div class="z-hero__stage">
+          <div class="z-hero__color-block" aria-hidden="true"></div>
+          <div class="z-hero__halftone-block" aria-hidden="true"></div>
+
+          <figure
+            class="z-head-tracker"
+            id="head-tracker"
+            data-dir="c"
+            aria-label="Interactive risograph portrait of Raven Garcia"
           >
-            See how I work <span aria-hidden="true">↓</span>
-          </a>
+            <div class="z-head-tracker__canvas">
+              {headFrames.map((frame) => (
+                <img
+                  src={frame.src}
+                  alt={frame.key === 'c' ? 'Raven Garcia' : ''}
+                  width="860"
+                  height="860"
+                  class:list={['z-head-frame', { 'is-active': frame.key === 'c' }]}
+                  data-head-frame={frame.key}
+                  loading="eager"
+                  decoding="async"
+                />
+              ))}
+            </div>
+          </figure>
+
+          <img
+            src="/images/home/raven-print.webp"
+            alt=""
+            width="230"
+            height="230"
+            class="z-hero__raven"
+            aria-hidden="true"
+            decoding="async"
+          />
         </div>
       </div>
-
-      <figure class="portrait-frame portrait-frame--hero" aria-label="Portrait placeholder">
-        <div class="portrait-frame__backdrop" aria-hidden="true"></div>
-        <div class="portrait-frame__inner">
-          <span class="badge badge--green">Portrait Slot</span>
-        </div>
-      </figure>
     </div>
   </section>
 
   <!-- 02. VALUE STATEMENT (WHAT I DO) -->
-  <section class="section section--alt" id="value">
-    <div class="container value__grid">
-      <div class="value__content">
-        <h2 class="section-title">What I Do</h2>
-        <p class="value__intro">Hi there! My name is Raven.</p>
-        <p class="value__intro">
+  <section class="z-section z-section--parchment" id="value">
+    <div class="z-container z-value__grid">
+      <div class="z-value__content" data-cutout style="--cut-rot: -1deg;">
+        <div class="z-value__obi" aria-hidden="true"></div>
+        <h2 class="z-section-title">What I Do</h2>
+        <p class="z-value__intro z-value__intro--hi">Hi there! My name is Raven.</p>
+        <p class="z-value__intro">
           I’m a Founder’s Associate for early-stage founders who are building and scaling new
           ventures.
         </p>
-        <p class="value__intro">
+        <p class="z-value__intro">
           I work best with zero-to-one teams that need a hands-on, high-agency generalist to own
           cross-functional projects and support execution across operations.
         </p>
 
-        <div class="role-note card">
+        <div class="z-role-note" data-cutout data-delay="1" style="--cut-rot: 1.2deg;">
           <a
             href="/what-is-a-founders-associate"
-            class="role-note__link mono"
+            class="z-role-note__link mono"
             data-track="proof_link_click"
             data-track-label="value_fa_essay"
           >
@@ -152,70 +215,92 @@ const faqs = [
         </div>
       </div>
 
-      <figure class="portrait-frame portrait-frame--mirror" aria-label="Secondary portrait placeholder">
-        <div class="portrait-frame__backdrop portrait-frame__backdrop--alt" aria-hidden="true"></div>
-        <div class="portrait-frame__inner">
-          <span class="badge">Photo Slot</span>
+      <figure
+        class="z-selfie-cutout"
+        data-cutout
+        data-delay="2"
+        style="--cut-rot: 3deg; --cut-rest: -1.2deg;"
+        aria-label="Retro paper print portrait of Raven Garcia"
+      >
+        <div class="z-selfie-cutout__backing" aria-hidden="true"></div>
+        <div class="z-selfie-cutout__frame">
+          <img
+            src="/images/home/selfie-retro.webp"
+            alt="Raven Garcia in a charcoal striped polo"
+            width="720"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </figure>
     </div>
   </section>
 
   <!-- 03. 2-MINUTE INTRO -->
-  <section class="section" id="intro-video">
-    <div class="container container--prose">
-      <div class="video-card card">
-        <div class="video-card__top">
-          <span class="badge badge--green">2-MIN</span>
+  <section class="z-section z-section--paper" id="intro-video">
+    <div class="z-container z-container--prose">
+      <div class="z-video-sleeve" data-cutout style="--cut-rot: -1.4deg;">
+        <div class="z-video-sleeve__top">
+          <span class="z-stamp z-stamp--vermilion">2-MIN</span>
+          <div class="z-barcode" aria-hidden="true"></div>
         </div>
-        <div class="video-card__screen" aria-label="2-minute introduction video placeholder">
-          <span class="video-card__play" aria-hidden="true">▶</span>
-          <p class="mono video-card__placeholder-label">A quick hello from me 👋</p>
+
+        <div class="z-video-sleeve__screen" aria-label="2-minute introduction video coming soon">
+          <span class="z-video-sleeve__play" aria-hidden="true">▶</span>
+          <p class="mono z-video-sleeve__placeholder-label">coming soon</p>
         </div>
-        <p class="video-card__caption">A quick hello from me 👋</p>
+
+        <p class="z-video-sleeve__caption">A quick hello from me 👋</p>
       </div>
     </div>
   </section>
 
   <!-- 04. SELECTED WORK -->
-  <section class="section section--alt" id="featured-work">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Selected Work</h2>
-        <p class="section-lead">See how I think and build</p>
+  <section class="z-section z-section--kraft" id="featured-work">
+    <div class="z-container">
+      <div class="z-section-header" data-cutout>
+        <h2 class="z-section-title">Selected Work</h2>
+        <p class="z-section-lead">See how I think and build</p>
       </div>
 
-      <div class="grid-2">
-        {selectedWork.map((item) => (
-          <article class="work-card card card--interactive">
-            <div class="work-card__top">
+      <div class="z-work-grid">
+        {selectedWork.map((item, idx) => (
+          <article
+            class:list={['z-work-card', `z-work-card--${idx + 1}`]}
+            data-cutout
+            data-delay={String(idx + 1)}
+            style={idx === 0 ? '--cut-rot: -2.2deg; --cut-rest: -0.6deg;' : '--cut-rot: 2.2deg; --cut-rest: 0.6deg;'}
+          >
+            <div class="z-work-card__top">
               <span
                 class:list={[
-                  'badge',
-                  { 'badge--green': item.badgeTone === 'green' },
-                  { 'badge--charcoal': item.badgeTone === 'charcoal' },
+                  'z-stamp',
+                  { 'z-stamp--green': item.badgeTone === 'green' },
+                  { 'z-stamp--charcoal': item.badgeTone === 'charcoal' },
                 ]}
               >
                 {item.badge}
               </span>
+              <span class="z-work-card__num mono" aria-hidden="true">{item.index}</span>
             </div>
 
-            <h3 class="work-card__title">{item.title}</h3>
-            <p class="work-card__summary">{item.summary}</p>
+            <h3 class="z-work-card__title">{item.title}</h3>
+            <p class="z-work-card__summary">{item.summary}</p>
 
-            <div class="work-card__skills">
-              <span class="mono work-card__skills-label">Skills used</span>
-              <ul class="skill-tags">
+            <div class="z-work-card__skills">
+              <span class="mono z-work-card__skills-label">Skills used</span>
+              <ul class="z-skill-tags">
                 {item.skills.map((skill) => (
-                  <li class="skill-tag mono">{skill}</li>
+                  <li class="z-skill-tag mono">{skill}</li>
                 ))}
               </ul>
             </div>
 
-            <div class="work-card__action">
+            <div class="z-work-card__action">
               <a
                 href={item.href}
-                class="btn btn--secondary"
+                class="z-btn z-btn--secondary"
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 data-track={item.external ? 'outbound_proof_click' : 'proof_link_click'}
@@ -231,25 +316,30 @@ const faqs = [
   </section>
 
   <!-- 05. TESTIMONIAL -->
-  <section class="section" id="testimonial">
-    <div class="container testimonial-wrap">
-      <h2 class="section-title">From a founder I worked with</h2>
-      <div class="testimonial card">
-        <div class="testimonial__left">
-          <img
-            src="/images/testimonials/garett-thackeray.jpg"
-            alt="Garett Thackeray, Founder & CEO of AlphaWave Inc."
-            width="176"
-            height="176"
-            class="testimonial__photo"
-            loading="lazy"
-            decoding="async"
-          />
+  <section class="z-section z-section--paper" id="testimonial">
+    <div class="z-container z-testimonial-wrap">
+      <h2 class="z-section-title" data-cutout>From a founder I worked with</h2>
+
+      <div class="z-testimonial" data-cutout data-delay="1" style="--cut-rot: 1.2deg;">
+        <span class="z-testimonial__bigquote" aria-hidden="true">“</span>
+
+        <div class="z-testimonial__left">
+          <div class="z-testimonial__photo-wrap">
+            <img
+              src="/images/home/garett-print.webp"
+              alt="Garett Thackeray, Founder & CEO of AlphaWave Inc."
+              width="176"
+              height="176"
+              class="z-testimonial__photo"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
           <a
             href="https://alphawave.one"
             target="_blank"
             rel="noopener noreferrer"
-            class="testimonial__logo-wrap"
+            class="z-testimonial__logo-wrap"
             aria-label="AlphaWave Inc."
           >
             <img
@@ -257,14 +347,15 @@ const faqs = [
               alt="AlphaWave Inc. logo"
               width="176"
               height="42"
-              class="testimonial__logo"
+              class="z-testimonial__logo"
               loading="lazy"
               decoding="async"
             />
           </a>
         </div>
-        <div class="testimonial__body">
-          <blockquote class="testimonial__quote">
+
+        <div class="z-testimonial__body">
+          <blockquote class="z-testimonial__quote">
             <p>
               “I worked closely with Raven during a zero-to-one phase where we were operating with
               limited resources, constant change, and a lot of under-defined problems. I had no
@@ -279,7 +370,7 @@ const faqs = [
               and made things easier for me.”
             </p>
           </blockquote>
-          <p class="mono testimonial__author">
+          <p class="mono z-testimonial__author">
             —{' '}
             <a href="https://www.linkedin.com/in/garett-thackeray/" target="_blank" rel="noopener noreferrer">Garett Thackeray</a>, Founder &amp; CEO of{' '}
             <a href="https://alphawave.one" target="_blank" rel="noopener noreferrer">AlphaWave</a> Inc.
@@ -289,26 +380,37 @@ const faqs = [
     </div>
   </section>
 
-  <!-- 06. A DEEPER DIVE TO HOW I WORK -->
-  <section class="section section--charcoal" id="operating-rhythm">
-    <div class="container">
-      <div class="section-header">
-        <h2>A deeper dive to how I work</h2>
+  <!-- 06. A DEEPER DIVE TO HOW I WORK (SCROLL-DRIVEN CARD SPREAD) -->
+  <section class="z-section z-section--charcoal" id="operating-rhythm">
+    <div class="z-container z-dive__wrap">
+      <div class="z-dive__header" data-cutout>
+        <h2 class="z-section-title z-section-title--light">A deeper dive to how I work</h2>
+        <img
+          src="/images/home/pixel-avatar.png"
+          alt="Pixel art avatar of Raven Garcia"
+          width="96"
+          height="96"
+          class="z-dive__pixel"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
-      <div class="grid-2 dive-grid">
-        {deepDives.map((item) => (
+      <div class="z-dive-spread" id="dive-spread">
+        {deepDives.map((item, idx) => (
           <a
             href={item.href}
-            class="dive-card"
+            class:list={['z-dive-card', `z-dive-card--${item.accent}`]}
+            data-spread-card={String(idx)}
             target={item.external ? '_blank' : undefined}
             rel={item.external ? 'noopener noreferrer' : undefined}
             data-track={item.external ? 'outbound_proof_click' : 'proof_link_click'}
             data-track-label={item.trackLabel}
           >
-            <h3 class="dive-card__title">{item.title}</h3>
-            <p class="dive-card__desc">{item.desc}</p>
-            <span class="dive-card__cta mono">
+            <span class="z-dive-card__tab" aria-hidden="true"></span>
+            <h3 class="z-dive-card__title">{item.title}</h3>
+            <p class="z-dive-card__desc">{item.desc}</p>
+            <span class="z-dive-card__cta mono">
               {item.cta} <span aria-hidden="true">{item.external ? '↗' : '→'}</span>
             </span>
           </a>
@@ -318,59 +420,73 @@ const faqs = [
   </section>
 
   <!-- 07. EXPLORATORY CALL CTA -->
-  <section class="section section--alt" id="explore">
-    <div class="container">
-      <div class="cta-poster card">
-        <h2 class="section-title">Let’s work on your ideas.</h2>
-        <p class="cta-poster__copy">
-          Have a problem on your plate you think I could own? Book a low-pressure call to see if
-          there’s a fit. Even if there’s no immediate alignment yet, fret not. We can still trade
-          notes and pick each other’s brains.
-        </p>
-        <div class="btn-group">
-          <a
-            href={SITE.links.calLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--primary"
-            data-track="contact_cta_click"
-            data-track-label="homepage_book_exploratory_call"
-          >
-            Book an exploratory call <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="cta-poster__status mono">
-          {SITE.availabilityItems.map((status) => (
-            <span class="status-item">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>{status}</span>
-            </span>
-          ))}
+  <section class="z-section z-section--parchment" id="explore">
+    <div class="z-container">
+      <div class="z-cta-poster" data-cutout style="--cut-rot: -1.1deg;">
+        <div class="z-cta-poster__obi" aria-hidden="true"></div>
+        <img
+          src="/images/home/rg-logo-ink.png"
+          alt=""
+          width="170"
+          height="170"
+          class="z-cta-poster__watermark"
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <div class="z-cta-poster__inner">
+          <h2 class="z-section-title z-cta-poster__title">Let’s work on your ideas.</h2>
+          <p class="z-cta-poster__copy">
+            Have a problem on your plate you think I could own? Book a low-pressure call to see if
+            there’s a fit. Even if there’s no immediate alignment yet, fret not. We can still trade
+            notes and pick each other’s brains.
+          </p>
+          <div class="z-cta-poster__actions">
+            <a
+              href={SITE.links.calLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="z-btn z-btn--primary"
+              data-track="contact_cta_click"
+              data-track-label="homepage_book_exploratory_call"
+            >
+              Book an exploratory call <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="z-cta-poster__status mono">
+            {SITE.availabilityItems.map((status) => (
+              <span class="z-cta-status-item">
+                <span class="z-cta-status-dot" aria-hidden="true"></span>
+                <span>{status}</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 08. FAQS (4 SHORT, SKIMMABLE QUESTIONS) -->
-  <section class="section" id="faq">
-    <div class="container container--prose">
-      <div class="section-header">
-        <h2 class="section-title">FAQs</h2>
-        <p class="section-lead">Quick answers</p>
+  <section class="z-section z-section--paper" id="faq">
+    <div class="z-container z-container--prose">
+      <div class="z-section-header" data-cutout>
+        <h2 class="z-section-title">FAQs</h2>
+        <p class="z-section-lead">Quick answers</p>
       </div>
 
-      <div class="faq-list">
-        {faqs.map((item) => (
-          <details class="faq-item">
-            <summary class="faq-item__q">
+      <div class="z-faq-list">
+        {faqs.map((item, idx) => (
+          <details class="z-faq-item" data-cutout data-delay={String(idx % 3)}>
+            <summary class="z-faq-item__q">
               <span>{item.q}</span>
-              <span class="faq-item__icon mono" aria-hidden="true">+</span>
+              <span class="z-faq-item__icon mono" aria-hidden="true">+</span>
             </summary>
-            <div class="faq-item__a">
+            <div class="z-faq-item__a">
               <p>
                 {item.a}{' '}
                 {item.linkHref && (
-                  <a href={item.linkHref} class="mono faq-item__link">
+                  <a href={item.linkHref} class="mono z-faq-item__link">
                     {item.linkLabel}
                   </a>
                 )}
@@ -383,59 +499,118 @@ const faqs = [
   </section>
 
   <!-- 09. MORE ABOUT RAVEN -->
-  <section class="section section--alt" id="about">
-    <div class="container container--prose">
-      <h2 class="section-title">More About Raven</h2>
-      <p>
-        My foundation started on the ground floor of real operations: an accountancy degree paired
-        with core business coursework, internal auditing, full-cycle recruitment, special projects
-        and all the unscripted, cross-functional work in between that shaped my generalist nature.
-      </p>
-      <p>
-        Coming from outside a traditional tech track gave me a practical instinct for business
-        logic, user empathy, and turning a half-formed vision into doable workflows. I zoom in, zoom
-        out, fill in blind spots, and keep things moving. I became a Founder’s Associate because I
-        wanted a role that was flexible, not boxed into one methodology or org chart. Something that
-        reflected the real, messy work of early-stage support.
-      </p>
-      <p class="about-closer">
-        If you read this and think, “I want someone like this on my side,” then maybe I already am.
-      </p>
+  <section class="z-section z-section--kraft" id="about">
+    <div class="z-container z-about__grid">
+      <div class="z-about__prose" data-cutout>
+        <h2 class="z-section-title">More About Raven</h2>
+        <p>
+          My foundation started on the ground floor of real operations: an accountancy degree paired
+          with core business coursework, internal auditing, full-cycle recruitment, special projects
+          and all the unscripted, cross-functional work in between that shaped my generalist nature.
+        </p>
+        <p>
+          Coming from outside a traditional tech track gave me a practical instinct for business
+          logic, user empathy, and turning a half-formed vision into doable workflows. I zoom in, zoom
+          out, fill in blind spots, and keep things moving. I became a Founder’s Associate because I
+          wanted a role that was flexible, not boxed into one methodology or org chart. Something that
+          reflected the real, messy work of early-stage support.
+        </p>
+        <p class="z-about-closer">
+          If you read this and think, <em>“I want someone like this on my side,”</em> then maybe I already am.
+        </p>
+        <div class="z-about__cta">
+          <a
+            href="/about"
+            class="z-btn z-btn--secondary"
+            data-track="proof_link_click"
+            data-track-label="homepage_about_outside_work"
+          >
+            Get to know Raven outside work <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="z-about__collage" data-cutout data-delay="2" aria-label="Scrapbook collage of Raven's workspace and symbols">
+        <figure class="z-desk-print">
+          <img
+            src="/images/home/desk-citypop.webp"
+            alt="Raven Garcia working at a dual-monitor desk surrounded by handwritten goal notes"
+            width="1200"
+            height="580"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <img
+          src="/images/home/raven-books.webp"
+          alt="Antique bookplate engraving of a raven reading on a stack of books"
+          width="175"
+          height="210"
+          class="z-about__raven"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <img
+          src="/images/home/rg-logo-vermilion.png"
+          alt=""
+          width="74"
+          height="74"
+          class="z-about__rg"
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </div>
   </section>
 
   <!-- 10. CONTACT -->
-  <section class="section section--no-border" id="contact">
-    <div class="container container--prose">
-      <div class="contact-box card">
-        <div class="contact-box__header">
+  <section class="z-section z-section--paper z-section--no-border" id="contact">
+    <div class="z-container z-container--prose">
+      <div class="z-contact-box" data-cutout>
+        <div class="z-contact-box__header">
           <div>
-            <h2 class="section-title">Contact</h2>
-            <p class="section-lead contact-box__lead">Send Raven a message</p>
+            <h2 class="z-section-title">Contact</h2>
+            <p class="z-section-lead z-contact-box__lead">Send Raven a message</p>
           </div>
-          <a
-            href={SITE.links.contactForm}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mono contact-box__ext"
-            data-track="contact_cta_click"
-            data-track-label="homepage_form_new_tab"
-          >
-            Open form in new tab ↗
-          </a>
+
+          <div class="z-contact-box__right">
+            <div class="z-postage" aria-hidden="true">
+              <img
+                src="/images/home/pixel-avatar.png"
+                alt=""
+                width="56"
+                height="56"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <a
+              href={SITE.links.contactForm}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mono z-contact-box__ext"
+              data-track="contact_cta_click"
+              data-track-label="homepage_form_new_tab"
+            >
+              Open form in new tab ↗
+            </a>
+          </div>
         </div>
 
         <iframe
           src={SITE.links.contactFormEmbed}
           title="Send Raven a message"
-          class="contact-box__iframe"
+          class="z-contact-box__iframe"
           loading="lazy"
         >
           Loading form… If it does not appear, open the form in a new tab.
         </iframe>
 
-        <div class="direct-links">
-          <span class="mono direct-links__label">Direct:</span>
+        <div class="z-direct-links">
+          <span class="mono z-direct-links__label">Direct:</span>
           <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href={SITE.links.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
           <a href={SITE.links.email}>Email</a>
@@ -443,257 +618,679 @@ const faqs = [
       </div>
     </div>
   </section>
-</BaseLayout>
+</HomeZineLayout>
+
+<script is:inline>
+  (() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. CURSOR-FOLLOWING STOP-MOTION HEADSHOT
+    const tracker = document.getElementById('head-tracker');
+    if (tracker) {
+      const frames = Array.from(tracker.querySelectorAll('[data-head-frame]'));
+      const frameMap = new Map(frames.map((el) => [el.getAttribute('data-head-frame'), el]));
+      let activeKey = 'c';
+
+      const setFrame = (frameKey, tiltDeg, shiftX, shiftY) => {
+        if (frameKey !== activeKey && frameMap.has(frameKey)) {
+          frameMap.get(activeKey)?.classList.remove('is-active');
+          frameMap.get(frameKey)?.classList.add('is-active');
+          activeKey = frameKey;
+        }
+        if (!reduced) {
+          tracker.style.setProperty('--head-tilt', `${tiltDeg}deg`);
+          tracker.style.setProperty('--head-x', `${shiftX}px`);
+          tracker.style.setProperty('--head-y', `${shiftY}px`);
+        }
+      };
+
+      const onMove = (e) => {
+        const rect = tracker.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.42;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+
+        // Quantized stop-motion paper shift (steps of 2px)
+        const qx = Math.round(Math.max(-6, Math.min(6, dx / 70)) / 2) * 2;
+        const qy = Math.round(Math.max(-6, Math.min(6, dy / 70)) / 2) * 2;
+
+        if (dist < Math.min(rect.width, rect.height) * 0.16) {
+          setFrame('c', 0, 0, 0);
+          return;
+        }
+
+        // Angle in degrees: -180..180 (0 = right, -90 = up, 90 = down)
+        const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+        if (deg >= -112.5 && deg < -67.5) {
+          setFrame('u', 0, qx, qy);
+        } else if (deg >= -67.5 && deg < -22.5) {
+          setFrame('ur', 1.5, qx, qy);
+        } else if (deg >= -22.5 && deg < 22.5) {
+          setFrame('r', 1, qx, qy);
+        } else if (deg >= 22.5 && deg < 67.5) {
+          // Down-right: right frame + subtle downward paper cutout nod
+          setFrame('r', 2.8, qx, qy + 2);
+        } else if (deg >= 67.5 && deg < 112.5) {
+          setFrame('d', 0, qx, qy + 2);
+        } else if (deg >= 112.5 && deg < 157.5) {
+          // Down-left: left frame + subtle downward paper cutout nod
+          setFrame('l', -2.8, qx, qy + 2);
+        } else if (deg >= -157.5 && deg < -112.5) {
+          setFrame('ul', -1.5, qx, qy);
+        } else {
+          setFrame('l', -1, qx, qy);
+        }
+      };
+
+      window.addEventListener('pointermove', onMove, { passive: true });
+      document.addEventListener('pointerleave', () => setFrame('c', 0, 0, 0));
+    }
+
+    // 2. STOP-MOTION SCROLL POP-IN REVEALS (Bunta-inspired continuous flow)
+    const cutouts = Array.from(document.querySelectorAll('[data-cutout]'));
+    if (reduced || !('IntersectionObserver' in window)) {
+      cutouts.forEach((el) => el.classList.add('is-revealed'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+      );
+      cutouts.forEach((el) => io.observe(el));
+    }
+
+    // 3. BUNTA-INSPIRED SCROLL-DRIVEN CARD SPREAD (Section 06: Deeper Dive)
+    const spreadWrap = document.getElementById('dive-spread');
+    if (spreadWrap && !reduced) {
+      const cards = Array.from(spreadWrap.querySelectorAll('[data-spread-card]'));
+      // Stacked starting offsets (cards begin clustered like a deck in the center, then spread out)
+      const startOffsets = [
+        { x: 36, y: 24, r: -6 },
+        { x: -36, y: 20, r: 5 },
+        { x: 32, y: -22, r: 4 },
+        { x: -32, y: -26, r: -5 },
+      ];
+      const restRotations = [-0.9, 0.8, 0.7, -0.8];
+
+      let ticking = false;
+      const updateSpread = () => {
+        ticking = false;
+        if (window.innerWidth < 760) {
+          cards.forEach((c) => {
+            c.style.removeProperty('--sp-x');
+            c.style.removeProperty('--sp-y');
+            c.style.removeProperty('--sp-r');
+          });
+          return;
+        }
+        const rect = spreadWrap.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // 0 when entering bottom of viewport, 1 when centered
+        const raw = (vh * 0.92 - rect.top) / (vh * 0.56);
+        const clamped = Math.max(0, Math.min(1, raw));
+        // Quantize to 7 discrete stop-motion frames!
+        const t = Math.round(clamped * 7) / 7;
+        const inv = 1 - t;
+
+        cards.forEach((card, i) => {
+          const s = startOffsets[i] || { x: 0, y: 0, r: 0 };
+          const restR = restRotations[i] || 0;
+          const x = (s.x * inv).toFixed(1);
+          const y = (s.y * inv).toFixed(1);
+          const r = (s.r * inv + restR * t).toFixed(2);
+          card.style.setProperty('--sp-x', `${x}%`);
+          card.style.setProperty('--sp-y', `${y}%`);
+          card.style.setProperty('--sp-r', `${r}deg`);
+        });
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateSpread);
+        }
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateSpread();
+    }
+  })();
+</script>
 
 <style>
-  /* Shared Section Titles & Leads */
-  .section-title {
-    font-size: clamp(2.15rem, 4vw, 3rem);
-    line-height: 1.1;
-    margin-bottom: var(--space-3);
+  /* ==========================================================================
+     Sections & Editorial Grounds
+     ========================================================================== */
+  .z-section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    border-bottom: 2px solid var(--z-ink);
+    position: relative;
   }
 
-  .section-lead {
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-    color: var(--color-ink-muted);
-    line-height: 1.35;
-    margin-top: 0;
-    margin-bottom: var(--space-6);
+  .z-section--paper {
+    background-color: transparent;
   }
 
-  .contact-box__lead {
-    margin-bottom: 0;
+  .z-section--parchment {
+    background-color: rgba(233, 222, 198, 0.72);
   }
 
-  /* 01. Hero */
-  .hero {
-    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  .z-section--kraft {
+    background-color: rgba(223, 208, 179, 0.68);
   }
 
-  .hero__grid {
+  .z-section--charcoal {
+    background-color: var(--z-charcoal);
+    color: var(--z-charcoal-ink);
+    background-image: radial-gradient(rgba(243, 235, 218, 0.08) 1.2px, transparent 0);
+    background-size: 14px 14px;
+  }
+
+  .z-section--no-border {
+    border-bottom: none;
+  }
+
+  /* Architectural Section Titles */
+  .z-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .z-section-title {
+    font-family: var(--z-font-poster);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--z-ink);
+    margin: 0 0 0.6rem;
+    text-transform: uppercase;
+  }
+
+  .z-section-title--light {
+    color: var(--z-charcoal-ink);
+    text-shadow: 3px 3px 0 var(--z-vermilion);
+  }
+
+  .z-section-lead {
+    font-family: var(--z-font-script);
+    font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+    color: var(--z-vermilion);
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  /* ==========================================================================
+     01. HERO — Tactile Risograph Poster + Cursor-Following Cutout Headshot
+     ========================================================================== */
+  .z-hero {
+    padding-block: clamp(2.5rem, 6vw, 4.75rem);
+  }
+
+  .z-hero__shell {
+    position: relative;
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .z-hero__reg-tl { top: 0; left: clamp(1.1rem, 4vw, 2.5rem); color: var(--z-ink); }
+  .z-hero__reg-tr { top: 0; right: clamp(1.1rem, 4vw, 2.5rem); color: var(--z-vermilion); }
+  .z-hero__reg-bl { bottom: 0; left: clamp(1.1rem, 4vw, 2.5rem); color: var(--z-cobalt); }
+  .z-hero__reg-br { bottom: 0; right: clamp(1.1rem, 4vw, 2.5rem); color: var(--z-ink); }
+
+  .z-hero__grid {
     display: grid;
-    grid-template-columns: 1.3fr 0.9fr;
-    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: 1.22fr 0.92fr;
+    gap: clamp(2rem, 5vw, 3.5rem);
     align-items: center;
   }
 
-  .hero__stack {
+  .z-hero__stack {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    margin-bottom: var(--space-8);
+    gap: 1.35rem;
+    margin-bottom: 2.2rem;
   }
 
-  .hero__lead-line {
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(2.8rem, 6vw, 4.5rem);
-    color: var(--color-ink);
-    line-height: 1.04;
-    letter-spacing: -0.026em;
+  .z-hero__lead-line {
+    font-family: var(--z-font-poster);
+    font-weight: 400;
+    font-size: clamp(2.85rem, 6.4vw, 5.1rem);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--z-ink);
     margin: 0;
-  }
-
-  .hero__name {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3vw, 2.35rem);
-    font-weight: 500;
-    color: var(--color-accent);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    margin: 0;
-  }
-
-  .hero__role {
-    font-size: var(--text-sm);
-    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-ink-muted);
+    text-shadow: 4px 4px 0 var(--z-mustard);
+  }
+
+  .z-hero__identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-left: 1.1rem;
+    border-left: 5px solid var(--z-vermilion);
+  }
+
+  .z-hero__name {
+    font-family: var(--z-font-serif);
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    font-weight: 800;
+    font-style: italic;
+    color: var(--z-cobalt);
+    line-height: 1.08;
     margin: 0;
   }
 
-  /* Portrait Placeholder Frames (Editorial Cutout + Shape) */
-  .portrait-frame {
+  .z-hero__role {
+    font-size: 0.85rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--z-ink-muted);
+    margin: 0;
+  }
+
+  .z-hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .z-hero__monogram {
+    width: 3.1rem;
+    height: 3.1rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    opacity: 0.88;
+    animation: paper-boil-soft 2.2s steps(2) infinite;
+  }
+
+  /* Hero Stage: Layered Riso Blocks + Animated Headshot + Acid Raven */
+  .z-hero__stage {
     position: relative;
-    margin: 0;
-    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
   }
 
-  .portrait-frame__backdrop {
+  .z-hero__color-block {
     position: absolute;
-    inset: 14px -10px -10px 14px;
-    background-color: var(--color-accent-tint);
-    border: 1.5px solid var(--color-accent);
-    border-radius: var(--radius-md);
+    inset: 1.6rem 0.2rem 0.2rem 2.2rem;
+    background-color: var(--z-mustard);
+    border: 2px solid var(--z-ink);
+    transform: rotate(2.5deg);
     z-index: 0;
   }
 
-  .portrait-frame__backdrop--alt {
-    background-color: var(--color-surface-tint);
-    border-color: var(--color-ink);
+  .z-hero__halftone-block {
+    position: absolute;
+    inset: 0.2rem 2.2rem 1.8rem 0.2rem;
+    background-image: radial-gradient(var(--z-cobalt) 1.8px, transparent 1.8px);
+    background-size: 9px 9px;
+    opacity: 0.45;
+    transform: rotate(-2deg);
+    z-index: 0;
   }
 
-  .portrait-frame__inner {
+  .z-head-tracker {
     position: relative;
-    z-index: 1;
-    aspect-ratio: 4 / 5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-3);
-    text-align: center;
-    padding: var(--space-6);
-    background-color: var(--color-surface);
-    border: 1.5px solid var(--color-ink);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-brutal);
-  }
-
-  .portrait-frame__caption {
-    font-size: 0.78rem;
-    color: var(--color-ink-muted);
+    z-index: 2;
     margin: 0;
-    line-height: 1.5;
+    width: min(100%, 24.5rem);
+    background-color: var(--z-surface);
+    border: 2.5px solid var(--z-ink);
+    box-shadow: var(--z-shadow-lg);
+    padding: 0.75rem 0.75rem 0;
+    transform: translate(var(--head-x, 0px), var(--head-y, 0px)) rotate(var(--head-tilt, -1deg));
+    transition: transform 90ms steps(2);
   }
 
-  /* 02. Value Statement */
-  .value__grid {
+  .z-head-tracker__canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 42%, var(--z-vermilion-tint) 0%, var(--z-paper) 72%);
+    border: 1.5px solid var(--z-ink);
+    border-bottom: none;
+  }
+
+  .z-head-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(3px 3px 0 rgba(31, 29, 26, 0.22));
+  }
+
+  .z-head-frame.is-active {
+    opacity: 1;
+  }
+
+  .z-hero__raven {
+    position: absolute;
+    bottom: -1.6rem;
+    right: -1.4rem;
+    width: clamp(8.5rem, 15vw, 12.2rem);
+    height: auto;
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(4px 4px 0 rgba(31, 29, 26, 0.35));
+    animation: paper-boil 2.4s steps(3) infinite;
+  }
+
+  /* ==========================================================================
+     02. VALUE STATEMENT (WHAT I DO)
+     ========================================================================== */
+  .z-value__grid {
     display: grid;
-    grid-template-columns: 1.25fr 0.85fr;
-    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: 1.2fr 0.85fr;
+    gap: clamp(2.25rem, 5vw, 4.25rem);
     align-items: center;
   }
 
-  .role-note {
-    margin-top: var(--space-6);
-    padding: var(--space-5) var(--space-6);
-    border-left: 4px solid var(--color-accent);
-    box-shadow: var(--shadow-brutal-sm);
+  .z-value__content {
+    position: relative;
+    padding-left: clamp(1.25rem, 2.5vw, 2rem);
   }
 
-  .role-note__text {
-    font-size: var(--text-base);
-    margin-bottom: var(--space-4);
+  .z-value__obi {
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: 0;
+    width: 8px;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--z-vermilion) 0 18px,
+      var(--z-ink) 18px 22px
+    );
   }
 
-  .role-note__text strong {
-    color: var(--color-ink);
+  .z-value__intro {
+    font-size: clamp(1.06rem, 1.4vw, 1.18rem);
+    line-height: 1.65;
+    color: var(--z-ink-soft);
   }
 
-  .role-note__link {
+  .z-value__intro--hi {
+    font-family: var(--z-font-serif);
+    font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+    font-weight: 700;
+    color: var(--z-ink);
+  }
+
+  .z-role-note {
+    margin-top: 1.85rem;
+    padding: 1.15rem 1.35rem;
+    background-color: var(--z-surface);
+    border: 2px solid var(--z-ink);
+    border-left: 7px solid var(--z-cobalt);
+    box-shadow: var(--z-shadow-sm);
+  }
+
+  .z-role-note__link {
     display: inline-block;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 500;
+    color: var(--z-cobalt);
     text-decoration: none;
   }
 
-  .role-note__link:hover {
+  .z-role-note__link:hover {
+    color: var(--z-vermilion);
     text-decoration: underline;
   }
 
-  /* 03. 2-Min Intro Video */
-  .video-card {
-    box-shadow: var(--shadow-brutal);
+  /* Animated Retro Paper Selfie */
+  @keyframes selfie-stopmotion {
+    0%, 100% {
+      transform: translate(0, 0) rotate(-1.4deg);
+    }
+    25% {
+      transform: translate(2px, -3px) rotate(0.9deg);
+    }
+    50% {
+      transform: translate(-1px, -1px) rotate(-0.6deg);
+    }
+    75% {
+      transform: translate(1px, 2px) rotate(1.3deg);
+    }
   }
 
-  .video-card__top {
+  .z-selfie-cutout {
+    position: relative;
+    margin: 0;
+    max-width: 22rem;
+    justify-self: center;
+  }
+
+  .z-selfie-cutout__backing {
+    position: absolute;
+    inset: 12px -12px -12px 12px;
+    background-color: var(--z-forest);
+    border: 2px solid var(--z-ink);
+    z-index: 0;
+    transition: transform 140ms steps(2);
+  }
+
+  .z-selfie-cutout__frame {
+    position: relative;
+    z-index: 1;
+    background-color: var(--z-surface);
+    padding: 0.7rem;
+    border: 2.5px solid var(--z-ink);
+    box-shadow: var(--z-shadow);
+    animation: selfie-stopmotion 2.8s steps(4) infinite;
+    transition: box-shadow 120ms steps(2);
+  }
+
+  .z-selfie-cutout:hover .z-selfie-cutout__frame {
+    animation-play-state: paused;
+    transform: translate(-4px, -4px) rotate(1.4deg) scale(1.02);
+    box-shadow: 9px 9px 0 var(--z-vermilion);
+  }
+
+  .z-selfie-cutout:hover .z-selfie-cutout__backing {
+    transform: translate(4px, 4px) rotate(-1.5deg);
+  }
+
+  .z-selfie-cutout__frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1.5px solid var(--z-ink);
+  }
+
+  /* ==========================================================================
+     03. 2-MINUTE INTRO — Vintage VHS / Tracklist Sleeve
+     ========================================================================== */
+  .z-video-sleeve {
+    position: relative;
+    background-color: var(--z-surface);
+    border: 2.5px solid var(--z-ink);
+    box-shadow: var(--z-shadow-lg);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .z-video-sleeve__top {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    margin-bottom: var(--space-4);
+    justify-content: space-between;
+    margin-bottom: 1.15rem;
   }
 
-  .video-card__screen {
+  .z-barcode {
+    width: 5.5rem;
+    height: 1.35rem;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--z-ink) 0 2px,
+      transparent 2px 4px,
+      var(--z-ink) 4px 7px,
+      transparent 7px 9px,
+      var(--z-ink) 9px 10px,
+      transparent 10px 13px
+    );
+    opacity: 0.75;
+  }
+
+  .z-video-sleeve__screen {
+    position: relative;
     aspect-ratio: 16 / 9;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--space-3);
-    background-color: var(--color-charcoal);
-    color: var(--color-charcoal-ink);
-    border: 1.5px solid var(--color-ink);
-    border-radius: var(--radius-sm);
-    margin-bottom: var(--space-4);
+    gap: 0.9rem;
+    border: 2.5px solid var(--z-ink);
+    overflow: hidden;
+    background-color: var(--z-charcoal);
+    background-image:
+      radial-gradient(rgba(243, 235, 218, 0.09) 1.2px, transparent 0),
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px);
+    background-size: 14px 14px, 100% 4px;
+    margin-bottom: 1rem;
   }
 
-  .video-card__play {
-    width: 3.5rem;
-    height: 3.5rem;
+  .z-video-sleeve__play {
+    position: relative;
+    z-index: 2;
+    width: 4.1rem;
+    height: 4.1rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background-color: var(--color-accent);
-    color: #f8f7f3;
-    border: 1.5px solid var(--color-paper);
-    font-size: 1.1rem;
-    padding-left: 3px;
+    background-color: var(--z-vermilion);
+    color: #fdf7ec;
+    border: 2.5px solid var(--z-paper);
+    box-shadow: 4px 4px 0 var(--z-ink);
+    font-size: 1.25rem;
+    padding-left: 4px;
+    transition: transform 110ms steps(2);
   }
 
-  .video-card__placeholder-label {
-    font-size: 0.78rem;
-    color: var(--color-charcoal-muted);
+  .z-video-sleeve__screen:hover .z-video-sleeve__play {
+    transform: scale(1.08) rotate(-4deg);
+  }
+
+  .z-video-sleeve__placeholder-label {
+    position: relative;
+    z-index: 2;
+    font-size: 0.92rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--z-mustard);
+    background-color: rgba(24, 22, 20, 0.72);
+    padding: 0.35rem 0.9rem;
+    border: 1.5px solid rgba(243, 235, 218, 0.35);
     margin: 0;
   }
 
-  .video-card__caption {
-    font-size: var(--text-sm);
-    color: var(--color-ink-muted);
+  .z-video-sleeve__caption {
+    font-family: var(--z-font-script);
+    font-size: 1.5rem;
+    color: var(--z-ink);
     margin: 0;
   }
 
-  /* 04. Selected Work */
-  .work-card {
+  /* ==========================================================================
+     04. SELECTED WORK — Risograph Dossier Poster Cards
+     ========================================================================== */
+  .z-work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .z-work-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: var(--space-6);
+    padding: clamp(1.5rem, 3vw, 2.15rem);
+    background-color: var(--z-surface);
+    border: 2.5px solid var(--z-ink);
+    box-shadow: var(--z-shadow-lg);
+    transition: transform 120ms steps(2), box-shadow 120ms steps(2);
   }
 
-  .work-card__top {
+  .z-work-card--1 {
+    border-top: 8px solid var(--z-forest);
+  }
+
+  .z-work-card--2 {
+    border-top: 8px solid var(--z-cobalt);
+  }
+
+  .z-work-card:hover {
+    transform: translate(-3px, -3px) rotate(0deg) !important;
+    box-shadow: 10px 10px 0 var(--z-ink);
+  }
+
+  .z-work-card__top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: var(--space-3);
-    margin-bottom: var(--space-4);
-    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1.5px dashed var(--z-rule-strong);
   }
 
-  .work-card__index {
-    font-size: var(--text-xs);
-    color: var(--color-ink-muted);
+  .z-work-card__num {
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--z-vermilion);
+    letter-spacing: -0.04em;
   }
 
-  .work-card__title {
-    font-size: 1.6rem;
-    margin-bottom: var(--space-3);
+  .z-work-card__title {
+    font-family: var(--z-font-serif);
+    font-weight: 800;
+    font-size: clamp(1.55rem, 2.4vw, 1.95rem);
+    line-height: 1.15;
+    color: var(--z-ink);
+    margin: 0 0 0.85rem;
   }
 
-  .work-card__summary {
-    font-size: var(--text-base);
-    margin-bottom: var(--space-5);
+  .z-work-card__summary {
+    font-size: 1.02rem;
+    margin-bottom: 1.4rem;
   }
 
-  .work-card__skills {
+  .z-work-card__skills {
     margin-top: auto;
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border);
-    margin-bottom: var(--space-5);
+    padding-top: 1rem;
+    border-top: 1.5px solid var(--z-rule);
+    margin-bottom: 1.45rem;
   }
 
-  .work-card__skills-label {
+  .z-work-card__skills-label {
     display: block;
     font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-ink-muted);
-    margin-bottom: var(--space-2);
+    letter-spacing: 0.1em;
+    color: var(--z-ink-muted);
+    margin-bottom: 0.55rem;
   }
 
-  .skill-tags {
+  .z-skill-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
@@ -702,313 +1299,569 @@ const faqs = [
     margin: 0;
   }
 
-  .skill-tag {
-    font-size: 0.73rem;
-    padding: 0.2rem 0.5rem;
-    background-color: var(--color-surface-tint);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    color: var(--color-ink-soft);
+  .z-skill-tag {
+    font-size: 0.74rem;
+    padding: 0.22rem 0.55rem;
+    background-color: var(--z-paper-alt);
+    border: 1.25px solid var(--z-ink);
+    color: var(--z-ink);
     margin: 0;
   }
 
-  .work-card__action {
+  .z-work-card__action {
     display: flex;
   }
 
-  /* 05. Testimonial */
-  .testimonial-wrap {
-    max-width: 60rem;
+  /* ==========================================================================
+     05. TESTIMONIAL — Clipped Zine Interview Spread
+     ========================================================================== */
+  .z-testimonial-wrap {
+    max-width: 64rem;
   }
 
-  .testimonial {
+  .z-testimonial {
+    position: relative;
     display: grid;
-    grid-template-columns: 14.5rem minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 1fr);
     gap: clamp(1.75rem, 4vw, 3rem);
     align-items: center;
-    padding: clamp(2rem, 4vw, 3rem);
-    box-shadow: var(--shadow-brutal);
+    padding: clamp(2rem, 4.2vw, 3.25rem);
+    margin-top: 1.75rem;
+    background-color: var(--z-surface);
+    border: 2.5px solid var(--z-ink);
+    box-shadow: var(--z-shadow-cobalt);
+    overflow: hidden;
   }
 
-  .testimonial__left {
+  .z-testimonial__bigquote {
+    position: absolute;
+    top: -1.8rem;
+    right: 1.4rem;
+    font-family: var(--z-font-serif);
+    font-size: 11rem;
+    line-height: 1;
+    color: var(--z-mustard);
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .z-testimonial__left {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-5);
+    gap: 1.25rem;
     padding-right: clamp(1.25rem, 3vw, 2.25rem);
-    border-right: 1px solid var(--color-border);
+    border-right: 2px dashed var(--z-rule-strong);
   }
 
-  .testimonial__photo {
-    width: 11rem;
-    height: 11rem;
+  .z-testimonial__photo-wrap {
+    padding: 0.4rem;
+    background-color: var(--z-paper);
+    border: 2px solid var(--z-ink);
+    box-shadow: 4px 4px 0 var(--z-cobalt);
+    transform: rotate(-2deg);
+  }
+
+  .z-testimonial__photo {
+    width: 10.5rem;
+    height: 10.5rem;
     object-fit: cover;
-    object-position: center 20%;
-    border-radius: 50%;
-    border: 2px solid var(--color-ink);
-    box-shadow: var(--shadow-brutal-sm);
-    flex-shrink: 0;
+    display: block;
+    border: 1px solid var(--z-ink);
   }
 
-  .testimonial__logo-wrap {
+  .z-testimonial__logo-wrap {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    line-height: 0;
   }
 
-  .testimonial__logo {
-    height: 2.5rem;
+  .z-testimonial__logo {
+    height: 2.4rem;
     width: auto;
     max-width: 11rem;
     object-fit: contain;
-    display: block;
     mix-blend-mode: multiply;
   }
 
-  .testimonial__quote {
-    margin: 0 0 var(--space-5);
+  .z-testimonial__quote {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 1.4rem;
   }
 
-  .testimonial__quote p {
-    font-family: var(--font-display);
-    font-size: clamp(1.12rem, 1.9vw, 1.32rem);
-    line-height: 1.5;
-    color: var(--color-ink);
-    margin-bottom: var(--space-4);
+  .z-testimonial__quote p {
+    font-family: var(--z-font-serif);
+    font-size: clamp(1.1rem, 1.85vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--z-ink);
+    margin-bottom: 1rem;
   }
 
-  .testimonial__quote p:last-child {
+  .z-testimonial__quote p:last-child {
     margin-bottom: 0;
   }
 
-  .testimonial__author {
-    font-size: 0.8rem;
-    color: var(--color-ink-muted);
+  .z-testimonial__author {
+    font-size: 0.82rem;
+    color: var(--z-ink-muted);
     margin: 0;
   }
 
-  /* 06. A deeper dive to how I work (Charcoal) */
-  .dive-card {
+  /* ==========================================================================
+     06. A DEEPER DIVE — Scroll-Driven Card Spread (Bunta Beer Inspired)
+     ========================================================================== */
+  .z-dive__wrap {
+    position: relative;
+  }
+
+  .z-dive__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .z-dive__pixel {
+    width: 5.5rem;
+    height: 5.5rem;
+    image-rendering: pixelated;
+    filter: drop-shadow(3px 3px 0 var(--z-mustard));
+    flex-shrink: 0;
+    animation: paper-boil-soft 1.9s steps(2) infinite;
+  }
+
+  .z-dive-spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.65rem;
+  }
+
+  .z-dive-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: var(--space-6);
-    background-color: rgba(244, 240, 230, 0.04);
-    border: 1px solid rgba(244, 240, 230, 0.22);
-    border-radius: var(--radius-md);
+    padding: 1.85rem 1.75rem;
+    background-color: var(--z-surface);
+    color: var(--z-ink);
+    border: 2.5px solid var(--z-charcoal-ink);
+    box-shadow: 6px 6px 0 var(--z-vermilion);
     text-decoration: none;
-    transition:
-      transform var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      background-color var(--duration-fast) var(--ease-out);
+    transform: translate(var(--sp-x, 0%), var(--sp-y, 0%)) rotate(var(--sp-r, 0deg));
+    transition: transform 140ms steps(2), box-shadow 120ms steps(2), background-color 120ms steps(2);
+    will-change: transform;
   }
 
-  .dive-card:hover {
-    transform: translate(-2px, -2px);
-    border-color: var(--color-accent-tint);
-    background-color: rgba(244, 240, 230, 0.08);
+  .z-dive-card--vermilion { box-shadow: 6px 6px 0 var(--z-vermilion); }
+  .z-dive-card--mustard   { box-shadow: 6px 6px 0 var(--z-mustard); }
+  .z-dive-card--cobalt    { box-shadow: 6px 6px 0 var(--z-cobalt); }
+  .z-dive-card--forest    { box-shadow: 6px 6px 0 var(--z-forest); }
+
+  .z-dive-card__tab {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
   }
 
-  .dive-card__title {
-    color: var(--color-charcoal-ink);
-    margin-bottom: var(--space-2);
+  .z-dive-card--vermilion .z-dive-card__tab { background-color: var(--z-vermilion); }
+  .z-dive-card--mustard   .z-dive-card__tab { background-color: var(--z-mustard); }
+  .z-dive-card--cobalt    .z-dive-card__tab { background-color: var(--z-cobalt); }
+  .z-dive-card--forest    .z-dive-card__tab { background-color: var(--z-forest); }
+
+  .z-dive-card:hover {
+    background-color: var(--z-mustard-tint);
+    transform: translate(var(--sp-x, 0%), calc(var(--sp-y, 0%) - 4px)) rotate(0deg) scale(1.015);
+    z-index: 5;
   }
 
-  .dive-card__desc {
-    font-size: var(--text-sm);
-    color: var(--color-charcoal-muted);
-    margin-bottom: var(--space-5);
+  .z-dive-card__title {
+    font-family: var(--z-font-serif);
+    font-weight: 800;
+    font-size: 1.45rem;
+    color: var(--z-ink);
+    margin: 0.25rem 0 0.6rem;
+    line-height: 1.18;
   }
 
-  .dive-card__cta {
+  .z-dive-card__desc {
+    font-size: 0.96rem;
+    color: var(--z-ink-soft);
+    margin-bottom: 1.35rem;
+  }
+
+  .z-dive-card__cta {
     margin-top: auto;
-    font-size: 0.78rem;
-    color: var(--color-accent-tint);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--z-vermilion);
   }
 
-  /* 07. Exploratory Call CTA */
-  .cta-poster {
-    padding: clamp(2rem, 5vw, 3.5rem);
-    border-left: 6px solid var(--color-accent);
-    box-shadow: var(--shadow-brutal-lg);
+  /* ==========================================================================
+     07. EXPLORATORY CALL CTA — Bold Shōwa / Swiss Risograph Gig Poster
+     ========================================================================== */
+  .z-cta-poster {
+    position: relative;
+    background-color: var(--z-surface);
+    border: 3px solid var(--z-ink);
+    box-shadow: 10px 10px 0 var(--z-vermilion);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
   }
 
-  .cta-poster__copy {
-    font-size: var(--text-lg);
-    max-width: 40rem;
-    margin-bottom: var(--space-6);
+  .z-cta-poster__obi {
+    background: linear-gradient(
+      180deg,
+      var(--z-vermilion) 0 42%,
+      var(--z-mustard) 42% 72%,
+      var(--z-cobalt) 72% 100%
+    );
+    border-right: 2.5px solid var(--z-ink);
   }
 
-  .cta-poster__status {
+  .z-cta-poster__watermark {
+    position: absolute;
+    right: 1.75rem;
+    bottom: 1rem;
+    width: 10.5rem;
+    height: auto;
+    opacity: 0.08;
+    pointer-events: none;
+    transform: rotate(-8deg);
+  }
+
+  .z-cta-poster__inner {
+    position: relative;
+    z-index: 1;
+    padding: clamp(2rem, 5vw, 3.6rem);
+  }
+
+  .z-cta-poster__title {
+    text-shadow: 3px 3px 0 var(--z-mustard);
+    margin-bottom: 1rem;
+  }
+
+  .z-cta-poster__copy {
+    font-size: clamp(1.08rem, 1.6vw, 1.24rem);
+    max-width: 42rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .z-cta-poster__status {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2) var(--space-5);
-    margin-top: var(--space-6);
-    margin-bottom: 0;
-    font-size: 0.76rem;
-    color: var(--color-ink-muted);
+    gap: 0.65rem 1.5rem;
+    margin-top: 1.75rem;
+    font-size: 0.78rem;
+    color: var(--z-ink-muted);
   }
 
-  .status-item {
+  .z-cta-status-item {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 0.5rem;
   }
 
-  .status-dot {
-    width: 8px;
-    height: 8px;
+  .z-cta-status-dot {
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background-color: var(--color-accent);
+    background-color: var(--z-forest);
+    border: 1.5px solid var(--z-ink);
     flex-shrink: 0;
   }
 
-  /* 08. FAQs */
-  .faq-list {
+  /* ==========================================================================
+     08. FAQS — Modular Spec-Sheet Index Accordion
+     ========================================================================== */
+  .z-faq-list {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: 0.9rem;
   }
 
-  .faq-item {
-    background-color: var(--color-surface);
-    border: 1.5px solid var(--color-ink);
-    border-radius: var(--radius-sm);
+  .z-faq-item {
+    background-color: var(--z-surface);
+    border: 2px solid var(--z-ink);
+    box-shadow: var(--z-shadow-sm);
   }
 
-  .faq-item__q {
+  .z-faq-item[open] {
+    box-shadow: 5px 5px 0 var(--z-cobalt);
+  }
+
+  .z-faq-item__q {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
-    padding: var(--space-5) var(--space-6);
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 500;
-    color: var(--color-ink);
+    gap: 1rem;
+    padding: 1.2rem 1.45rem;
+    font-family: var(--z-font-serif);
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--z-ink);
     cursor: pointer;
     list-style: none;
   }
 
-  .faq-item__q::-webkit-details-marker {
+  .z-faq-item__q::-webkit-details-marker {
     display: none;
   }
 
-  .faq-item__icon {
+  .z-faq-item__icon {
+    width: 1.9rem;
+    height: 1.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--z-mustard);
+    border: 1.75px solid var(--z-ink);
     font-size: 1.15rem;
-    color: var(--color-accent);
+    color: var(--z-ink);
     flex-shrink: 0;
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform 110ms steps(2), background-color 110ms steps(2);
   }
 
-  .faq-item[open] .faq-item__icon {
+  .z-faq-item[open] .z-faq-item__icon {
     transform: rotate(45deg);
+    background-color: var(--z-vermilion);
+    color: #fdf7ec;
   }
 
-  .faq-item__a {
-    padding: var(--space-4) var(--space-6) var(--space-5);
-    border-top: 1px solid var(--color-border);
+  .z-faq-item__a {
+    padding: 1.1rem 1.45rem 1.35rem;
+    border-top: 1.5px dashed var(--z-rule-strong);
+    background-color: var(--z-surface-warm);
   }
 
-  .faq-item__a p {
-    font-size: var(--text-sm);
+  .z-faq-item__a p {
+    font-size: 0.96rem;
   }
 
-  .faq-item__link {
-    font-size: 0.78rem;
+  .z-faq-item__link {
+    font-size: 0.8rem;
     white-space: nowrap;
   }
 
-  /* 09. More About Raven */
-  .about-closer {
-    margin-top: var(--space-6);
-    padding-left: var(--space-5);
-    border-left: 3px solid var(--color-accent);
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 500;
-    color: var(--color-ink);
-    line-height: 1.35;
+  /* ==========================================================================
+     09. MORE ABOUT RAVEN — Editorial Scrapbook Spread
+     ========================================================================== */
+  .z-about__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: clamp(2rem, 5vw, 3.75rem);
+    align-items: center;
   }
 
-  /* 10. Contact */
-  .contact-box {
+  .z-about__prose p {
+    font-size: 1.04rem;
+    line-height: 1.7;
+  }
+
+  .z-about-closer {
+    margin-top: 1.75rem;
+    padding: 1rem 1.3rem;
+    background-color: var(--z-surface);
+    border: 2px solid var(--z-ink);
+    border-left: 7px solid var(--z-vermilion);
+    box-shadow: var(--z-shadow-sm);
+    font-family: var(--z-font-serif);
+    font-size: clamp(1.22rem, 2vw, 1.42rem);
+    font-style: normal;
+    font-weight: 700;
+    color: var(--z-ink);
+    line-height: 1.38;
+  }
+
+  .z-about-closer em {
+    font-style: italic;
+  }
+
+  .z-about__cta {
+    margin-top: 1.5rem;
+  }
+
+  .z-about__collage {
     position: relative;
-    z-index: 0;
-    box-shadow: var(--shadow-brutal);
-    padding: clamp(1.5rem, 4vw, 2.5rem);
+    padding: 1.5rem 0.75rem 3.2rem;
   }
 
-  .contact-box__header {
+  .z-desk-print {
+    position: relative;
+    margin: 0;
+    background-color: var(--z-surface);
+    padding: 0.7rem;
+    border: 2.5px solid var(--z-ink);
+    box-shadow: var(--z-shadow-lg);
+    transform: rotate(1.6deg);
+  }
+
+  .z-desk-print img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1.5px solid var(--z-ink);
+  }
+
+  .z-about__raven {
+    position: absolute;
+    bottom: -0.9rem;
+    left: -0.9rem;
+    width: clamp(7.2rem, 12.5vw, 9.8rem);
+    height: auto;
+    z-index: 3;
+    filter: drop-shadow(3px 3px 0 rgba(31, 29, 26, 0.32));
+    transform: rotate(-3deg);
+    animation: paper-boil-soft 2.5s steps(2) infinite;
+  }
+
+  .z-about__rg {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.35rem;
+    width: 4rem;
+    height: auto;
+    z-index: 3;
+    mix-blend-mode: multiply;
+    transform: rotate(10deg);
+  }
+
+  /* ==========================================================================
+     10. CONTACT — Mail-Order Zine Postcard
+     ========================================================================== */
+  .z-contact-box {
+    position: relative;
+    background-color: var(--z-surface);
+    border: 2.5px solid var(--z-ink);
+    outline: 2px dashed var(--z-ink);
+    outline-offset: -9px;
+    box-shadow: var(--z-shadow-lg);
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .z-contact-box__header {
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: 1.25rem;
     flex-wrap: wrap;
-    margin-bottom: var(--space-5);
+    margin-bottom: 1.5rem;
   }
 
-  .contact-box__header h2 {
+  .z-contact-box__lead {
     margin-bottom: 0;
   }
 
-  .contact-box__ext {
+  .z-contact-box__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.65rem;
+  }
+
+  .z-postage {
+    width: 4.1rem;
+    height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--z-mustard-tint);
+    border: 2px dashed var(--z-ink);
+    padding: 0.25rem;
+    transform: rotate(3deg);
+  }
+
+  .z-postage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .z-contact-box__ext {
     font-size: 0.78rem;
     text-decoration: none;
   }
 
-  .contact-box__ext:hover {
+  .z-contact-box__ext:hover {
     text-decoration: underline;
   }
 
-  .contact-box__iframe {
+  .z-contact-box__iframe {
     width: 100%;
     min-height: 520px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-paper);
+    border: 2px solid var(--z-ink);
+    background-color: var(--z-paper);
   }
 
-  .direct-links {
+  .z-direct-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-4);
-    margin-top: var(--space-5);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-border);
-    font-size: var(--text-sm);
+    gap: 1rem;
+    margin-top: 1.35rem;
+    padding-top: 1.1rem;
+    border-top: 1.5px dashed var(--z-rule-strong);
+    font-size: 0.92rem;
   }
 
-  .direct-links__label {
-    font-size: 0.74rem;
+  .z-direct-links__label {
+    font-size: 0.76rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-ink-muted);
+    letter-spacing: 0.1em;
+    color: var(--z-ink-muted);
   }
 
-  @media (max-width: 900px) {
-    .hero__grid,
-    .value__grid {
+  /* ==========================================================================
+     Responsive
+     ========================================================================== */
+  @media (max-width: 920px) {
+    .z-hero__grid,
+    .z-value__grid,
+    .z-about__grid {
       grid-template-columns: 1fr;
     }
 
-    .portrait-frame {
-      max-width: 22rem;
+    .z-hero__stage {
+      max-width: 24rem;
+      margin-inline: auto;
+    }
+
+    .z-hero__raven {
+      right: -0.4rem;
+      bottom: -1.1rem;
     }
   }
 
   @media (max-width: 760px) {
-    .testimonial {
+    .z-work-grid,
+    .z-dive-spread,
+    .z-testimonial {
       grid-template-columns: 1fr;
     }
 
-    .testimonial__left {
+    .z-testimonial__left {
       padding-right: 0;
-      padding-bottom: var(--space-5);
+      padding-bottom: 1.35rem;
       border-right: none;
-      border-bottom: 1px solid var(--color-border);
+      border-bottom: 2px dashed var(--z-rule-strong);
+    }
+
+    .z-dive__header {
+      align-items: center;
+    }
+
+    .z-dive__pixel {
+      width: 4.25rem;
+      height: 4.25rem;
     }
   }
 </style>

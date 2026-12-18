@@ -1,0 +1,522 @@
+---
+import '../styles/zine.css';
+import SEOHead from '../components/SEOHead.astro';
+import { SITE, NAV_ITEMS } from '../config/site';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+}
+
+const { title, description, image, ogType, noindex } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" class="zine-html">
+  <head>
+    <SEOHead
+      title={title}
+      description={description}
+      image={image}
+      ogType={ogType}
+      noindex={noindex}
+    />
+  </head>
+  <body class="zine-body">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="z-header">
+      <div class="z-container z-header__inner">
+        <a href="/" class="z-brand" aria-label={`${SITE.name} — Home`}>
+          <span class="z-brand__mark">
+            <img
+              src="/images/home/rg-logo-ink.png"
+              alt=""
+              width="34"
+              height="34"
+              class="z-brand__logo"
+              decoding="async"
+            />
+          </span>
+          <span class="z-brand__text">
+            <span class="z-brand__name">{SITE.name}</span>
+            <span class="z-brand__role">{SITE.role}</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="z-nav-toggle"
+          aria-expanded="false"
+          aria-controls="zine-primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="z-nav-toggle__label">Menu</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path
+              d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="square"
+            />
+          </svg>
+        </button>
+
+        <nav id="zine-primary-nav" class="z-nav" aria-label="Primary">
+          <ul class="z-nav__list">
+            {NAV_ITEMS.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    'z-nav__link',
+                    { 'z-nav__link--cta': item.href === '/contact' },
+                  ]}
+                  data-track={item.href === '/contact' ? 'contact_cta_click' : 'nav_click'}
+                  data-track-label={`header_${item.label.toLowerCase().replace(/\s+/g, '_')}`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="z-footer">
+      <div class="z-container">
+        <div class="z-footer__grid">
+          <div class="z-footer__brand">
+            <div class="z-footer__mark-row">
+              <span class="z-footer__mark">
+                <img
+                  src="/images/home/rg-logo-paper.png"
+                  alt=""
+                  width="36"
+                  height="36"
+                  class="z-footer__logo"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <div>
+                <p class="z-footer__name">{SITE.name}</p>
+                <p class="z-footer__role">{SITE.tagline}</p>
+              </div>
+            </div>
+            <div class="z-footer__status">
+              {SITE.availabilityItems.map((status) => (
+                <span class="z-status-item">
+                  <span class="z-status-dot" aria-hidden="true"></span>
+                  <span>{status}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="z-footer__col">
+            <p class="z-footer__heading">Portfolio</p>
+            <ul class="z-footer__list">
+              <li><a href="/">Home</a></li>
+              {NAV_ITEMS.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="z-footer__col">
+            <p class="z-footer__heading">Selected Artifacts</p>
+            <ul class="z-footer__list">
+              <li>
+                <a
+                  href={SITE.links.bossKanin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="proof_link_click"
+                  data-track-label="footer_boss_kanin"
+                >
+                  Boss Kanin Case Study (Notion) ↗
+                </a>
+              </li>
+              <li>
+                <a href="/what-is-a-founders-associate">What is a Founder’s Associate?</a>
+              </li>
+              <li>
+                <a href="/how-i-made-this-website">How I Made This Website</a>
+              </li>
+              <li>
+                <a href="/how-i-work">How I Work</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="z-footer__bottom">
+          <p>© {currentYear} {SITE.name}</p>
+          <p class="mono">ravengarcia.me</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const toggle = document.querySelector('.z-nav-toggle');
+        const nav = document.getElementById('zine-primary-nav');
+        if (!toggle || !nav) return;
+
+        toggle.addEventListener('click', () => {
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('is-open', !expanded);
+          const label = toggle.querySelector('.z-nav-toggle__label');
+          if (label) label.textContent = expanded ? 'Menu' : 'Close';
+        });
+
+        nav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            toggle.setAttribute('aria-expanded', 'false');
+            nav.classList.remove('is-open');
+            const label = toggle.querySelector('.z-nav-toggle__label');
+            if (label) label.textContent = 'Menu';
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .z-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(243, 235, 218, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--z-ink);
+  }
+
+  .z-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
+    padding-block: 0.7rem;
+  }
+
+  .z-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--z-ink);
+  }
+
+  .z-brand__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.65rem;
+    height: 2.65rem;
+    padding: 0.25rem;
+    background-color: var(--z-mustard);
+    border: 2px solid var(--z-ink);
+    box-shadow: 3px 3px 0 var(--z-vermilion);
+    flex-shrink: 0;
+    transform: rotate(-2deg);
+    transition: transform 120ms steps(2);
+  }
+
+  .z-brand:hover .z-brand__mark {
+    transform: rotate(2deg) scale(1.04);
+  }
+
+  .z-brand__logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .z-brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .z-brand__name {
+    font-family: var(--z-font-serif);
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--z-ink);
+    letter-spacing: -0.02em;
+  }
+
+  .z-brand__role {
+    font-family: var(--z-font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--z-ink-muted);
+    margin-top: 2px;
+  }
+
+  .z-nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
+    background-color: var(--z-surface);
+    color: var(--z-ink);
+    border: 2px solid var(--z-ink);
+    box-shadow: var(--z-shadow-sm);
+    font-family: var(--z-font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+
+  .z-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .z-nav__list li {
+    margin: 0;
+  }
+
+  .z-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0.35rem 0.78rem;
+    font-family: var(--z-font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--z-ink);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: background-color 100ms steps(2), transform 100ms steps(2), border-color 100ms steps(2);
+  }
+
+  .z-nav__link:hover {
+    background-color: var(--z-mustard-tint);
+    border-color: var(--z-ink);
+    color: var(--z-ink);
+    transform: translate(-1px, -1px);
+  }
+
+  .z-nav__link--cta {
+    background-color: var(--z-vermilion);
+    color: #fdf7ec;
+    border: 2px solid var(--z-ink);
+    box-shadow: 3px 3px 0 var(--z-ink);
+    margin-left: 0.4rem;
+  }
+
+  .z-nav__link--cta:hover {
+    background-color: var(--z-ink);
+    color: var(--z-mustard);
+    border-color: var(--z-ink);
+    box-shadow: 4px 4px 0 var(--z-vermilion);
+  }
+
+  /* Footer */
+  .z-footer {
+    background-color: var(--z-charcoal);
+    color: var(--z-charcoal-ink);
+    border-top: 3px solid var(--z-ink);
+    padding-block: 4rem 2.25rem;
+    background-image: radial-gradient(rgba(243, 235, 218, 0.06) 1px, transparent 0);
+    background-size: 14px 14px;
+    position: relative;
+  }
+
+  .z-footer__grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1.2fr;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1.5px dashed rgba(243, 235, 218, 0.25);
+  }
+
+  .z-footer__mark-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .z-footer__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    padding: 0.3rem;
+    background-color: var(--z-vermilion);
+    border: 2px solid var(--z-charcoal-ink);
+    box-shadow: 3px 3px 0 var(--z-mustard);
+    flex-shrink: 0;
+  }
+
+  .z-footer__logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .z-footer__name {
+    font-family: var(--z-font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--z-charcoal-ink);
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .z-footer__role {
+    font-family: var(--z-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--z-mustard);
+    margin: 3px 0 0;
+  }
+
+  .z-footer__status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-family: var(--z-font-mono);
+    font-size: 0.76rem;
+    color: var(--z-charcoal-muted);
+    margin: 0;
+  }
+
+  .z-status-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .z-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--z-mustard);
+    flex-shrink: 0;
+  }
+
+  .z-footer__heading {
+    font-family: var(--z-font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--z-mustard);
+    margin-bottom: 1rem;
+  }
+
+  .z-footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .z-footer__list li {
+    margin-bottom: 0.5rem;
+  }
+
+  .z-footer__list a {
+    color: var(--z-charcoal-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+
+  .z-footer__list a:hover {
+    color: var(--z-paper);
+    text-decoration: underline;
+    text-decoration-color: var(--z-vermilion);
+  }
+
+  .z-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+  }
+
+  .z-footer__bottom p {
+    font-size: 0.78rem;
+    color: var(--z-charcoal-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .z-nav-toggle {
+      display: inline-flex;
+    }
+
+    .z-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--z-paper);
+      border-bottom: 2px solid var(--z-ink);
+      padding: 1rem clamp(1.1rem, 4vw, 2.5rem) 1.5rem;
+    }
+
+    .z-nav.is-open {
+      display: block;
+    }
+
+    .z-nav__list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.45rem;
+    }
+
+    .z-nav__link {
+      min-height: 46px;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--z-ink);
+      background-color: var(--z-surface);
+    }
+
+    .z-nav__link--cta {
+      margin-left: 0;
+      margin-top: 0.4rem;
+      justify-content: center;
+    }
+
+    .z-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

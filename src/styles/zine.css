@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Zine / Tactile Editorial Print System — Homepage V2
+   Scoped exclusively to HomeZineLayout so all other pages stay untouched.
+   ========================================================================== */
+
+:root {
+  /* Paper & Kraft Grounds */
+  --z-paper: #f3ebda;
+  --z-paper-alt: #e9dec6;
+  --z-paper-kraft: #dfd0b3;
+  --z-surface: #faf4e6;
+  --z-surface-warm: #f6eedc;
+
+  /* Anchor Inks (never harsh #000000) */
+  --z-ink: #1f1d1a;
+  --z-ink-soft: #35312c;
+  --z-ink-muted: #5a544b;
+  --z-charcoal: #22201d;
+  --z-charcoal-deep: #181614;
+  --z-charcoal-ink: #f3ebda;
+  --z-charcoal-muted: #cdc3ae;
+
+  /* Risograph Limited-Ink Accents (from Pinterest mood board) */
+  --z-vermilion: #d94426;
+  --z-vermilion-deep: #b83319;
+  --z-vermilion-tint: #f6d5c8;
+  --z-cobalt: #2b4c8c;
+  --z-cobalt-tint: #d5dfef;
+  --z-forest: #2b543e;
+  --z-forest-tint: #d6e4da;
+  --z-mustard: #e0ad34;
+  --z-mustard-tint: #f7e6b7;
+  --z-terracotta: #cc5e31;
+
+  /* Borders & Rules */
+  --z-rule: #c5b89e;
+  --z-rule-strong: #1f1d1a;
+
+  /* Typography — Architectural Mixing */
+  --z-font-poster: 'Archivo Black', 'Impact', sans-serif;
+  --z-font-serif: 'Fraunces', 'Newsreader', Georgia, serif;
+  --z-font-script: 'Caveat', cursive;
+  --z-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --z-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Layout */
+  --z-max: 74rem;
+  --z-prose: 48rem;
+  --z-radius: 2px;
+
+  /* Hard Print Offset Shadows */
+  --z-shadow-sm: 3px 3px 0 var(--z-ink);
+  --z-shadow: 5px 5px 0 var(--z-ink);
+  --z-shadow-lg: 8px 8px 0 var(--z-ink);
+  --z-shadow-riso: 6px 6px 0 var(--z-vermilion);
+  --z-shadow-cobalt: 6px 6px 0 var(--z-cobalt);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html.zine-html {
+  scroll-behavior: smooth;
+  background-color: var(--z-paper);
+  color: var(--z-ink);
+  font-family: var(--z-font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.zine-body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--z-paper);
+  background-image: url('/images/home/paper-texture.jpg');
+  background-size: 420px 420px;
+  background-repeat: repeat;
+  color: var(--z-ink);
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Global tactile grain & weathered poster crease layer */
+body.zine-body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body.zine-body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background-image: url('/images/home/distress-overlay.jpg');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+}
+
+main {
+  flex: 1 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Skip Link & Focus */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.7rem 1rem;
+  background: var(--z-ink);
+  color: var(--z-paper);
+  font-family: var(--z-font-mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+  border: 2px solid var(--z-vermilion);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--z-vermilion);
+  outline-offset: 3px;
+}
+
+/* Shared Base Elements */
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--z-ink-soft);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--z-cobalt);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--z-vermilion);
+}
+
+.mono {
+  font-family: var(--z-font-mono);
+}
+
+.z-container {
+  width: 100%;
+  max-width: var(--z-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 2.5rem);
+}
+
+.z-container--prose {
+  max-width: var(--z-prose);
+}
+
+/* ==========================================================================
+   Tactile Print Primitives: Tape Strips, Registration Marks, Cutout Cards
+   ========================================================================== */
+
+.z-tape {
+  position: absolute;
+  width: 5.5rem;
+  height: 1.55rem;
+  background: rgba(247, 232, 186, 0.72);
+  border-inline: 1px dashed rgba(31, 29, 26, 0.2);
+  box-shadow: 0 1px 2px rgba(31, 29, 26, 0.14);
+  pointer-events: none;
+  z-index: 6;
+  backdrop-filter: blur(1px);
+}
+
+.z-tape--tl {
+  top: -0.7rem;
+  left: -1.1rem;
+  transform: rotate(-18deg);
+}
+
+.z-tape--tr {
+  top: -0.7rem;
+  right: -1.1rem;
+  transform: rotate(16deg);
+}
+
+.z-tape--top {
+  top: -0.8rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 6.5rem;
+}
+
+.z-tape--bl {
+  bottom: -0.65rem;
+  left: -0.9rem;
+  transform: rotate(14deg);
+}
+
+/* Registration Crosshair (+) */
+.z-reg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.z-reg::before,
+.z-reg::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.z-reg::before {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+
+.z-reg::after {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+
+/* Buttons — Hand-Stamped / Risograph Ink Press */
+.z-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.78rem 1.45rem;
+  font-family: var(--z-font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--z-ink);
+  border-radius: var(--z-radius);
+  cursor: pointer;
+  position: relative;
+  transition: transform 110ms steps(2), box-shadow 110ms steps(2), background-color 110ms steps(2);
+}
+
+.z-btn--primary {
+  background-color: var(--z-vermilion);
+  color: #fdf7ec;
+  box-shadow: var(--z-shadow);
+}
+
+.z-btn--primary:hover {
+  background-color: var(--z-ink);
+  color: var(--z-mustard);
+  transform: translate(-2px, -2px) rotate(-0.6deg);
+  box-shadow: 7px 7px 0 var(--z-vermilion);
+}
+
+.z-btn--primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--z-ink);
+}
+
+.z-btn--secondary {
+  background-color: var(--z-surface);
+  color: var(--z-ink);
+  box-shadow: var(--z-shadow-sm);
+}
+
+.z-btn--secondary:hover {
+  background-color: var(--z-mustard);
+  color: var(--z-ink);
+  transform: translate(-2px, -2px) rotate(0.5deg);
+  box-shadow: 5px 5px 0 var(--z-ink);
+}
+
+.z-btn--secondary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--z-ink);
+}
+
+/* Badges / Rubber Stamps */
+.z-stamp {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.62rem;
+  font-family: var(--z-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.75px solid var(--z-ink);
+  background-color: var(--z-surface);
+  color: var(--z-ink);
+  line-height: 1.25;
+}
+
+.z-stamp--green {
+  background-color: var(--z-forest);
+  border-color: var(--z-ink);
+  color: #f4efe2;
+}
+
+.z-stamp--charcoal {
+  background-color: var(--z-ink);
+  border-color: var(--z-ink);
+  color: var(--z-mustard);
+}
+
+.z-stamp--vermilion {
+  background-color: var(--z-vermilion);
+  border-color: var(--z-ink);
+  color: #fdf7ec;
+}
+
+/* ==========================================================================
+   Stop-Motion Paper-Cutout Keyframes & Scroll Reveal Classes
+   ========================================================================== */
+
+@keyframes paper-boil {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-1.4deg);
+  }
+  33% {
+    transform: translate(1px, -1px) rotate(0.9deg);
+  }
+  66% {
+    transform: translate(-1px, 1px) rotate(-0.5deg);
+  }
+}
+
+@keyframes paper-boil-soft {
+  0%, 100% {
+    transform: rotate(-0.8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0.8deg) translateY(-2px);
+  }
+}
+
+@keyframes stamp-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94) rotate(-2.5deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01) rotate(0.9deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+/* Scroll-triggered paper cutout reveal */
+[data-cutout] {
+  opacity: 0;
+  transform: translateY(26px) rotate(var(--cut-rot, -1.8deg)) scale(0.96);
+  transition:
+    opacity 280ms steps(3),
+    transform 340ms steps(4);
+}
+
+[data-cutout].is-revealed {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--cut-rest, 0deg)) scale(1);
+}
+
+[data-cutout][data-delay='1'] {
+  transition-delay: 80ms;
+}
+
+[data-cutout][data-delay='2'] {
+  transition-delay: 160ms;
+}
+
+[data-cutout][data-delay='3'] {
+  transition-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.zine-html {
+    scroll-behavior: auto;
+  }
+
+  [data-cutout] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
