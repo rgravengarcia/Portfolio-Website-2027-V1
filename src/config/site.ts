@@ -1,12 +1,13 @@
 export const SITE = {
   name: 'Raven Garcia',
   role: "Founder's Associate",
-  tagline: "Let's work on your ideas.",
+  tagline: 'Work on ideas worth pursuing.',
   url: 'https://ravengarcia.me',
-  defaultTitle: "Raven Garcia — Founder’s Associate | Let’s work on your ideas.",
+  defaultTitle: 'Raven Garcia — Founder’s Associate | Work on ideas worth pursuing.',
   defaultDescription:
     "Work on ideas worth pursuing. Hi there! My name is Raven. I’m a Founder’s Associate for early-stage founders who are building and scaling new ventures. I work best with zero-to-one teams that need a hands-on, high-agency generalist to own cross-functional projects and support execution across operations.",
-  ogImage: '/og-default.svg',
+  ogImage: '/og-default.jpg',
+  ogImageAlt: 'Raven Garcia — Founder’s Associate. Work on ideas worth pursuing.',
   links: {
     bossKanin:
       'https://torpid-lycra-e7c.notion.site/Boss-Kanin-Case-Study-b99631ca413a8231a9ec019b41316f35',

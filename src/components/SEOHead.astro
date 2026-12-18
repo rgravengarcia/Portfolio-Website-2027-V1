@@ -19,6 +19,11 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, SITE.url).toString();
 const ogImageURL = new URL(image, SITE.url).toString();
+const ogImageType = image.endsWith('.png')
+  ? 'image/png'
+  : image.endsWith('.webp')
+    ? 'image/webp'
+    : 'image/jpeg';
 const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 const isGtm = Boolean(gaMeasurementId && gaMeasurementId.startsWith('GTM-'));
 
@@ -63,14 +68,17 @@ const personSchema = {
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={ogImageURL} />
+<meta property="og:image:type" content={ogImageType} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={SITE.ogImageAlt} />
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageURL} />
+<meta name="twitter:image:alt" content={SITE.ogImageAlt} />
 
 <!-- Structured Data -->
 <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
