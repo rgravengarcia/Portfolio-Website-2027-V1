@@ -21,7 +21,12 @@ export const SITE = {
     whatsapp: 'https://wa.me/+639954006519',
     email: 'mailto:raven@ravengarcia.me',
   },
-  availability: 'Currently open for fractional and full-time capacity · Available for Founder’s Office roles',
+  availability:
+    'Currently open to fractional and full-time partnerships · Available for Founder’s Office roles',
+  availabilityItems: [
+    'Currently open to fractional and full-time partnerships',
+    'Available for Founder’s Office roles',
+  ],
 } as const;
 
 export const NAV_ITEMS = [

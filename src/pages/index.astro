@@ -9,7 +9,7 @@ const selectedWork = [
     badgeTone: 'green',
     title: 'Boss Kanin',
     summary:
-      'A simulated CPG venture testing early-stage GTM thinking, unit economics, offer design, and operations structure before spending capital.',
+      'A simulated CPG venture where I stress-tested GTM thinking, unit economics, offer design, and ops structure before spending a cent.',
     skills: ['Market reasoning', 'Business model logic', 'Operations structure', 'Decision memos'],
     href: SITE.links.bossKanin,
     ctaLabel: 'Explore the case study',
@@ -22,7 +22,7 @@ const selectedWork = [
     badgeTone: 'charcoal',
     title: 'How I Made This Website',
     summary:
-      'How I scoped, vibe-coded, and shipped this static Astro site from five spec docs, using AI with strict human review gates instead of a paid website builder.',
+      'I’m not an engineer. Instead of paying for a drag-and-drop website builder, I wrote five spec docs and shipped this static site using AI (with human review gates at every step so it wouldn’t turn into a slop dumpster).',
     skills: ['Product scoping', 'Context curation', 'AI workflow design', 'QA & trade-offs'],
     href: '/how-i-made-this-website',
     ctaLabel: 'Learn about the process',
@@ -34,23 +34,23 @@ const selectedWork = [
 const deepDives = [
   {
     title: 'How I Work',
-    desc: 'Async-first rhythm, cross-functional strengths, and working boundaries.',
-    cta: 'See operating manual',
+    desc: 'How I run async, where I’m strongest, and where I draw the line.',
+    cta: 'Learn more',
     href: '/how-i-work',
     external: false,
     trackLabel: 'deep_dive_how_i_work',
   },
   {
     title: 'Becoming AI-Native',
-    desc: 'Where AI tools fly in my workflow, and where human review takes over.',
-    cta: 'See AI workflow',
+    desc: 'Where AI does the heavy lifting in my workflow, and where human judgment takes over.',
+    cta: 'Learn more',
     href: '/how-i-work#ai-review',
     external: false,
     trackLabel: 'deep_dive_ai_workflow',
   },
   {
     title: 'What is a Founder’s Associate?',
-    desc: 'How to evaluate if you need one, when to hire one, and when to wait.',
+    desc: 'How to tell if you actually need one, when to hire, and when to wait.',
     cta: 'Read the essay',
     href: '/what-is-a-founders-associate',
     external: false,
@@ -58,8 +58,8 @@ const deepDives = [
   },
   {
     title: 'Essays and Playbooks',
-    desc: 'Thoughts and practical notes on early-stage ops, future of work, flexible SOPs, and startup problem-solving.',
-    cta: 'Browse writing',
+    desc: 'Notes on early-stage ops, the future of work, flexible SOPs, and startup problem-solving.',
+    cta: 'Browse writings',
     href: SITE.links.substack,
     external: true,
     trackLabel: 'deep_dive_substack',
@@ -69,7 +69,7 @@ const deepDives = [
 const faqs = [
   {
     q: 'What are some of the things you can own day to day?',
-    a: 'Scoped outcomes, not a random task queue: building and overseeing AI-assisted workflows, fixing broken ops handoffs, running hiring pipelines, testing pricing or market questions, and moving stalled cross-functional projects across the finish line.',
+    a: 'Real problems that need both business judgment and fast execution. That could mean pressure-testing a pricing or market bet before you spend money, fixing an ops or hiring bottleneck that’s slowing the team down, or building and running AI agent workflows that take repetitive work off everyone’s plate. I start with what makes sense for the business, then use modern tools to get it shipped without waiting on a full team.',
     linkLabel: 'More in How I Work →',
     linkHref: '/how-i-work',
   },
@@ -81,7 +81,7 @@ const faqs = [
   },
   {
     q: 'How do you use AI without producing slop?',
-    a: 'AI compresses my research, first drafts, and lightweight builds. Problem framing, source checks, human nuance, and final accountability stay with me.',
+    a: 'AI handles the first pass: research, rough drafts, and lightweight builds. Framing the problem, checking sources, keeping the nuance, and owning the final call stay with me.',
     linkLabel: 'More in Becoming AI-Native →',
     linkHref: '/how-i-work#ai-review',
   },
@@ -130,11 +130,14 @@ const faqs = [
     <div class="container value__grid">
       <div class="value__content">
         <h2 class="section-title">What I Do</h2>
+        <p class="value__intro">Hi there! My name is Raven.</p>
         <p class="value__intro">
-          Hi! I’m Raven and I’m a Founder’s Associate for early-stage founders who are building and
-          scaling new ventures. I work best with zero-to-one teams that need a hands-on,
-          high-agency generalist to own cross-functional projects and support execution across
-          operations.
+          I’m a Founder’s Associate for early-stage founders who are building and scaling new
+          ventures.
+        </p>
+        <p class="value__intro">
+          I work best with zero-to-one teams that need a hands-on, high-agency generalist to own
+          cross-functional projects and support execution across operations.
         </p>
 
         <div class="role-note card">
@@ -167,9 +170,9 @@ const faqs = [
         </div>
         <div class="video-card__screen" aria-label="2-minute introduction video placeholder">
           <span class="video-card__play" aria-hidden="true">▶</span>
-          <p class="mono video-card__placeholder-label">A quick hello from Raven!</p>
+          <p class="mono video-card__placeholder-label">A quick hello from me 👋</p>
         </div>
-        <p class="video-card__caption">A quick hello from Raven!</p>
+        <p class="video-card__caption">A quick hello from me 👋</p>
       </div>
     </div>
   </section>
@@ -336,10 +339,14 @@ const faqs = [
             Book an exploratory call <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <p class="cta-poster__status mono">
-          <span class="status-dot" aria-hidden="true"></span>
-          {SITE.availability}
-        </p>
+        <div class="cta-poster__status mono">
+          {SITE.availabilityItems.map((status) => (
+            <span class="status-item">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>{status}</span>
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -835,13 +842,20 @@ const faqs = [
   }
 
   .cta-poster__status {
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-2) var(--space-5);
     margin-top: var(--space-6);
     margin-bottom: 0;
     font-size: 0.76rem;
     color: var(--color-ink-muted);
+  }
+
+  .status-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .status-dot {

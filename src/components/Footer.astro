@@ -25,10 +25,14 @@ const currentYear = new Date().getFullYear();
             <p class="site-footer__role">{SITE.tagline}</p>
           </div>
         </div>
-        <p class="site-footer__status">
-          <span class="status-dot" aria-hidden="true"></span>
-          {SITE.availability}
-        </p>
+        <div class="site-footer__status">
+          {SITE.availabilityItems.map((status) => (
+            <span class="status-item">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>{status}</span>
+            </span>
+          ))}
+        </div>
       </div>
 
       <div class="site-footer__col">
@@ -147,13 +151,20 @@ const currentYear = new Date().getFullYear();
   }
 
   .site-footer__status {
-    display: inline-flex;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-2);
     font-family: var(--font-mono);
     font-size: 0.76rem;
     color: var(--color-accent-tint);
     margin: 0;
+  }
+
+  .status-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .status-dot {
