@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://ravengarcia.me',
   defaultTitle: "Raven Garcia — Founder’s Associate | Let’s work on your ideas.",
   defaultDescription:
-    "Raven Garcia is a Founder’s Associate for early-stage founders. A high-agency startup generalist who takes half-formed, cross-functional problems off their plate by pairing AI speed with human judgment.",
+    "Work on ideas worth pursuing. Hi there! My name is Raven. I’m a Founder’s Associate for early-stage founders who are building and scaling new ventures. I work best with zero-to-one teams that need a hands-on, high-agency generalist to own cross-functional projects and support execution across operations.",
   ogImage: '/og-default.svg',
   links: {
     bossKanin:
