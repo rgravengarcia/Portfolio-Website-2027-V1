@@ -69,18 +69,59 @@ const currentYear = new Date().getFullYear();
         <nav id="zine-primary-nav" class="z-nav" aria-label="Primary">
           <ul class="z-nav__list">
             {NAV_ITEMS.map((item) => (
-              <li>
+              <li
+                class:list={[
+                  { 'z-nav__item--has-dropdown': Boolean(item.children?.length) },
+                  { 'z-nav__item--has-tooltip': Boolean(!item.children?.length && item.description) },
+                  { 'z-nav__item--align-right': item.href === '/contact' || item.href === '/about' },
+                ]}
+              >
                 <a
                   href={item.href}
                   class:list={[
                     'z-nav__link',
                     { 'z-nav__link--cta': item.href === '/contact' },
                   ]}
+                  aria-haspopup={item.children?.length ? 'true' : undefined}
                   data-track={item.href === '/contact' ? 'contact_cta_click' : 'nav_click'}
                   data-track-label={`header_${item.label.toLowerCase().replace(/\s+/g, '_')}`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {item.children?.length && (
+                    <span class="z-nav__caret" aria-hidden="true">▾</span>
+                  )}
                 </a>
+
+                {!item.children?.length && item.description && (
+                  <div class="z-nav__tooltip" role="tooltip">
+                    <div class="z-nav__tooltip-box">
+                      <span class="z-nav__tooltip-desc">{item.description}</span>
+                    </div>
+                  </div>
+                )}
+
+                {item.children?.length && (
+                  <div class="z-nav__dropdown" role="menu">
+                    <ul class="z-nav__dropdown-list">
+                      {item.children.map((child) => (
+                        <li role="none">
+                          <a
+                            href={child.href}
+                            role="menuitem"
+                            class="z-nav__dropdown-link"
+                            data-track="nav_click"
+                            data-track-label={`header_dropdown_${child.label.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`}
+                          >
+                            <span class="z-nav__dropdown-title">{child.label}</span>
+                            {child.description && (
+                              <span class="z-nav__dropdown-desc">{child.description}</span>
+                            )}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -143,23 +184,24 @@ const currentYear = new Date().getFullYear();
             <ul class="z-footer__list">
               <li>
                 <a
-                  href={SITE.links.bossKanin}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/boss-kanin"
                   data-track="proof_link_click"
                   data-track-label="footer_boss_kanin"
                 >
-                  Boss Kanin Case Study (Notion) ↗
+                  Boss Kanin Case Study
                 </a>
               </li>
               <li>
+                <a href="/playbooks">Essays &amp; Playbooks</a>
+              </li>
+              <li>
+                <a href="/credentials-kit">Credentials Kit</a>
+              </li>
+              <li>
+                <a href="/becoming-ai-native">Becoming AI-Native</a>
+              </li>
+              <li>
                 <a href="/what-is-a-founders-associate">What is a Founder’s Associate?</a>
-              </li>
-              <li>
-                <a href="/how-i-made-this-website">How I Made This Website</a>
-              </li>
-              <li>
-                <a href="/how-i-work">How I Work</a>
               </li>
             </ul>
           </div>
@@ -167,7 +209,9 @@ const currentYear = new Date().getFullYear();
 
         <div class="z-footer__bottom">
           <p>© {currentYear} {SITE.name}</p>
-          <p class="mono">ravengarcia.me</p>
+          <p class="mono">
+            <a href={SITE.links.email} class="z-footer__email">raven@ravengarcia.me</a>
+          </p>
         </div>
       </div>
     </footer>
@@ -321,11 +365,13 @@ const currentYear = new Date().getFullYear();
 
   .z-nav__list li {
     margin: 0;
+    position: relative;
   }
 
   .z-nav__link {
     display: inline-flex;
     align-items: center;
+    gap: 0.35rem;
     min-height: 38px;
     padding: 0.35rem 0.78rem;
     font-family: var(--z-font-mono);
@@ -337,6 +383,127 @@ const currentYear = new Date().getFullYear();
     text-decoration: none;
     border: 1.5px solid transparent;
     transition: background-color 100ms steps(2), transform 100ms steps(2), border-color 100ms steps(2);
+  }
+
+  .z-nav__caret {
+    font-size: 0.72rem;
+    line-height: 1;
+    transition: transform 120ms steps(2);
+  }
+
+  .z-nav__item--has-dropdown:hover .z-nav__caret,
+  .z-nav__item--has-dropdown:focus-within .z-nav__caret {
+    transform: rotate(180deg);
+  }
+
+  .z-nav__dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 0.5rem;
+    min-width: 17.5rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 130ms steps(2), transform 130ms steps(2), visibility 130ms;
+    z-index: 120;
+  }
+
+  .z-nav__item--has-dropdown:hover .z-nav__dropdown,
+  .z-nav__item--has-dropdown:focus-within .z-nav__dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .z-nav__dropdown-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.45rem;
+    background-color: var(--z-surface);
+    border: 2px solid var(--z-ink);
+    box-shadow: var(--z-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .z-nav__dropdown-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0.55rem 0.7rem;
+    text-decoration: none;
+    color: var(--z-ink);
+    border: 1.5px solid transparent;
+  }
+
+  .z-nav__dropdown-link:hover {
+    background-color: var(--z-mustard-tint);
+    border-color: var(--z-ink);
+    color: var(--z-ink);
+  }
+
+  .z-nav__dropdown-title {
+    font-family: var(--z-font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--z-ink);
+  }
+
+  .z-nav__dropdown-desc {
+    font-family: var(--z-font-sans);
+    font-size: 0.76rem;
+    color: var(--z-ink-muted);
+    line-height: 1.3;
+    text-transform: lowercase;
+  }
+
+  .z-nav__tooltip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 0.5rem;
+    width: max-content;
+    max-width: 15.5rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 130ms steps(2), transform 130ms steps(2), visibility 130ms;
+    z-index: 120;
+  }
+
+  .z-nav__item--align-right .z-nav__tooltip {
+    left: auto;
+    right: 0;
+  }
+
+  .z-nav__item--has-tooltip:hover .z-nav__tooltip,
+  .z-nav__item--has-tooltip:focus-within .z-nav__tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .z-nav__tooltip-box {
+    padding: 0.55rem 0.75rem;
+    background-color: var(--z-surface);
+    border: 2px solid var(--z-ink);
+    box-shadow: var(--z-shadow-sm);
+  }
+
+  .z-nav__tooltip-desc {
+    display: block;
+    font-family: var(--z-font-sans);
+    font-size: 0.76rem;
+    color: var(--z-ink-soft);
+    line-height: 1.35;
+    text-transform: lowercase;
   }
 
   .z-nav__link:hover {
@@ -443,10 +610,11 @@ const currentYear = new Date().getFullYear();
   }
 
   .z-status-dot {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background-color: var(--z-mustard);
+    background-color: var(--z-status-green);
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28);
     flex-shrink: 0;
   }
 
@@ -496,6 +664,17 @@ const currentYear = new Date().getFullYear();
     margin: 0;
   }
 
+  .z-footer__email {
+    color: var(--z-charcoal-muted);
+    text-decoration: none;
+  }
+
+  .z-footer__email:hover {
+    color: var(--z-paper);
+    text-decoration: underline;
+    text-decoration-color: var(--z-vermilion);
+  }
+
   @media (max-width: 860px) {
     .z-nav-toggle {
       display: inline-flex;
@@ -533,6 +712,29 @@ const currentYear = new Date().getFullYear();
       margin-left: 0;
       margin-top: 0.4rem;
       justify-content: center;
+    }
+
+    .z-nav__dropdown {
+      position: static;
+      padding-top: 0.35rem;
+      padding-left: 0.75rem;
+      min-width: 0;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+    }
+
+    .z-nav__dropdown-list {
+      box-shadow: none;
+      border-width: 1.5px;
+      border-left: 3px solid var(--z-ink);
+      background-color: var(--z-paper-alt);
+    }
+
+    .z-nav__caret,
+    .z-nav__tooltip {
+      display: none;
     }
 
     .z-footer__grid {

@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CalInlineEmbed from '../components/CalInlineEmbed.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Book a Call — Raven Garcia"
+  description="Book a low-pressure exploratory call with Raven Garcia to see how I can help with your startup, operations, or Founder’s Office needs."
+>
+  <section class="section page-hero">
+    <div class="container">
+      <p class="eyebrow">Book a Call // Exploratory Conversation</p>
+      <h1 class="page-hero__title">Let’s work on your ideas.</h1>
+      <p class="page-hero__deck">
+        Choose a time that works for you to see how I can help. Even if there’s no immediate
+        alignment yet, we can still trade notes and pick each other’s brains.
+      </p>
+      <div class="page-hero__status mono">
+        {SITE.availabilityItems.map((status) => (
+          <span class="hero-status-item">
+            <span class="hero-status-dot" aria-hidden="true"></span>
+            <span>{status}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--no-border">
+    <div class="container book-shell">
+      <div class="book-embed card">
+        <div class="book-embed__bar">
+          <span class="mono">CAL.COM // EXPLORATORY CALL</span>
+          <a
+            href={SITE.links.calLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mono book-embed__ext"
+            data-track="contact_cta_click"
+            data-track-label="book_page_cal_standalone"
+          >
+            Open Cal.com in new tab ↗
+          </a>
+        </div>
+        <CalInlineEmbed id="cal-inline-book-page" minHeight="680px" />
+      </div>
+
+      <div class="book-alt card card--flat">
+        <p class="mono book-alt__label">Prefer async or direct?</p>
+        <p class="book-alt__text">
+          You can also send a quick note through the contact form or reach out directly on LinkedIn,
+          WhatsApp, or email.
+        </p>
+        <div class="btn-group">
+          <a href="/contact#form" class="btn btn--secondary">Contact Form →</a>
+          <a href="/contact#direct" class="btn btn--secondary">Reach Out Directly →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--color-paper-alt);
+  }
+
+  .page-hero__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .page-hero__deck {
+    font-size: var(--text-lg);
+    max-width: 44rem;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-5);
+  }
+
+  .page-hero__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.5rem;
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+  }
+
+  .hero-status-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-status-green);
+    border: 1.5px solid var(--color-ink);
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    flex-shrink: 0;
+  }
+
+  .book-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .book-embed {
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-brutal);
+    background-color: var(--color-surface);
+  }
+
+  .book-embed__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    background-color: var(--color-charcoal);
+    color: var(--color-charcoal-ink);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid var(--color-ink);
+  }
+
+  .book-embed__ext {
+    color: var(--color-mustard);
+    text-decoration: none;
+    font-size: 0.72rem;
+  }
+
+  .book-embed__ext:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  .book-alt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    border-left: 5px solid var(--color-cobalt);
+  }
+
+  .book-alt__label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-cobalt);
+    margin: 0;
+  }
+
+  .book-alt__text {
+    font-size: var(--text-sm);
+    max-width: 40rem;
+    margin: 0 0 var(--space-1);
+  }
+</style>

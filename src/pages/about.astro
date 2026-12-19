@@ -1,14 +1,375 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const toc = [
+  { id: 'now', label: '01 · What I Do Now' },
+  { id: 'through-line', label: '02 · The Through-Line' },
+  { id: 'non-tech', label: '03 · Non-Tech Builder Posture' },
+  { id: 'outside-work', label: '04 · Life Outside Work' },
+  { id: 'next', label: '05 · Where to Go Next' },
+];
+
+const inflectionPoints = [
+  {
+    period: '2011 to 2016',
+    title: 'Accountancy foundations, minus the accounting career',
+    detail:
+      'Finished a BS in Accountancy at Divine Word College of Legazpi. I liked managerial accounting and management thinking far more than traditional bookkeeping, so I chose operations and business problem-solving instead of a standard finance track.',
+  },
+  {
+    period: '2017 to 2020',
+    title: 'Frontline operations, auditing, and culinary school',
+    detail:
+      'Worked on-site as a Restaurant Auditor (auditing 23 staff across front- and back-of-house standards, controls, and cost leaks), completed a 320-hour Cookery program, and trained under McDonald’s Philippines Management Development Program. Ground-level operations taught me how fast a system breaks when policies ignore reality.',
+  },
+  {
+    period: '2021 to 2023',
+    title: 'Remote multi-location ops & hiring at Pokitrition',
+    detail:
+      'Moved into full-time remote founder and C-suite support across five store locations. Ran full-cycle hiring, built recruitment trackers and virtual-team training manuals, handled biweekly payroll for 40+ employees, produced sales and P&L visibility reports, and untangled customer complaints at the operational root.',
+  },
+  {
+    period: '2024 to Present',
+    title: 'Founder’s Associate & becoming AI-native',
+    detail:
+      'Shifted into founder-side generalist work for early-stage ventures (including contract work with AlphaWave across operations, GTM, and research). At the same time, I moved past casual chat-box AI use into writing real specs, shipping static sites with AI coding agents under human review, and building durable operating systems.',
+  },
+];
+
+const outsideWork = [
+  {
+    label: 'Based in',
+    title: 'Legazpi City, Philippines',
+    text: 'Working fully remote with international teams while staying grounded in a slower, more human-paced home base.',
+  },
+  {
+    label: 'Kitchen & Food',
+    title: 'Culinary-trained & particular about good food',
+    text: 'I took a 320-hour Cookery course in 2019 because I genuinely love how kitchens run, how flavor works, and how a good meal resets a hard week.',
+  },
+  {
+    label: 'Learning & Curiosity',
+    title: 'Always reading, dissecting, or testing something',
+    text: 'Whether it is early-stage startup playbooks, AI agent workflows, or dry comedies like Silicon Valley, I like understanding how systems (and people) actually tick.',
+  },
+  {
+    label: 'Personal Note',
+    title: 'More personal snapshots coming soon',
+    text: 'Draft slot ready for Raven’s chosen hobbies, favorite froyo/food spots, books, or fitness vignettes from her personal notes.',
+  },
+];
 ---
 
 <BaseLayout
-  title="About — Raven Garcia"
-  description="More about Raven Garcia, Founder’s Associate and startup generalist."
+  title="About | Raven Garcia"
+  description="About Raven Garcia: Founder’s Associate and startup generalist. Positioning, career through-line, non-tech builder posture, and life outside work."
+  ogType="profile"
 >
+  <section class="section page-hero">
+    <div class="container">
+      <p class="eyebrow">About // Founder’s Associate</p>
+      <h1 class="page-hero__title">About Raven</h1>
+      <p class="page-hero__deck">
+        If you need someone like this on your side, maybe I already am. I work alongside early-stage
+        founders who have more important problems than owners, turning messy priorities into scoped
+        work, practical systems, and finished outcomes.
+      </p>
+    </div>
+  </section>
+
   <section class="section section--no-border">
-    <div class="container container--prose">
-      <h1>About</h1>
+    <div class="container doc-layout">
+      <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc__box card">
+          <p class="mono doc-toc__title">On this page</p>
+          <ul class="doc-toc__list">
+            {toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="doc-content">
+        <!-- 01 WHAT I DO NOW -->
+        <section id="now" class="doc-block">
+          <p class="eyebrow">01 / Positioning First</p>
+          <h2>What I actually solve today</h2>
+          <p>
+            Early-stage companies rarely fail because the founder lacked ideas. They stall because
+            too many half-built jobs sit in the space between functions: a hiring bottleneck that
+            nobody has scoped, a GTM bet that has not been pressure-tested, an ops process living
+            entirely inside the founder’s head, or repetitive work begging for a cleaner workflow.
+          </p>
+          <p>
+            I step into that space. I zoom in on the details, zoom out to see how the pieces affect
+            the business, fill in blind spots, and keep things moving without needing a manager to
+            hover over every step.
+          </p>
+          <p>
+            If you want the full breakdown of how this role differs from an EA, a Chief of Staff, or
+            a narrow specialist, I wrote a dedicated guide on{' '}
+            <a href="/what-is-a-founders-associate">What is a Founder’s Associate?</a>
+          </p>
+        </section>
+
+        <!-- 02 THROUGH-LINE -->
+        <section id="through-line" class="doc-block">
+          <p class="eyebrow">02 / Career Through-Line</p>
+          <h2>How I got here (the short version)</h2>
+          <p>
+            I did not come up through the traditional Silicon Valley tech track. My path ran through
+            accountancy, restaurant auditing, culinary training, frontline management, and remote
+            multi-location operations before landing in early-stage startup support.
+          </p>
+          <p>
+            It looks non-linear on paper, but the thread is consistent: walk into an environment
+            with real constraints, find where friction or leakage is hiding, build a structure that
+            ordinary people can actually use, and leave the place running calmer than I found it.
+          </p>
+
+          <div class="timeline-list">
+            {inflectionPoints.map((item) => (
+              <article class="timeline-row">
+                <p class="mono timeline-row__period">{item.period}</p>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <!-- 03 NON-TECH BUILDER -->
+        <section id="non-tech" class="doc-block">
+          <p class="eyebrow">03 / Non-Tech Advantage</p>
+          <h2>Optimistic about tech, allergic to hype</h2>
+          <p>
+            I am a non-tech person who is optimistic about technology and stubborn enough to learn
+            how the plumbing works. I am not trying to become a software engineer, and I will not
+            pretend to be one.
+          </p>
+          <p>
+            What I do well is translate a business goal into clear requirements, direct modern AI
+            and lightweight web tools to build useful things fast, and review every output like an
+            operator whose name is on the work. You can inspect that approach directly on{' '}
+            <a href="/how-i-made-this-website">How I Made This Website</a> and{' '}
+            <a href="/becoming-ai-native">Becoming AI-Native</a>.
+          </p>
+        </section>
+
+        <!-- 04 LIFE OUTSIDE WORK -->
+        <section id="outside-work" class="doc-block">
+          <p class="eyebrow">04 / Life Outside Work</p>
+          <h2>The person behind the systems</h2>
+          <p>
+            Work takes up a real part of life, so it helps to know who you are actually collaborating
+            with. A few grounded facts outside the resume:
+          </p>
+
+          <div class="grid-2">
+            {outsideWork.map((card) => (
+              <div class="card card--flat">
+                <p class="mono meta-label">{card.label}</p>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 05 NEXT -->
+        <section id="next" class="doc-block">
+          <div class="doc-next card">
+            <div>
+              <p class="mono doc-next__label">Next step</p>
+              <h3>Want the formal record or ready to talk?</h3>
+              <p>
+                Check my full career history and credentials, or reach out directly if you are
+                building something worth pursuing.
+              </p>
+            </div>
+            <div class="btn-group">
+              <a href="/credentials-kit" class="btn btn--secondary">
+                Credentials Kit →
+              </a>
+              <a
+                href={SITE.links.calLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+                data-track="cal_cta_click"
+                data-track-label="about_cal"
+              >
+                Let’s Talk Ideas ↗
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--color-paper-alt);
+  }
+
+  .page-hero__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .page-hero__deck {
+    font-size: var(--text-lg);
+    max-width: 45rem;
+    color: var(--color-ink-soft);
+  }
+
+  .doc-layout {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .doc-toc {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .doc-toc__box {
+    padding: var(--space-5);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+
+  .doc-toc__title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .doc-toc__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .doc-toc__list li {
+    margin-bottom: var(--space-2);
+  }
+
+  .doc-toc__list a {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    display: block;
+    padding-block: 0.25rem;
+  }
+
+  .doc-toc__list a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .doc-block {
+    padding-bottom: var(--space-12);
+    margin-bottom: var(--space-12);
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: 6rem;
+  }
+
+  .doc-block:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+  }
+
+  .timeline-row__period {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+    margin-bottom: 0;
+    padding-top: 0.2rem;
+  }
+
+  .timeline-row h3 {
+    font-size: 1.18rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .timeline-row p {
+    font-size: var(--text-sm);
+  }
+
+  .meta-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-cobalt);
+    margin-bottom: var(--space-2);
+  }
+
+  .doc-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-brutal);
+    background-color: var(--color-surface);
+  }
+
+  .doc-next__label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-1);
+  }
+
+  @media (max-width: 920px) {
+    .doc-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .doc-toc {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .timeline-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>

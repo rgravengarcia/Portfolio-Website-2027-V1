@@ -1,0 +1,956 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import bossKaninCards from '../data/boss-kanin.json';
+
+interface BossKaninCard {
+  slug: string;
+  section: string;
+  title: string;
+  image: string;
+  preview: string;
+  html: string;
+}
+
+const cards = bossKaninCards as BossKaninCard[];
+const summaryCards = cards.filter((c) => c.section === 'Summary');
+const deeperDiveCards = cards.filter((c) => c.section === 'Deeper Dive');
+const extrasCards = cards.filter((c) => c.section === 'Extras');
+---
+
+<BaseLayout
+  title="Boss Kanin - Case Study | Raven Garcia"
+  description="Boss Kanin is an early-stage, ideation-focused startup simulation: a hybrid of case study, feasibility study, and business plan built around a single-serving hot-water prepped instant rice."
+  ogType="article"
+>
+  <div class="bk-page" id="bk-page-root">
+    <!-- TOP INTRO (EXACT VERBATIM FROM NOTION) -->
+    <section class="section page-hero">
+      <div class="container">
+        <p class="eyebrow">Simulated Startup Case Study // Boss Kanin</p>
+        <h1 class="page-hero__title">Boss Kanin - Case Study</h1>
+
+        <div class="bk-hero-grid">
+          <div class="bk-hero-media">
+            <div class="bk-video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/yrvzhmJ9sCc"
+                title="Boss Kanin Case Study Video"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <a
+              href="https://gamma.app/docs/What-matters-first-kelrjxpcn5uy0ao"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--secondary bk-gamma-btn"
+            >
+              Gamma Deck: What matters first? ↗
+            </a>
+          </div>
+
+          <div class="card bk-intro-card">
+            <p>
+              <strong>Boss Kanin</strong> is an early-stage, ideation-focused startup simulation: a
+              hybrid of case study, feasibility study, and business plan built around a
+              single-serving hot-water prepped instant rice.
+            </p>
+            <p>
+              It exists to test whether the idea deserves to move from concept into evidence by
+              examining the customer problem, market alternatives, product direction, operational
+              path, pricing, GTM, risks, and future scaling logic before real capital, and time are
+              overcommitted.
+            </p>
+            <p>
+              <strong>
+                This body of work is a proof of capability: my startup generalist skills and the
+                ability to turn a rough idea into a methodical business investigation and early-stage
+                execution path.
+              </strong>
+            </p>
+            <p class="mono bk-intro-sig">— Raven Garcia, August 2026</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY GALLERY -->
+    <section class="section">
+      <div class="container">
+        <div class="bk-sec-head">
+          <p class="eyebrow">01 / Summary</p>
+          <h2>Summary</h2>
+          <p class="bk-sec-hint">Click any card to open the full document in a floating view.</p>
+        </div>
+
+        <div class="bk-gallery bk-gallery--single">
+          {summaryCards.map((card) => (
+            <button
+              type="button"
+              class="bk-card bk-card--featured"
+              data-bk-open={card.slug}
+              aria-haspopup="dialog"
+            >
+              <div class="bk-card__cover">
+                <img src={card.image} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="bk-card__body">
+                <h3 class="bk-card__title">{card.title}</h3>
+                <span class="mono bk-card__open" aria-hidden="true">↗</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- DEEPER DIVE GALLERY -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="bk-sec-head">
+          <p class="eyebrow">02 / Deeper Dive</p>
+          <h2>Deeper Dive</h2>
+        </div>
+
+        <div class="bk-gallery">
+          {deeperDiveCards.map((card) => (
+            <button
+              type="button"
+              class="bk-card"
+              data-bk-open={card.slug}
+              aria-haspopup="dialog"
+            >
+              <div class="bk-card__cover">
+                <img src={card.image} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="bk-card__body">
+                <h3 class="bk-card__title">{card.title}</h3>
+                <span class="mono bk-card__open" aria-hidden="true">↗</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRAS GALLERY -->
+    <section class="section section--no-border">
+      <div class="container">
+        <div class="bk-sec-head">
+          <p class="eyebrow">03 / Extras</p>
+          <h2>Extras</h2>
+        </div>
+
+        <div class="bk-gallery">
+          {extrasCards.map((card) => (
+            <button
+              type="button"
+              class="bk-card"
+              data-bk-open={card.slug}
+              aria-haspopup="dialog"
+            >
+              <div class="bk-card__cover">
+                <img src={card.image} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="bk-card__body">
+                <h3 class="bk-card__title">{card.title}</h3>
+                <span class="mono bk-card__open" aria-hidden="true">↗</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- HIDDEN VERBATIM CONTENT TEMPLATES (RENDERED SERVER-SIDE, ZERO TRUNCATION) -->
+  <div hidden aria-hidden="true">
+    {cards.map((card) => (
+      <template
+        id={`bk-tpl-${card.slug}`}
+        data-title={card.title}
+        data-section={card.section}
+        data-image={card.image}
+      >
+        <Fragment set:html={card.html} />
+      </template>
+    ))}
+  </div>
+
+  <!-- FLOATING NOTION-STYLE MODAL OVERLAY -->
+  <div
+    id="bk-modal"
+    class="bk-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bk-modal-title"
+    hidden
+  >
+    <div class="bk-modal__backdrop" data-bk-close></div>
+    <div class="bk-modal__sheet" tabindex="-1">
+      <header class="bk-modal__header">
+        <div class="bk-modal__meta">
+          <span id="bk-modal-section" class="badge"></span>
+          <span id="bk-modal-counter" class="mono bk-modal__counter"></span>
+        </div>
+        <div class="bk-modal__actions">
+          <button type="button" class="bk-icon-btn mono" id="bk-prev" aria-label="Previous page">
+            ← Prev
+          </button>
+          <button type="button" class="bk-icon-btn mono" id="bk-next" aria-label="Next page">
+            Next →
+          </button>
+          <button type="button" class="bk-close-btn mono" data-bk-close aria-label="Close page">
+            ✕ Close
+          </button>
+        </div>
+      </header>
+
+      <div class="bk-modal__body" id="bk-modal-scroll">
+        <div class="bk-modal__cover" id="bk-modal-cover-wrap">
+          <img id="bk-modal-cover" src="" alt="" />
+        </div>
+        <div class="bk-modal__inner">
+          <h2 id="bk-modal-title" class="bk-modal__title"></h2>
+          <div id="bk-modal-content" class="bk-prose"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script define:vars={{ cardOrder: cards.map((c) => c.slug) }}>
+  const modal = document.getElementById('bk-modal');
+  const pageRoot = document.getElementById('bk-page-root');
+  const titleEl = document.getElementById('bk-modal-title');
+  const sectionEl = document.getElementById('bk-modal-section');
+  const counterEl = document.getElementById('bk-modal-counter');
+  const contentEl = document.getElementById('bk-modal-content');
+  const scrollEl = document.getElementById('bk-modal-scroll');
+  const coverWrap = document.getElementById('bk-modal-cover-wrap');
+  const coverImg = document.getElementById('bk-modal-cover');
+  const prevBtn = document.getElementById('bk-prev');
+  const nextBtn = document.getElementById('bk-next');
+
+  let activeIndex = -1;
+  let lastTrigger = null;
+
+  function openCard(slug, pushHash = true) {
+    const idx = cardOrder.indexOf(slug);
+    if (idx === -1) return;
+    const tpl = document.getElementById(`bk-tpl-${slug}`);
+    if (!tpl || !modal || !titleEl || !sectionEl || !counterEl || !contentEl) return;
+
+    activeIndex = idx;
+    titleEl.textContent = tpl.dataset.title || '';
+    sectionEl.textContent = tpl.dataset.section || '';
+    counterEl.textContent = `${idx + 1} / ${cardOrder.length}`;
+    contentEl.innerHTML = tpl.innerHTML;
+
+    if (coverImg && coverWrap) {
+      const imgSrc = tpl.dataset.image || '';
+      if (imgSrc) {
+        coverImg.setAttribute('src', imgSrc);
+        coverImg.setAttribute('alt', `${tpl.dataset.title || ''} header`);
+        coverWrap.hidden = false;
+      } else {
+        coverWrap.hidden = true;
+      }
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    pageRoot?.classList.add('bk-page--blurred');
+    if (scrollEl) scrollEl.scrollTop = 0;
+
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === cardOrder.length - 1;
+
+    if (pushHash) {
+      history.replaceState(null, '', `#${slug}`);
+    }
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    pageRoot?.classList.remove('bk-page--blurred');
+    activeIndex = -1;
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    if (lastTrigger instanceof HTMLElement) {
+      lastTrigger.focus();
+    }
+  }
+
+  // Smooth in-modal Table of Contents scrolling & cross-page jump buttons
+  contentEl?.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+
+    const tocLink = target.closest('[data-bk-toc]');
+    if (tocLink) {
+      e.preventDefault();
+      const targetId = tocLink.getAttribute('data-bk-toc');
+      if (targetId && scrollEl) {
+        const heading = contentEl.querySelector(`#${CSS.escape(targetId)}`);
+        if (heading) {
+          const scrollRect = scrollEl.getBoundingClientRect();
+          const headingRect = heading.getBoundingClientRect();
+          const top = headingRect.top - scrollRect.top + scrollEl.scrollTop - 20;
+          scrollEl.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+
+          heading.classList.remove('bk-heading--flash');
+          void heading.offsetWidth;
+          heading.classList.add('bk-heading--flash');
+        }
+      }
+      return;
+    }
+
+    const jumpBtn = target.closest('[data-bk-jump]');
+    if (jumpBtn) {
+      e.preventDefault();
+      const targetSlug = jumpBtn.getAttribute('data-bk-jump');
+      if (targetSlug) openCard(targetSlug);
+    }
+  });
+
+  document.querySelectorAll('[data-bk-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      lastTrigger = btn;
+      const slug = btn.getAttribute('data-bk-open');
+      if (slug) openCard(slug);
+    });
+  });
+
+  document.querySelectorAll('[data-bk-close]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    if (activeIndex > 0) openCard(cardOrder[activeIndex - 1]);
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    if (activeIndex >= 0 && activeIndex < cardOrder.length - 1) {
+      openCard(cardOrder[activeIndex + 1]);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (modal?.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft' && activeIndex > 0) openCard(cardOrder[activeIndex - 1]);
+    if (e.key === 'ArrowRight' && activeIndex < cardOrder.length - 1) {
+      openCard(cardOrder[activeIndex + 1]);
+    }
+  });
+
+  // Open directly if URL has a card hash
+  const initialHash = window.location.hash.replace(/^#/, '');
+  if (initialHash && cardOrder.includes(initialHash)) {
+    openCard(initialHash, false);
+  }
+</script>
+
+<style>
+  .bk-page {
+    transition: filter 160ms ease-out;
+  }
+
+  .bk-page--blurred {
+    filter: blur(4px);
+    user-select: none;
+  }
+
+  .page-hero {
+    background-color: var(--color-paper-alt);
+  }
+
+  .page-hero__title {
+    margin-bottom: var(--space-6);
+  }
+
+  .bk-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .bk-hero-media {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .bk-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-brutal);
+    background: var(--color-charcoal);
+    overflow: hidden;
+  }
+
+  .bk-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .bk-gamma-btn {
+    align-self: flex-start;
+  }
+
+  .bk-intro-card {
+    box-shadow: var(--shadow-brutal);
+    border-left: 5px solid var(--color-forest);
+  }
+
+  .bk-intro-sig {
+    margin-top: var(--space-4);
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+  }
+
+  .bk-sec-head {
+    margin-bottom: var(--space-6);
+  }
+
+  .bk-sec-hint {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    margin-top: var(--space-2);
+  }
+
+  /* NOTION-STYLE ICON + TITLE GALLERY CARDS */
+  .bk-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .bk-gallery--single {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 26rem;
+  }
+
+  .bk-card {
+    appearance: none;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-brutal-sm);
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    overflow: hidden;
+    transition: transform 110ms ease-out, box-shadow 110ms ease-out;
+  }
+
+  .bk-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .bk-card--featured {
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .bk-card__cover {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    background-color: #e7b874;
+    border-bottom: 2px solid var(--color-ink);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bk-card__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 200ms ease-out;
+  }
+
+  .bk-card:hover .bk-card__cover img {
+    transform: scale(1.04);
+  }
+
+  .bk-card__body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    min-height: 4.1rem;
+  }
+
+  .bk-card__title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    line-height: 1.28;
+    margin: 0;
+    color: var(--color-ink);
+  }
+
+  .bk-card__open {
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    color: var(--color-cobalt);
+    opacity: 0.75;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+
+  .bk-card:hover .bk-card__open {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+
+  /* FLOATING MODAL OVERLAY */
+  .bk-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.75rem, 3vw, 2rem);
+  }
+
+  .bk-modal[hidden] {
+    display: none;
+  }
+
+  .bk-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(31, 29, 26, 0.42);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .bk-modal__sheet {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 58rem;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 2.5px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    box-shadow: 10px 10px 0 var(--color-ink);
+    overflow: hidden;
+  }
+
+  .bk-modal__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+    background-color: var(--color-paper-alt);
+    border-bottom: 2px solid var(--color-ink);
+    flex-shrink: 0;
+  }
+
+  .bk-modal__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .bk-modal__counter {
+    font-size: 0.76rem;
+    color: var(--color-ink-muted);
+  }
+
+  .bk-modal__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .bk-icon-btn,
+  .bk-close-btn {
+    min-height: 38px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .bk-icon-btn {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .bk-icon-btn:hover:not(:disabled) {
+    background: var(--color-mustard);
+  }
+
+  .bk-icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .bk-close-btn {
+    background: var(--color-accent);
+    color: #fdf7ec;
+  }
+
+  .bk-close-btn:hover {
+    background: var(--color-ink);
+    color: var(--color-mustard);
+  }
+
+  .bk-modal__body {
+    overflow-y: auto;
+    padding: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* NOTION-STYLE PAGE COVER HEADER INSIDE MODAL */
+  .bk-modal__cover {
+    width: 100%;
+    height: clamp(115px, 19vw, 185px);
+    background-color: #e7b874;
+    border-bottom: 2px solid var(--color-ink);
+    overflow: hidden;
+  }
+
+  .bk-modal__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .bk-modal__inner {
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  .bk-modal__title {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 2px solid var(--color-ink);
+  }
+
+  /* TABLE OF CONTENTS INSIDE MODAL */
+  .bk-prose :global(.bk-toc) {
+    margin: var(--space-4) 0 var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--color-paper);
+    border: 1.5px solid var(--color-ink);
+    border-left: 5px solid var(--color-mustard);
+    border-radius: var(--radius-sm);
+  }
+
+  .bk-prose :global(.bk-toc__label) {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .bk-prose :global(.bk-toc__list) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.35rem 1.25rem;
+  }
+
+  .bk-prose :global(.bk-toc__list li) {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .bk-prose :global(.bk-toc__list a) {
+    display: inline-block;
+    font-size: var(--text-sm);
+    color: var(--color-cobalt);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding: 0.15rem 0;
+    transition: color 120ms ease-out, border-color 120ms ease-out;
+  }
+
+  .bk-prose :global(.bk-toc__list a:hover) {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-ink);
+  }
+
+  .bk-prose :global(.bk-toc__alpha-grid) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .bk-prose :global(.bk-toc__alpha-link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: background-color 110ms ease-out;
+  }
+
+  .bk-prose :global(.bk-toc__alpha-link:hover) {
+    background-color: var(--color-mustard);
+  }
+
+  /* CROSS-PAGE JUMP BUTTON */
+  .bk-prose :global(.bk-next-wrap) {
+    margin-top: var(--space-6);
+    margin-bottom: 0;
+  }
+
+  .bk-prose :global(.bk-next-link) {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.1rem;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    background-color: var(--color-paper-alt);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-brutal-sm);
+    cursor: pointer;
+    transition: transform 110ms ease-out, background-color 110ms ease-out, box-shadow 110ms ease-out;
+  }
+
+  .bk-prose :global(.bk-next-link:hover) {
+    background-color: var(--color-mustard);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brutal);
+  }
+
+  @keyframes bkHeadingFlash {
+    0% {
+      background-color: rgba(231, 184, 116, 0.55);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+
+  .bk-prose :global(.bk-heading--flash) {
+    animation: bkHeadingFlash 1.2s ease-out;
+    border-radius: 3px;
+  }
+
+  /* VERBATIM PROSE STYLES INSIDE MODAL */
+  .bk-prose :global(h2) {
+    font-family: var(--font-poster);
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-3);
+    text-transform: uppercase;
+  }
+
+  .bk-prose :global(h3) {
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-2);
+  }
+
+  .bk-prose :global(h4),
+  .bk-prose :global(h5) {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-2);
+  }
+
+  .bk-prose :global(p) {
+    margin-bottom: var(--space-4);
+    line-height: 1.68;
+  }
+
+  .bk-prose :global(ul),
+  .bk-prose :global(ol) {
+    margin-bottom: var(--space-4);
+    padding-left: 1.35rem;
+  }
+
+  .bk-prose :global(li) {
+    margin-bottom: var(--space-2);
+    line-height: 1.6;
+  }
+
+  .bk-prose :global(li > p) {
+    margin-bottom: 0.35rem;
+  }
+
+  .bk-prose :global(li > p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .bk-prose :global(.bk-callout) {
+    padding: var(--space-4) var(--space-5);
+    margin: var(--space-5) 0;
+    background-color: var(--color-paper);
+    border: 1.5px solid var(--color-ink);
+    border-left: 5px solid var(--color-cobalt);
+    border-radius: var(--radius-sm);
+  }
+
+  .bk-prose :global(.bk-callout p:last-child),
+  .bk-prose :global(.bk-callout blockquote:last-child) {
+    margin-bottom: 0;
+  }
+
+  .bk-prose :global(.bk-toggle) {
+    margin: var(--space-4) 0;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-paper);
+  }
+
+  .bk-prose :global(.bk-toggle summary) {
+    padding: var(--space-3) var(--space-4);
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--color-ink);
+  }
+
+  .bk-prose :global(.bk-toggle__body) {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .bk-prose :global(.bk-table-wrap) {
+    overflow-x: auto;
+    margin: var(--space-5) 0;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+
+  .bk-prose :global(.bk-table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .bk-prose :global(.bk-table th),
+  .bk-prose :global(.bk-table td) {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .bk-prose :global(.bk-table th) {
+    background-color: #f4dfb8;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+    border-bottom: 2px solid var(--color-ink);
+  }
+
+  .bk-prose :global(.bk-table tbody tr:nth-child(even)) {
+    background-color: rgba(244, 223, 184, 0.16);
+  }
+
+  .bk-prose :global(.bk-table tr.bk-row--green td) {
+    background-color: rgba(45, 117, 74, 0.12);
+    font-weight: 600;
+  }
+
+  .bk-prose :global(.bk-table td ul),
+  .bk-prose :global(.bk-table td ol) {
+    margin-bottom: 0;
+    padding-left: 1.15rem;
+  }
+
+  .bk-prose :global(.bk-hr) {
+    border: 0;
+    border-top: 1.5px solid var(--color-border);
+    margin: var(--space-6) 0;
+  }
+
+  .bk-prose :global(blockquote) {
+    margin: var(--space-5) 0;
+    padding: var(--space-3) var(--space-5);
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-paper);
+    color: var(--color-ink-soft);
+  }
+
+  @media (max-width: 960px) {
+    .bk-hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bk-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bk-gallery {
+      grid-template-columns: 1fr;
+    }
+
+    .bk-gallery--single {
+      max-width: none;
+    }
+
+    .bk-modal__sheet {
+      max-height: 92vh;
+    }
+
+    .bk-prose :global(.bk-toc__list) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

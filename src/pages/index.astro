@@ -63,9 +63,9 @@ const deepDives = [
     title: 'Essays and Playbooks',
     desc: 'Notes on early-stage ops, the future of work, flexible SOPs, and startup problem-solving.',
     cta: 'Browse writings',
-    href: SITE.links.substack,
-    external: true,
-    trackLabel: 'deep_dive_substack',
+    href: '/playbooks',
+    external: false,
+    trackLabel: 'deep_dive_playbooks',
     accent: 'forest',
   },
 ];
@@ -336,7 +336,7 @@ const headFrames = [
             />
           </div>
           <a
-            href="https://alphawave.one"
+            href={SITE.links.alphawave}
             target="_blank"
             rel="noopener noreferrer"
             class="z-testimonial__logo-wrap"
@@ -373,7 +373,7 @@ const headFrames = [
           <p class="mono z-testimonial__author">
             —{' '}
             <a href="https://www.linkedin.com/in/garett-thackeray/" target="_blank" rel="noopener noreferrer">Garett Thackeray</a>, Founder &amp; CEO of{' '}
-            <a href="https://alphawave.one" target="_blank" rel="noopener noreferrer">AlphaWave</a> Inc.
+            <a href={SITE.links.alphawave} target="_blank" rel="noopener noreferrer">AlphaWave</a> Inc.
           </p>
         </div>
       </div>
@@ -438,20 +438,18 @@ const headFrames = [
         <div class="z-cta-poster__inner">
           <h2 class="z-section-title z-cta-poster__title">Let’s work on your ideas.</h2>
           <p class="z-cta-poster__copy">
-            Have a problem on your plate you think I could own? Book a low-pressure call to see if
-            there’s a fit. Even if there’s no immediate alignment yet, fret not. We can still trade
+            Have a problem on your plate you think I could own? Book a low-pressure call to see how
+            I can help. Even if there’s no immediate alignment yet, fret not. We can still trade
             notes and pick each other’s brains.
           </p>
           <div class="z-cta-poster__actions">
             <a
-              href={SITE.links.calLink}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/book-a-call"
               class="z-btn z-btn--primary"
               data-track="contact_cta_click"
               data-track-label="homepage_book_exploratory_call"
             >
-              Book an exploratory call <span aria-hidden="true">↗</span>
+              Book an exploratory call <span aria-hidden="true">→</span>
             </a>
           </div>
           <div class="z-cta-poster__status mono">
@@ -600,20 +598,22 @@ const headFrames = [
           </div>
         </div>
 
-        <iframe
-          src={SITE.links.contactFormEmbed}
-          title="Send Raven a message"
-          class="z-contact-box__iframe"
-          loading="lazy"
-        >
-          Loading form… If it does not appear, open the form in a new tab.
-        </iframe>
+        <div class="z-embed-paper-stage">
+          <iframe
+            src={SITE.links.contactFormEmbed}
+            title="Send Raven a message"
+            class="z-contact-box__iframe z-contact-box__iframe--blended"
+            loading="lazy"
+          >
+            Loading form… If it does not appear, open the form in a new tab.
+          </iframe>
+        </div>
 
         <div class="z-direct-links">
           <span class="mono z-direct-links__label">Direct:</span>
           <a href={SITE.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href={SITE.links.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-          <a href={SITE.links.email}>Email</a>
+          <a href={SITE.links.email}>Email ↗</a>
         </div>
       </div>
     </div>
@@ -1573,11 +1573,12 @@ const headFrames = [
   }
 
   .z-cta-status-dot {
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background-color: var(--z-forest);
+    background-color: var(--z-status-green);
     border: 1.5px solid var(--z-ink);
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
     flex-shrink: 0;
   }
 
@@ -1790,18 +1791,34 @@ const headFrames = [
 
   .z-contact-box__ext {
     font-size: 0.78rem;
+    color: var(--z-cobalt);
     text-decoration: none;
   }
 
   .z-contact-box__ext:hover {
+    color: var(--z-vermilion);
     text-decoration: underline;
   }
 
+  .z-embed-paper-stage {
+    border: 2px solid var(--z-ink);
+    background-color: var(--z-surface);
+    background-image: url('/images/home/paper-texture.jpg');
+    background-size: 420px 420px;
+    background-repeat: repeat;
+  }
+
   .z-contact-box__iframe {
+    display: block;
     width: 100%;
     min-height: 520px;
-    border: 2px solid var(--z-ink);
-    background-color: var(--z-paper);
+    border: 0;
+    background-color: transparent;
+  }
+
+  .z-contact-box__iframe--blended {
+    mix-blend-mode: multiply;
+    filter: sepia(0.14) contrast(1.03);
   }
 
   .z-direct-links {

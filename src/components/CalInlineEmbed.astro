@@ -1,0 +1,133 @@
+---
+export interface Props {
+  id: string;
+  calLink?: string;
+  minHeight?: string;
+}
+
+const {
+  id,
+  calLink = 'ravengarcia/lets-talk-ideas',
+  minHeight = '640px',
+} = Astro.props;
+---
+
+<div class="cal-paper-stage" style={`--cal-min-h: ${minHeight};`}>
+  <div id={id} class="cal-paper-mount" data-cal-inline-mount={calLink}></div>
+</div>
+
+<script is:inline define:vars={{ mountId: id, calLink }}>
+  (() => {
+    const mount = document.getElementById(mountId);
+    if (!mount || mount.dataset.calLoaded === 'true') return;
+    mount.dataset.calLoaded = 'true';
+
+    (function (C, A, L) {
+      let p = function (a, ar) {
+        a.q.push(ar);
+      };
+      let d = C.document;
+      C.Cal =
+        C.Cal ||
+        function () {
+          let cal = C.Cal;
+          let ar = arguments;
+          if (!cal.loaded) {
+            cal.ns = {};
+            cal.q = cal.q || [];
+            d.head.appendChild(d.createElement('script')).src = A;
+            cal.loaded = true;
+          }
+          if (ar[0] === L) {
+            const api = function () {
+              p(api, arguments);
+            };
+            const namespace = ar[1];
+            api.q = api.q || [];
+            if (typeof namespace === 'string') {
+              cal.ns[namespace] = cal.ns[namespace] || api;
+              p(cal.ns[namespace], ar);
+              p(cal, ['initNamespace', namespace]);
+            } else {
+              p(cal, ar);
+            }
+            return;
+          }
+          p(cal, ar);
+        };
+    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+    const ns = mountId.replace(/[^a-zA-Z0-9]/g, '');
+    window.Cal('init', ns, { origin: 'https://cal.com' });
+
+    window.Cal.ns[ns]('inline', {
+      elementOrSelector: `#${mountId}`,
+      calLink: calLink,
+      config: {
+        layout: 'month_view',
+        theme: 'light',
+      },
+    });
+
+    window.Cal.ns[ns]('ui', {
+      theme: 'light',
+      hideEventTypeDetails: false,
+      layout: 'month_view',
+      cssVarsPerTheme: {
+        light: {
+          'cal-brand': '#d94426',
+          'cal-brand-emphasis': '#b83319',
+          'cal-brand-text': '#fdf7ec',
+          'cal-brand-subtle': '#f6d5c8',
+          'cal-bg': '#faf4e6',
+          'cal-bg-emphasis': '#e9dec6',
+          'cal-bg-subtle': '#f3ebda',
+          'cal-bg-muted': '#f2e8d2',
+          'cal-bg-inverted': '#1f1d1a',
+          'cal-text': '#1f1d1a',
+          'cal-text-emphasis': '#1f1d1a',
+          'cal-text-subtle': '#35312c',
+          'cal-text-muted': '#5a544b',
+          'cal-border': '#c5b89e',
+          'cal-border-emphasis': '#1f1d1a',
+          'cal-border-subtle': '#dfd0b3',
+          'cal-border-booker': '#1f1d1a',
+        },
+      },
+    });
+  })();
+</script>
+
+<style>
+  .cal-paper-stage {
+    position: relative;
+    width: 100%;
+    min-height: var(--cal-min-h, 640px);
+    background-color: #faf4e6;
+    background-image: url('/images/home/paper-texture.jpg');
+    background-size: 420px 420px;
+    background-repeat: repeat;
+    overflow: hidden;
+  }
+
+  /* Soft paper-grain glaze over the themed Cal.com embed */
+  .cal-paper-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background-image: url('/images/home/paper-texture.jpg');
+    background-size: 420px 420px;
+    background-repeat: repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.24;
+  }
+
+  .cal-paper-mount {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: var(--cal-min-h, 640px);
+  }
+</style>

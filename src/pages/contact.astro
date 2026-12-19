@@ -1,92 +1,300 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CalInlineEmbed from '../components/CalInlineEmbed.astro';
 import { SITE } from '../config/site';
 ---
 
 <BaseLayout
   title="Contact — Raven Garcia"
-  description="Start a low-pressure conversation with Raven Garcia about Founder’s Associate roles or bounded founder-side engagements."
+  description="Choose how to connect with Raven Garcia: book a low-pressure call on Cal.com, send a note via the contact form, or reach out directly on LinkedIn, WhatsApp, or email."
 >
   <section class="section page-hero">
     <div class="container">
-      <p class="eyebrow">Contact // Low-Pressure Next Step</p>
+      <p class="eyebrow">Contact // Choose Your Route</p>
       <h1 class="page-hero__title">Start a conversation</h1>
       <p class="page-hero__deck">
-        If you are an early-stage founder or lean team with bounded, cross-functional work that
-        needs a reliable owner—or if you are hiring for a Founder’s Associate role—use the short
-        form below to share a few lines of context.
+        Pick whichever way works best for you. Book a low-pressure call, send a quick note through
+        the form, or reach out directly.
       </p>
+      <div class="page-hero__status mono">
+        {SITE.availabilityItems.map((status) => (
+          <span class="hero-status-item">
+            <span class="hero-status-dot" aria-hidden="true"></span>
+            <span>{status}</span>
+          </span>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="section section--no-border">
-    <div class="container contact-grid">
-      <div class="contact-info">
-        <div class="card contact-card">
-          <p class="mono contact-card__label">Helpful context to include</p>
-          <h2>Keep it short and practical</h2>
-          <ul>
-            <li>What you are building and what stage your team is at.</li>
-            <li>The specific problem, project, or role you are thinking about.</li>
-            <li>Whether you prefer an async reply or a short exploratory call.</li>
-          </ul>
+    <div class="container contact-shell">
+      <!-- 3-OPTION CHOICE SELECTOR -->
+      <div class="choice-grid" role="tablist" aria-label="Choose how to contact Raven">
+        <button
+          type="button"
+          role="tab"
+          id="tab-book"
+          aria-selected="true"
+          aria-controls="panel-book"
+          class="choice-card is-active"
+          data-contact-tab="book"
+        >
+          <span class="choice-card__top">
+            <span class="mono choice-card__num">01</span>
+            <span class="choice-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="16" stroke="currentColor" stroke-width="2" />
+                <path d="M3 10H21" stroke="currentColor" stroke-width="2" />
+                <path d="M8 3V7M16 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+                <rect x="7" y="13" width="3" height="3" fill="currentColor" />
+                <rect x="13" y="13" width="4" height="3" fill="currentColor" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice-card__title">Book a Call</span>
+          <span class="choice-card__desc">Choose a time and see how I can help.</span>
+        </button>
 
-          <div class="contact-fallback">
-            <p class="mono contact-fallback__label">Prefer opening the form directly?</p>
-            <p>
-              If the embedded form does not load cleanly on your browser or mobile device, open the
-              hosted Google Form directly in a new tab.
-            </p>
+        <button
+          type="button"
+          role="tab"
+          id="tab-form"
+          aria-selected="false"
+          aria-controls="panel-form"
+          class="choice-card"
+          data-contact-tab="form"
+        >
+          <span class="choice-card__top">
+            <span class="mono choice-card__num">02</span>
+            <span class="choice-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="3" width="16" height="18" stroke="currentColor" stroke-width="2" />
+                <path d="M8 8H16M8 12H16M8 16H13" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice-card__title">Contact Form</span>
+          <span class="choice-card__desc">Send me a note with a few lines of context.</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-direct"
+          aria-selected="false"
+          aria-controls="panel-direct"
+          class="choice-card"
+          data-contact-tab="direct"
+        >
+          <span class="choice-card__top">
+            <span class="mono choice-card__num">03</span>
+            <span class="choice-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M3 11L21 4L14 21L11 13L3 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" />
+              </svg>
+            </span>
+          </span>
+          <span class="choice-card__title">Reach Out Directly</span>
+          <span class="choice-card__desc">Message me on LinkedIn, WhatsApp, or Email.</span>
+        </button>
+      </div>
+
+      <!-- PANEL 1: CAL.COM BOOKING -->
+      <div
+        id="panel-book"
+        role="tabpanel"
+        aria-labelledby="tab-book"
+        class="contact-panel"
+        data-contact-panel="book"
+      >
+        <div class="contact-embed card">
+          <div class="contact-embed__bar">
+            <span class="mono">CAL.COM // BOOK AN EXPLORATORY CALL</span>
+            <a
+              href={SITE.links.calLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mono contact-embed__ext"
+              data-track="contact_cta_click"
+              data-track-label="contact_page_cal_standalone"
+            >
+              Open Cal.com in new tab ↗
+            </a>
+          </div>
+          <CalInlineEmbed id="cal-inline-contact" minHeight="660px" />
+        </div>
+      </div>
+
+      <!-- PANEL 2: CONTACT FORM -->
+      <div
+        id="panel-form"
+        role="tabpanel"
+        aria-labelledby="tab-form"
+        class="contact-panel"
+        data-contact-panel="form"
+        hidden
+      >
+        <div class="contact-embed card">
+          <div class="contact-embed__bar">
+            <span class="mono">CONTACT FORM // SEND A MESSAGE</span>
             <a
               href={SITE.links.contactForm}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn--primary"
+              class="mono contact-embed__ext"
               data-track="contact_cta_click"
-              data-track-label="contact_page_direct_google_form"
+              data-track-label="contact_embed_header_open"
             >
-              Open Contact Form in New Tab ↗
+              Open form in new tab ↗
             </a>
           </div>
-        </div>
-
-        <div class="card card--flat privacy-note">
-          <p class="mono privacy-note__label">Privacy & data note</p>
-          <p>
-            Submissions are handled via Google Forms and used only to respond to your inquiry.
-            Please avoid sending confidential credentials or sensitive personal data through the
-            initial form.
-          </p>
-          <p class="mono privacy-note__status">{SITE.availability}</p>
+          <div class="embed-paper-stage">
+            <iframe
+              src={SITE.links.contactFormEmbed}
+              title="Raven Garcia Contact Form"
+              class="contact-embed__iframe contact-embed__iframe--blended"
+              loading="lazy"
+            >
+              Loading contact form… If it does not appear, please open the form in a new tab.
+            </iframe>
+          </div>
         </div>
       </div>
 
-      <div class="contact-embed card">
-        <div class="contact-embed__bar">
-          <span class="mono">GOOGLE FORMS // DIRECT INQUIRY</span>
-          <a
-            href={SITE.links.contactForm}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mono contact-embed__ext"
-            data-track="contact_cta_click"
-            data-track-label="contact_embed_header_open"
-          >
-            Open standalone ↗
-          </a>
+      <!-- PANEL 3: CONTACT ME DIRECTLY -->
+      <div
+        id="panel-direct"
+        role="tabpanel"
+        aria-labelledby="tab-direct"
+        class="contact-panel"
+        data-contact-panel="direct"
+        hidden
+      >
+        <div class="contact-embed card">
+          <div class="contact-embed__bar">
+            <span class="mono">DIRECT CHANNELS // LINKEDIN · WHATSAPP · EMAIL</span>
+            <span class="mono contact-embed__hint">Click any card to open ↗</span>
+          </div>
+          <div class="direct-box-body">
+            <div class="direct-grid">
+              <a
+                href={SITE.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="direct-card direct-card--cobalt"
+                data-track="contact_cta_click"
+                data-track-label="contact_direct_linkedin"
+              >
+                <span class="direct-card__stamp" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <rect x="2.5" y="2.5" width="19" height="19" stroke="currentColor" stroke-width="2" />
+                    <circle cx="7.5" cy="7.5" r="1.35" fill="currentColor" />
+                    <path d="M7.5 10.5V17" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" />
+                    <path
+                      d="M11.5 17V10.5M11.5 12.6C11.5 11.2 12.6 10.4 14 10.4C15.5 10.4 16.5 11.3 16.5 13V17"
+                      stroke="currentColor"
+                      stroke-width="2.1"
+                      stroke-linecap="square"
+                    />
+                  </svg>
+                </span>
+                <div class="direct-card__body">
+                  <span class="mono direct-card__kicker">Direct Message</span>
+                  <h2 class="direct-card__title">LinkedIn <span aria-hidden="true">↗</span></h2>
+                  <p class="direct-card__meta mono">linkedin.com/in/raven-garcia</p>
+                </div>
+              </a>
+
+              <a
+                href={SITE.links.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="direct-card direct-card--forest"
+                data-track="contact_cta_click"
+                data-track-label="contact_direct_whatsapp"
+              >
+                <span class="direct-card__stamp" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M20 11.6C20 16 16.4 19.6 12 19.6C10.5 19.6 9.1 19.2 7.9 18.5L4 19.6L5.1 15.8C4.4 14.6 4 13.1 4 11.6C4 7.2 7.6 3.6 12 3.6C16.4 3.6 20 7.2 20 11.6Z"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="miter"
+                    />
+                    <path
+                      d="M9.4 9.2C9.2 9.7 9.1 10.6 10.2 12C11.3 13.4 12.6 14.2 13.7 14.5C14.3 14.7 14.9 14.5 15.2 14L15.7 13.3C15.9 13 15.8 12.6 15.5 12.4L14.3 11.8C14 11.6 13.6 11.7 13.4 12L13 12.5C12.3 12.2 11.5 11.5 11.1 10.8L11.5 10.3C11.7 10 11.7 9.6 11.5 9.3L10.8 8.3C10.6 8 10.2 7.9 9.9 8.1L9.4 9.2Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+                <div class="direct-card__body">
+                  <span class="mono direct-card__kicker">Quick Chat</span>
+                  <h2 class="direct-card__title">WhatsApp <span aria-hidden="true">↗</span></h2>
+                  <p class="direct-card__meta mono">+63 995 400 6519</p>
+                </div>
+              </a>
+
+              <a
+                href={SITE.links.email}
+                class="direct-card direct-card--accent"
+                data-track="contact_cta_click"
+                data-track-label="contact_direct_email"
+              >
+                <span class="direct-card__stamp" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <rect x="2.5" y="4.5" width="19" height="15" stroke="currentColor" stroke-width="2" />
+                    <path d="M3 5.5L12 12.8L21 5.5" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" />
+                  </svg>
+                </span>
+                <div class="direct-card__body">
+                  <span class="mono direct-card__kicker">Direct Email</span>
+                  <h2 class="direct-card__title">Email <span aria-hidden="true">↗</span></h2>
+                  <p class="direct-card__meta mono">raven@ravengarcia.me</p>
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
-        <iframe
-          src={SITE.links.contactFormEmbed}
-          title="Raven Garcia Contact Form"
-          class="contact-embed__iframe"
-          loading="lazy"
-        >
-          Loading contact form… If it does not appear, please use the direct link to open the form.
-        </iframe>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-contact-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-contact-panel]'));
+    if (!tabs.length || !panels.length) return;
+
+    const activate = (key, updateHash = true) => {
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute('data-contact-tab') === key;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
+      });
+      panels.forEach((panel) => {
+        const isActive = panel.getAttribute('data-contact-panel') === key;
+        panel.hidden = !isActive;
+      });
+      if (updateHash) {
+        history.replaceState(null, '', `#${key}`);
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-contact-tab');
+        if (key) activate(key);
+      });
+    });
+
+    const initialHash = window.location.hash.replace(/^#/, '');
+    if (['book', 'form', 'direct'].includes(initialHash)) {
+      activate(initialHash, false);
+    }
+  })();
+</script>
 
 <style>
   .page-hero {
@@ -101,66 +309,134 @@ import { SITE } from '../config/site';
     font-size: var(--text-lg);
     max-width: 44rem;
     color: var(--color-ink-soft);
+    margin-bottom: var(--space-5);
   }
 
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 0.95fr 1.25fr;
-    gap: clamp(2rem, 4vw, 3rem);
-    align-items: start;
-  }
-
-  .contact-info {
+  .page-hero__status {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-  }
-
-  .contact-card {
-    box-shadow: var(--shadow-brutal);
-  }
-
-  .contact-card__label,
-  .contact-fallback__label,
-  .privacy-note__label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-accent);
-    margin-bottom: var(--space-2);
-  }
-
-  .contact-card ul {
-    margin-bottom: var(--space-6);
-  }
-
-  .contact-card li {
-    font-size: var(--text-sm);
-    margin-bottom: var(--space-2);
-  }
-
-  .contact-fallback {
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .contact-fallback p {
-    font-size: var(--text-sm);
-    margin-bottom: var(--space-4);
-  }
-
-  .privacy-note p {
-    font-size: var(--text-sm);
-  }
-
-  .privacy-note__status {
-    margin-top: var(--space-4);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--color-border);
-    font-size: 0.74rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.5rem;
+    font-size: 0.78rem;
     color: var(--color-ink-muted);
   }
 
+  .hero-status-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-status-green);
+    border: 1.5px solid var(--color-ink);
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    flex-shrink: 0;
+  }
+
+  .contact-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  /* 3-OPTION CHOOSER */
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .choice-card {
+    appearance: none;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: var(--space-6);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-brutal-sm);
+    cursor: pointer;
+    font: inherit;
+    transition: transform 110ms ease-out, box-shadow 110ms ease-out, background-color 110ms ease-out;
+  }
+
+  .choice-card:hover {
+    background-color: var(--color-mustard-tint);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .choice-card.is-active {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: 6px 6px 0 var(--color-accent);
+    transform: translate(-2px, -2px);
+  }
+
+  .choice-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+
+  .choice-card__num {
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+  }
+
+  .choice-card.is-active .choice-card__num {
+    color: var(--color-mustard);
+  }
+
+  .choice-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-ink);
+  }
+
+  .choice-card.is-active .choice-card__icon {
+    background-color: var(--color-mustard);
+    color: var(--color-ink);
+    border-color: var(--color-paper);
+  }
+
+  .choice-card__title {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .choice-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.45;
+  }
+
+  .choice-card.is-active .choice-card__desc {
+    color: var(--color-charcoal-muted);
+  }
+
+  .contact-panel[hidden] {
+    display: none;
+  }
+
+  /* EMBED FRAME */
   .contact-embed {
     padding: 0;
     overflow: hidden;
@@ -170,6 +446,7 @@ import { SITE } from '../config/site';
 
   .contact-embed__bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
@@ -178,12 +455,17 @@ import { SITE } from '../config/site';
     color: var(--color-charcoal-ink);
     font-size: 0.72rem;
     letter-spacing: 0.06em;
-    border-bottom: 1.5px solid var(--color-ink);
+    border-bottom: 2px solid var(--color-ink);
   }
 
   .contact-embed__ext {
-    color: var(--color-accent-tint);
+    color: var(--color-mustard);
     text-decoration: none;
+    font-size: 0.72rem;
+  }
+
+  .contact-embed__hint {
+    color: var(--color-mustard);
     font-size: 0.72rem;
   }
 
@@ -192,16 +474,131 @@ import { SITE } from '../config/site';
     text-decoration: underline;
   }
 
+  .embed-paper-stage {
+    position: relative;
+    background-color: var(--color-surface);
+    background-image: url('/images/home/paper-texture.jpg');
+    background-size: 420px 420px;
+    background-repeat: repeat;
+  }
+
   .contact-embed__iframe {
     display: block;
     width: 100%;
     min-height: 720px;
     border: 0;
-    background-color: #ffffff;
+    background-color: transparent;
+  }
+
+  .contact-embed__iframe--blended {
+    mix-blend-mode: multiply;
+    filter: sepia(0.14) contrast(1.03);
+  }
+
+  /* DIRECT CONTACT ICON CARDS INSIDE SHARED BOX */
+  .direct-box-body {
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    background-color: var(--color-surface);
+    background-image: url('/images/home/paper-texture.jpg');
+    background-size: 420px 420px;
+    background-repeat: repeat;
+  }
+
+  .direct-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .direct-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    text-decoration: none;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-brutal-sm);
+    transition: transform 110ms ease-out, box-shadow 110ms ease-out, background-color 110ms ease-out;
+  }
+
+  .direct-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-brutal);
+    background-color: var(--color-mustard-tint);
+    color: var(--color-ink);
+  }
+
+  .direct-card--cobalt {
+    border-top: 6px solid var(--color-cobalt);
+  }
+
+  .direct-card--forest {
+    border-top: 6px solid var(--color-forest);
+  }
+
+  .direct-card--accent {
+    border-top: 6px solid var(--color-accent);
+  }
+
+  .direct-card__stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    background-color: var(--color-mustard);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    box-shadow: 4px 4px 0 var(--color-ink);
+  }
+
+  .direct-card--cobalt .direct-card__stamp {
+    background-color: var(--color-cobalt);
+    color: #fdf7ec;
+  }
+
+  .direct-card--forest .direct-card__stamp {
+    background-color: var(--color-forest);
+    color: #fdf7ec;
+  }
+
+  .direct-card--accent .direct-card__stamp {
+    background-color: var(--color-accent);
+    color: #fdf7ec;
+  }
+
+  .direct-card__kicker {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .direct-card__title {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 800;
+    text-transform: none;
+    margin: 0 0 0.35rem;
+    color: var(--color-ink);
+  }
+
+  .direct-card__meta {
+    font-size: 0.78rem;
+    color: var(--color-ink-soft);
+    margin: 0;
+    word-break: break-word;
   }
 
   @media (max-width: 900px) {
-    .contact-grid {
+    .choice-grid,
+    .direct-grid {
       grid-template-columns: 1fr;
     }
 

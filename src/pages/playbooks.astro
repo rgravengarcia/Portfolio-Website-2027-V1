@@ -1,0 +1,320 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const publishedEssays = [
+  {
+    type: 'Essay · Native & Substack',
+    date: 'December 2026',
+    title: 'What is a Founder’s Associate?',
+    summary:
+      'Who owns the work when the work has no owner? A practical guide to telling the difference between a Founder’s Associate, a Chief of Staff, an EA, and a specialist, plus how the role shifts in the era of AI agents.',
+    primaryLabel: 'Read on site →',
+    primaryHref: '/what-is-a-founders-associate',
+    externalPrimary: false,
+    secondaryLabel: 'Read on Substack ↗',
+    secondaryHref: SITE.links.substackArticle,
+  },
+  {
+    type: 'Essay · Substack',
+    date: 'December 2026',
+    title: 'The Future of Work.',
+    summary:
+      'Am I late, or am I early? Honest notes from a non-technical operator moving past three years on level 1 chat-box AI into building with agents, specs, and local web tools.',
+    primaryLabel: 'Read on Substack ↗',
+    primaryHref: 'https://ravengarciarg.substack.com/p/the-future-of-work',
+    externalPrimary: true,
+  },
+];
+
+const workingDrafts = [
+  {
+    category: 'Playbook · Draft',
+    title: 'Becoming AI-Native (Workflow & Review Gates)',
+    summary:
+      'Where AI does the heavy lifting in my daily operator workflow, where human judgment stays non-negotiable, and the seven-part curriculum I am working through right now.',
+    href: '/becoming-ai-native',
+    cta: 'Read draft →',
+  },
+  {
+    category: 'Case Study · Interactive',
+    title: 'Boss Kanin: Simulated Startup Investigation',
+    summary:
+      'A complete ideation-stage startup simulation testing problem validation, market alternatives, product MVP, pricing, unit economics, GTM, and risks before capital is spent.',
+    href: '/boss-kanin',
+    cta: 'Open case study →',
+  },
+  {
+    category: 'Build Log · Native',
+    title: 'How I Made This Website',
+    summary:
+      'How a non-engineer wrote five spec documents and shipped a static Astro site using AI coding workflows and human review gates.',
+    href: '/how-i-made-this-website',
+    cta: 'Read build log →',
+  },
+];
+
+const upcomingPipeline = [
+  {
+    kind: 'Playbook',
+    title: 'Flexible SOPs from a Rough Workflow',
+    note: 'Turning recurring operational chaos into lightweight routines that survive early-stage change.',
+  },
+  {
+    kind: 'Playbook',
+    title: 'Learning a New Territory Fast',
+    note: 'How a generalist ramps on an unfamiliar domain without pretending to be a ten-year specialist.',
+  },
+  {
+    kind: 'Essay',
+    title: 'Non-Technical Collaboration with Technical Teams',
+    note: 'Writing clear specs, asking better diagnostic questions, and reducing back-and-forth with engineers.',
+  },
+  {
+    kind: 'Essay',
+    title: 'Internal Tooling on a Lean Budget',
+    note: 'Knowing when a clean sheet, Notion system, or static page beats another monthly SaaS subscription.',
+  },
+];
+---
+
+<BaseLayout
+  title="Playbooks & Essays | Raven Garcia"
+  description="Operator essays, tactical playbooks, and working case notes by Raven Garcia on early-stage startup operations, Founder’s Associate work, and becoming AI-native."
+>
+  <section class="section page-hero">
+    <div class="container">
+      <p class="eyebrow">Writing & Field Notes // Library</p>
+      <h1 class="page-hero__title">Essays &amp; Playbooks</h1>
+      <p class="page-hero__deck">
+        Notes on founder-side operations, flexible SOPs, startup problem-solving, and learning to
+        build with AI as a non-technical operator.
+      </p>
+    </div>
+  </section>
+
+  <!-- PUBLISHED ESSAYS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">01 / Published Essays</p>
+        <h2>Start here</h2>
+      </div>
+
+      <div class="grid-2">
+        {publishedEssays.map((item) => (
+          <article class="card card--interactive essay-card">
+            <div class="essay-card__meta">
+              <span class="badge badge--green">{item.type}</span>
+              <span class="mono essay-card__date">{item.date}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p class="essay-card__summary">{item.summary}</p>
+            <div class="btn-group">
+              <a
+                href={item.primaryHref}
+                target={item.externalPrimary ? '_blank' : undefined}
+                rel={item.externalPrimary ? 'noopener noreferrer' : undefined}
+                class="btn btn--primary"
+              >
+                {item.primaryLabel}
+              </a>
+              {item.secondaryHref && (
+                <a
+                  href={item.secondaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--secondary"
+                >
+                  {item.secondaryLabel}
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKING PLAYBOOKS & CASE NOTES -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">02 / Field Notes &amp; Applied Artifacts</p>
+        <h2>Playbooks &amp; working studies on this site</h2>
+      </div>
+
+      <div class="grid-3">
+        {workingDrafts.map((item) => (
+          <article class="card card--flat artifact-card">
+            <p class="mono meta-label">{item.category}</p>
+            <h3>{item.title}</h3>
+            <p class="artifact-card__summary">{item.summary}</p>
+            <a href={item.href} class="mono artifact-card__link">
+              {item.cta}
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING PIPELINE -->
+  <section class="section section--no-border">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">03 / Publishing Pipeline</p>
+        <h2>In the notebook next</h2>
+        <p>
+          Topics currently being drafted from real startup and operator notes. New pieces publish on
+          Substack and mirror here.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        {upcomingPipeline.map((item) => (
+          <div class="card card--flat pipeline-card">
+            <span class="badge">{item.kind} · Upcoming</span>
+            <h3>{item.title}</h3>
+            <p>{item.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="substack-strip card">
+        <div>
+          <p class="mono meta-label">Substack Archive</p>
+          <h3>Follow new essays as they publish</h3>
+          <p>
+            Read the full archive or subscribe directly on Substack for new pieces on founder-side
+            operations and AI workflows.
+          </p>
+        </div>
+        <a
+          href={SITE.links.substack}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary"
+        >
+          Visit Substack ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--color-paper-alt);
+  }
+
+  .page-hero__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .page-hero__deck {
+    font-size: var(--text-lg);
+    max-width: 45rem;
+    color: var(--color-ink-soft);
+  }
+
+  .essay-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .essay-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .essay-card__date {
+    font-size: 0.76rem;
+    color: var(--color-ink-muted);
+  }
+
+  .essay-card h3 {
+    margin: 0;
+    font-size: 1.45rem;
+  }
+
+  .essay-card__summary {
+    flex: 1 0 auto;
+    margin: 0;
+  }
+
+  .meta-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-2);
+  }
+
+  .artifact-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .artifact-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--space-1);
+  }
+
+  .artifact-card__summary {
+    font-size: var(--text-sm);
+    flex: 1 0 auto;
+  }
+
+  .artifact-card__link {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-cobalt);
+    margin-top: var(--space-2);
+  }
+
+  .pipeline-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .pipeline-card h3 {
+    font-size: 1.18rem;
+    margin: 0;
+  }
+
+  .pipeline-card p {
+    font-size: var(--text-sm);
+    margin: 0;
+  }
+
+  .substack-strip {
+    margin-top: var(--space-10);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-brutal);
+    border-left: 5px solid var(--color-cobalt);
+  }
+
+  .substack-strip h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  .substack-strip p {
+    max-width: 34rem;
+    margin-bottom: 0;
+    font-size: var(--text-sm);
+  }
+</style>
