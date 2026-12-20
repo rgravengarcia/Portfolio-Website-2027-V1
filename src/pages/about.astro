@@ -17,11 +17,32 @@ const toc = [
 >
   <section class="section page-hero">
     <div class="container">
-      <p class="eyebrow">About // Life</p>
-      <h1 class="page-hero__title">About Raven</h1>
-      <p class="page-hero__deck">
-        My roots, the things I enjoy, and the life I’m building outside of work.
-      </p>
+      <div class="about-hero">
+        <div class="about-hero__art">
+          <span class="about-hero__bubble mono" aria-hidden="true">'sup</span>
+          <picture>
+            <source
+              srcset="/images/home/pixel-avatar.png"
+              media="(prefers-reduced-motion: reduce)"
+            />
+            <img
+              src="/images/about/pixel-avatar-sup.webp"
+              alt="Animated pixel art portrait of Raven Garcia casually saying 'sup"
+              width="240"
+              height="240"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <div class="about-hero__text">
+          <p class="eyebrow">About // Life</p>
+          <h1 class="page-hero__title">About Raven</h1>
+          <p class="page-hero__deck">
+            My roots, the things I enjoy, and the life I’m building outside of work.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -252,7 +273,7 @@ const toc = [
             volcano near where I live, which still feels pretty good to say.
           </p>
 
-          <div class="photo-pair">
+          <div class="photo-pair photo-pair--flip">
             <figure class="zine-photo zine-photo--forest">
               <div class="zine-photo__stage">
                 <div class="zine-photo__backing" aria-hidden="true"></div>
@@ -418,7 +439,7 @@ const toc = [
             project.
           </p>
 
-          <div class="photo-pair">
+          <div class="photo-pair photo-pair--flip">
             <figure class="zine-photo zine-photo--cobalt">
               <div class="zine-photo__stage">
                 <div class="zine-photo__backing" aria-hidden="true"></div>
@@ -474,6 +495,91 @@ const toc = [
 <style>
   .page-hero {
     background-color: var(--color-paper-alt);
+  }
+
+  .about-hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    align-items: center;
+  }
+
+  .about-hero__art {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  .about-hero__bubble {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.6rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    box-shadow: 2px 2px 0 var(--color-ink);
+    white-space: nowrap;
+    margin-top: 0.1rem;
+    margin-right: -0.55rem;
+    animation: about-sup-bubble 3.84s ease-out infinite;
+  }
+
+  .about-hero__bubble::before,
+  .about-hero__bubble::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+
+  .about-hero__bubble::before {
+    right: 6px;
+    bottom: -9px;
+    border-width: 9px 0 0 10px;
+    border-color: var(--color-ink) transparent transparent transparent;
+  }
+
+  .about-hero__bubble::after {
+    right: 8px;
+    bottom: -5px;
+    border-width: 6px 0 0 7px;
+    border-color: var(--color-surface) transparent transparent transparent;
+  }
+
+  @keyframes about-sup-bubble {
+    0%, 22%, 40%, 100% {
+      transform: translateY(0);
+    }
+    27%, 34% {
+      transform: translateY(-2px);
+    }
+  }
+
+  .about-hero__art picture {
+    display: block;
+    width: clamp(6.75rem, 12vw, 8.75rem);
+    flex-shrink: 0;
+  }
+
+  .about-hero__art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-hero__bubble {
+      animation: none;
+    }
   }
 
   .page-hero__title {
@@ -645,7 +751,7 @@ const toc = [
     letter-spacing: 0.02em;
   }
 
-  /* Photo layout rhythms */
+  /* Photo layout rhythms — subtle static collage overlap */
   .photo-feature {
     max-width: 34rem;
     margin-block: var(--space-8);
@@ -654,26 +760,112 @@ const toc = [
   .photo-pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
+    gap: 0;
     align-items: start;
-    margin-block: var(--space-8);
+    margin-block: var(--space-10);
+    padding-inline: 4px;
   }
 
-  .photo-pair--cycling {
-    grid-template-columns: 1.25fr 0.95fr;
-    align-items: end;
+  .photo-pair > .zine-photo {
+    position: relative;
+  }
+
+  .photo-pair > .zine-photo:first-child {
+    margin-right: -12px;
+    transform: rotate(-1.4deg);
+    transform-origin: center bottom;
+    z-index: 1;
+  }
+
+  .photo-pair > .zine-photo:last-child {
+    margin-left: -12px;
+    margin-top: 1.4rem;
+    transform: rotate(1.5deg);
+    transform-origin: center top;
+    z-index: 2;
+  }
+
+  .photo-pair--flip > .zine-photo:first-child {
+    margin-top: 1.1rem;
+    transform: rotate(1.2deg);
+    transform-origin: center top;
+    z-index: 2;
+  }
+
+  .photo-pair--flip > .zine-photo:last-child {
+    margin-top: 0;
+    transform: rotate(-1.3deg);
+    transform-origin: center bottom;
+    z-index: 1;
+  }
+
+  .photo-pair--flip > .zine-photo:last-child .zine-photo__caption {
+    padding-left: 0.9rem;
+  }
+
+  .photo-pair:not(.photo-pair--flip) > .zine-photo:first-child .zine-photo__caption {
+    padding-right: 0.9rem;
   }
 
   .photo-trio {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-5);
+    gap: 0;
     align-items: start;
-    margin-block: var(--space-8);
+    margin-block: var(--space-10);
+    padding-inline: 4px;
+  }
+
+  .photo-trio > .zine-photo {
+    position: relative;
+  }
+
+  .photo-trio > .zine-photo:nth-child(1) {
+    margin-right: -10px;
+    transform: rotate(-1.6deg);
+    transform-origin: center center;
+    z-index: 1;
+  }
+
+  .photo-trio > .zine-photo:nth-child(2) {
+    margin-inline: -6px;
+    margin-top: 1.25rem;
+    transform: rotate(1.1deg);
+    transform-origin: center center;
+    z-index: 3;
+  }
+
+  .photo-trio > .zine-photo:nth-child(3) {
+    margin-left: -10px;
+    margin-top: 0.35rem;
+    transform: rotate(-1.3deg);
+    transform-origin: center center;
+    z-index: 2;
+  }
+
+  .photo-trio > .zine-photo:nth-child(1) .zine-photo__caption {
+    padding-right: 0.85rem;
+  }
+
+  .photo-trio > .zine-photo:nth-child(3) .zine-photo__caption {
+    padding-left: 0.85rem;
   }
 
   .photo-trio--posters {
     max-width: 38rem;
+  }
+
+  .photo-trio--posters > .zine-photo:nth-child(1) {
+    margin-right: -8px;
+  }
+
+  .photo-trio--posters > .zine-photo:nth-child(2) {
+    margin-inline: -5px;
+    margin-top: 1rem;
+  }
+
+  .photo-trio--posters > .zine-photo:nth-child(3) {
+    margin-left: -8px;
   }
 
   @media (max-width: 920px) {
@@ -691,20 +883,85 @@ const toc = [
   }
 
   @media (max-width: 640px) {
-    .photo-pair,
-    .photo-pair--cycling {
+    .about-hero {
+      gap: var(--space-4);
+    }
+
+    .about-hero__bubble {
+      font-size: 0.76rem;
+      padding: 0.22rem 0.48rem;
+      margin-top: 0;
+      margin-right: -0.45rem;
+    }
+
+    .about-hero__art picture {
+      width: 6.25rem;
+    }
+
+    .photo-pair {
       grid-template-columns: 1fr;
-      gap: var(--space-6);
+      gap: var(--space-5);
+      padding-inline: 0;
+    }
+
+    .photo-pair > .zine-photo:first-child,
+    .photo-pair--flip > .zine-photo:first-child {
+      margin-right: 0.75rem;
+      margin-top: 0;
+    }
+
+    .photo-pair > .zine-photo:last-child,
+    .photo-pair--flip > .zine-photo:last-child {
+      margin-left: 0.75rem;
+      margin-top: 0;
+    }
+
+    .photo-pair--flip > .zine-photo:last-child .zine-photo__caption,
+    .photo-pair:not(.photo-pair--flip) > .zine-photo:first-child .zine-photo__caption {
+      padding-inline: 0;
     }
 
     .photo-trio {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-4);
+      gap: var(--space-3) 0;
+    }
+
+    .photo-trio > .zine-photo:nth-child(1) {
+      margin-right: -8px;
+    }
+
+    .photo-trio > .zine-photo:nth-child(2) {
+      margin-inline: -8px 0;
+      margin-top: 0.9rem;
+    }
+
+    .photo-trio > .zine-photo:nth-child(3) {
+      margin-left: 0;
+      margin-top: -0.25rem;
+    }
+
+    .photo-trio > .zine-photo:nth-child(1) .zine-photo__caption,
+    .photo-trio > .zine-photo:nth-child(3) .zine-photo__caption {
+      padding-inline: 0;
     }
 
     .photo-trio--posters {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-3);
+      gap: 0;
+    }
+
+    .photo-trio--posters > .zine-photo:nth-child(1) {
+      margin-right: -6px;
+    }
+
+    .photo-trio--posters > .zine-photo:nth-child(2) {
+      margin-inline: -4px;
+      margin-top: 0.65rem;
+    }
+
+    .photo-trio--posters > .zine-photo:nth-child(3) {
+      margin-left: -6px;
+      margin-top: 0.25rem;
     }
   }
 </style>

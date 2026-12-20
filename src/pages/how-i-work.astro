@@ -1,487 +1,1144 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
 
 const toc = [
-  { id: 'operating-loop', label: '01 · Operating Loop' },
-  { id: 'ai-review', label: '02 · AI & Human Review' },
-  { id: 'strengths', label: '03 · Cross-Functional Strengths' },
-  { id: 'collaboration', label: '04 · Collaboration Rhythm' },
-  { id: 'fit-boundaries', label: '05 · Fit & Boundaries' },
-  { id: 'definition-of-done', label: '06 · Definition of Done' },
-  { id: 'practical-details', label: '07 · Practical & Payment Basics' },
-  { id: 'tools', label: '08 · Tools by Purpose' },
+  { id: 'head-start', label: '01 · A Head Start' },
+  { id: 'mindset', label: '02 · How I Think' },
+  { id: 'process', label: '03 · From Idea to Useful' },
+  { id: 'working-together', label: '04 · Working Together' },
+  { id: 'capabilities', label: '05 · Where I Can Help' },
+  { id: 'ai-work', label: '06 · How AI Fits In' },
+  { id: 'tools', label: '07 · Tools I Work With' },
+  { id: 'good-fit', label: '08 · A Good Fit' },
+  { id: 'in-practice', label: '09 · In Practice' },
 ];
 
-const loopDetails = [
+const rhythmSteps = [
   {
     num: '01',
-    name: 'Diagnose',
-    text: 'Before producing deliverables, I separate the stated request from the actual business problem. I clarify constraints, what is already known, what is assumed, and what decision the work needs to support.',
+    name: 'Understand',
+    text: 'Start with the bigger picture. What are we trying to do, why does it matter, and what do we already know?',
   },
   {
     num: '02',
-    name: 'Structure',
-    text: 'I turn rough founder context into a bounded scope: explicit goals, non-goals, dependencies, owners, and human review gates. Good structure prevents expensive rework later.',
+    name: 'Plan',
+    text: 'Work out what needs to happen, what can wait, and where we may need more information or a decision.',
   },
   {
     num: '03',
-    name: 'Build',
-    text: 'I ship the research, memo, hiring workflow, operational tracker, or lightweight build in visible slices rather than disappearing for two weeks and returning with a surprise.',
+    name: 'Make',
+    text: 'Get into the work. That might mean researching a question, coordinating a project, improving a process, or putting together something the team and I can use.',
   },
   {
     num: '04',
-    name: 'Review',
-    text: 'I verify facts, check edge cases, stress-test trade-offs, and confirm the output answers the original question (not just the easiest version of it).',
+    name: 'Check',
+    text: 'Judgment and taste. Take a closer look. Does the work answer the right question? Are the details accurate? Is anything missing?',
   },
   {
     num: '05',
-    name: 'Improve',
-    text: 'I tighten unclear writing, cut unnecessary steps, and fix friction discovered during testing or founder review.',
+    name: 'Refine',
+    text: 'Make adjustments based on what the review reveals, what we learn, and the feedback we receive.',
   },
   {
     num: '06',
-    name: 'Document',
-    text: 'Every finished piece leaves behind a clean decision trail and handoff notes so the founder, a teammate, or a future specialist can pick it up without starting from zero.',
+    name: 'Share',
+    text: 'Bring the work together with the context, decisions, and next steps someone else may need. Beyond handing it off, I like codifying what worked into repeatable templates or skills so future projects and tasks don’t have to start from scratch.',
   },
 ];
 
-const strengths = [
+interface CardItem {
+  heading: string;
+  paragraphs: string[];
+}
+
+interface ExpandableCard {
+  slug: string;
+  group: 'working-together' | 'capabilities' | 'good-fit';
+  sectionLabel: string;
+  title: string;
+  accent?: 'cobalt' | 'forest' | 'mustard' | 'vermilion';
+  subtitle?: string;
+  intro?: string;
+  items?: CardItem[];
+}
+
+const workingTogetherCards: ExpandableCard[] = [
   {
-    domain: 'Project Ownership & Scoping',
-    detail:
-      'Turning loose founder priorities into scoped briefs, sequenced milestones, dependency maps, and visible progress without needing daily check-ins.',
-    linkLabel: 'See: How I Made This Website →',
-    linkHref: '/how-i-made-this-website',
-    external: false,
+    slug: 'working-style-preferences',
+    group: 'working-together',
+    sectionLabel: 'Working Together',
+    title: 'Working Style & Preferences',
+    accent: 'cobalt',
+    subtitle: 'A little more about working with me',
+    intro:
+      'I care about the work I do, and I care about the experience of doing it with other people. The best working relationships I’ve had made room for both.',
+    items: [
+      {
+        heading: 'I like having room to think',
+        paragraphs: [
+          'I enjoy being trusted to find my way through a problem. Give me the context, let me ask a few questions, and I’m usually happy to go off and start figuring things out.',
+        ],
+      },
+      {
+        heading: 'I appreciate honesty and respect',
+        paragraphs: [
+          'I value people who can say what they mean and still be thoughtful about how they say it. If something isn’t working, I’d rather we talk about it openly and figure out what to do next.',
+          'I welcome feedback, too. I know I won’t get everything right on the first try, and I appreciate the chance to understand another perspective and make the work better.',
+        ],
+      },
+      {
+        heading: 'I like a little space to focus',
+        paragraphs: [
+          'I enjoy collaborating and talking through ideas, but I also need quiet time to settle into the work. It’s usually when I do some of my best thinking.',
+          'Having important things written down helps, too. It gives me something to return to, especially when there are a lot of moving parts and nobody can reasonably be expected to remember everything.',
+        ],
+      },
+      {
+        heading: 'Kindness matters',
+        paragraphs: [
+          'I enjoy working with people who care about what they’re building and treat the people around them with respect. Work can get demanding, and I value being able to handle those moments with patience, honesty, and psychological safety.',
+        ],
+      },
+    ],
   },
   {
-    domain: 'Business Analysis & GTM Research',
-    detail:
-      'Pressure-testing market assumptions, pricing logic, competitor positioning, and unit economics before money or team time gets committed.',
-    linkLabel: 'See: Boss Kanin Case Study ↗',
-    linkHref: SITE.links.bossKanin,
-    external: true,
-  },
-  {
-    domain: 'Hiring & People Operations',
-    detail:
-      'Running full-cycle recruitment pipelines, role scorecards, candidate trackers, onboarding checklists, and training manuals across distributed teams.',
-  },
-  {
-    domain: 'General Management & Ops Systems',
-    detail:
-      'Designing lightweight trackers, flexible SOPs, and recurring operating routines that hold up in messy early-stage conditions.',
-  },
-  {
-    domain: 'Executive Integration',
-    detail:
-      'Acting as a thinking partner and follow-through engine between the founder and external vendors, contractors, or store/team leads.',
-  },
-  {
-    domain: 'Finance & Cost Visibility',
-    detail:
-      'Managing biweekly payroll, daily flash reports, monthly sales/P&L visibility, food/unit cost tracking, and internal policy audits.',
-  },
-  {
-    domain: 'AI Workflows & Lightweight Builds',
-    detail:
-      'Directing AI research, drafting, and static-first web builds with strict context curation and human review gates at every consequential step.',
-    linkLabel: 'See: Becoming AI-Native →',
-    linkHref: '/becoming-ai-native',
-    external: false,
+    slug: 'questions-you-might-have',
+    group: 'working-together',
+    sectionLabel: 'Working Together',
+    title: 'Questions You Might Have',
+    accent: 'cobalt',
+    subtitle: 'A few things you might be wondering',
+    intro:
+      'If we’re getting to know each other, there’s a good chance you have a few practical questions, too. Here are some I thought might be helpful.',
+    items: [
+      {
+        heading: 'What if I need help with something you haven’t done before?',
+        paragraphs: [
+          'I enjoy learning new things, and I’m comfortable finding my way around unfamiliar work. I’ll start by asking questions, doing my research, and getting a sense of what’s involved.',
+          'I’ll also be honest about where my experience ends. If it’s something I can reasonably learn and take on, I’m happy to explore it. If it calls for a specialist, I’ll make sure to let you know.',
+        ],
+      },
+      {
+        heading: 'What happens when priorities change?',
+        paragraphs: [
+          'We take another look at what’s on the table. I know things can move quickly in an early-stage company, and sometimes a new priority deserves attention right away.',
+          'I’ll help work out what can keep moving, what might need to wait, and whether we need to adjust any timelines. I’d rather have that conversation early than quietly let things fall through the cracks.',
+        ],
+      },
+      {
+        heading: 'How do you decide what to handle on your own and when to bring me in?',
+        paragraphs: [
+          'I like to talk about this early so I understand what you’re comfortable handing over and which decisions you’d like to be part of.',
+          'As we work together and build trust, we can adjust those boundaries. If a decision has significant consequences or I’m unsure whether it’s mine to make, I’ll bring it to you rather than make an assumption.',
+        ],
+      },
+      {
+        heading: 'What happens if something goes wrong?',
+        paragraphs: [
+          'I’ll be honest about what happened and bring it up as soon as I’m aware of it. I’ll also take a closer look at what can be done to address it and what we might learn from it.',
+          'I don’t expect every piece of work to go perfectly. I do think it matters how we respond when something needs to be fixed.',
+        ],
+      },
+    ],
   },
 ];
 
-const practicalBasics = [
+const capabilityCards: ExpandableCard[] = [
   {
-    label: 'Location & Timezone',
-    title: 'Fully remote from UTC+8 (Philippines), flexible overlap',
-    text: 'I default to async-first collaboration and written agreements, with flexible timezone overlap for pre-scheduled syncs so deep-work blocks stay protected.',
+    slug: 'project-management',
+    group: 'capabilities',
+    sectionLabel: 'Where I Can Help',
+    title: 'Project Management',
+    accent: 'mustard',
   },
   {
-    label: 'Home Office Reliability',
-    title: 'Dedicated remote workstation with redundancy',
-    text: 'Fiber optic internet, primary and backup laptops, and a multi-monitor setup so routine calls, screen reviews, and shipping do not stall over hardware hiccups.',
+    slug: 'executive-support',
+    group: 'capabilities',
+    sectionLabel: 'Where I Can Help',
+    title: 'Executive Support',
+    accent: 'mustard',
   },
   {
-    label: 'Compensation & Equity',
-    title: 'Cash-first, outcome-based engagements',
-    text: 'Open to fractional monthly retainers or full-time Founder’s Office roles. Because foreign-company equity can create cross-border tax complexity from the Philippines, I prioritize straightforward cash compensation (equity is welcome as a bonus, never a requirement).',
+    slug: 'hiring-recruitment',
+    group: 'capabilities',
+    sectionLabel: 'Where I Can Help',
+    title: 'Hiring & Recruitment',
+    accent: 'mustard',
   },
   {
-    label: 'Invoicing & Onboarding',
-    title: 'Low-friction international billing & fast ramp',
-    text: 'Comfortable with standard international contractor setups (Wise, direct bank transfer, or platforms like Deel or Remote). First week focuses on mapping your active docs, priorities, and biggest bottleneck in writing before I build.',
+    slug: 'operations',
+    group: 'capabilities',
+    sectionLabel: 'Where I Can Help',
+    title: 'Operations',
+    accent: 'mustard',
+  },
+  {
+    slug: 'business-analysis',
+    group: 'capabilities',
+    sectionLabel: 'Where I Can Help',
+    title: 'Business Analysis',
+    accent: 'mustard',
+  },
+  {
+    slug: 'quality-review-internal-controls',
+    group: 'capabilities',
+    sectionLabel: 'Where I Can Help',
+    title: 'Quality Review & Internal Controls',
+    accent: 'mustard',
+  },
+  {
+    slug: 'agentic-technical-fluency',
+    group: 'capabilities',
+    sectionLabel: 'Where I Can Help',
+    title: 'Agentic & Technical Fluency',
+    accent: 'mustard',
   },
 ];
 
-const tools = [
+const fitCards: ExpandableCard[] = [
   {
-    category: 'Thinking, Docs & Coordination',
-    items: 'Notion, Google Workspace, Google Sheets, Asana, Miro, structured memos, and decision logs.',
+    slug: 'where-i-do-my-best-work',
+    group: 'good-fit',
+    sectionLabel: 'A Good Fit Goes Both Ways',
+    title: 'Where I Do My Best Work',
+    accent: 'forest',
   },
   {
-    category: 'Research & AI-Assisted Workflows',
-    items: 'ChatGPT, Claude, Gemini, NotebookLM, and Antigravity, always paired with explicit human verification.',
+    slug: 'when-we-might-not-be-the-right-fit',
+    group: 'good-fit',
+    sectionLabel: 'A Good Fit Goes Both Ways',
+    title: 'When We Might Not Be the Right Fit',
+    accent: 'vermilion',
+  },
+];
+
+const allCards: ExpandableCard[] = [
+  ...workingTogetherCards,
+  ...capabilityCards,
+  ...fitCards,
+];
+
+const toolNotes = [
+  {
+    name: 'Notion',
+    role: 'Second brain & project home',
+    logo: '/images/how-i-work/logo-notion.webp',
+    description:
+      'Notion is my second brain and a home for project management. It’s where I bring together ideas, context, plans, and the information I want to be able to find again.',
   },
   {
-    category: 'Web & Lightweight Prototyping',
-    items: 'Astro, HTML/CSS, Git/GitHub, Cloudflare Pages, Shopify, WordPress, and Google Forms.',
+    name: 'Google Workspace',
+    role: 'Shared work & collaboration',
+    logo: '/images/how-i-work/logo-google-workspace.webp',
+    description:
+      'Google Workspace is part of how I work with shared documents, communication, and collaboration.',
   },
   {
-    category: 'Communication & Handoffs',
-    items: 'Concise written async updates, short screen walkthroughs when visual context saves time, and focused live syncs for high-stakes calls.',
+    name: 'Antigravity',
+    role: 'AI agent harness & transferable habits',
+    logo: '/images/how-i-work/logo-antigravity.webp',
+    description:
+      'Antigravity is currently my preferred harness for working with AI agents. The underlying skills are transferable across other environments, including Claude Cowork and ChatGPT’s work tools.',
   },
 ];
 ---
 
 <BaseLayout
   title="How I Work | Raven Garcia"
-  description="Raven Garcia’s operating loop, human-in-the-loop AI review standard, cross-functional strengths, collaboration rhythm, working boundaries, and practical onboarding details."
+  description="A quick glance about how I think, how I work, and what it’s like to work together."
   ogType="article"
 >
-  <section class="section page-hero">
-    <div class="container">
-      <p class="eyebrow">Operating Method // Founder’s Associate</p>
-      <h1 class="page-hero__title">How I Work</h1>
-      <p class="page-hero__deck">
-        Good founder-side work should take management overhead off your plate, not add to it. Here
-        is how I turn rough context into finished work, how I use AI without producing slop, and
-        what working together actually looks like day to day.
-      </p>
-    </div>
-  </section>
-
-  <section class="section section--no-border">
-    <div class="container doc-layout">
-      <aside class="doc-toc" aria-label="On this page">
-        <div class="doc-toc__box card">
-          <p class="mono doc-toc__title">On this page</p>
-          <ul class="doc-toc__list">
-            {toc.map((item) => (
-              <li>
-                <a href={`#${item.id}`}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
+  <div class="hiw-page" id="hiw-page-root">
+    <!-- PAGE HERO -->
+    <section class="section page-hero">
+      <div class="container">
+        <div class="hiw-hero">
+          <div class="hiw-hero__art">
+            <picture>
+              <source
+                srcset="/images/how-i-work/workspace-pixel.webp"
+                media="(prefers-reduced-motion: reduce)"
+              />
+              <img
+                src="/images/how-i-work/workspace-pixel-anim.webp"
+                alt="Animated pixel art illustration of Raven typing at his dual-monitor desk and sipping coffee"
+                width="520"
+                height="362"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <div class="hiw-hero__text">
+            <p class="eyebrow">How I Work // A Head Start</p>
+            <h1 class="page-hero__title">How I Work</h1>
+            <p class="page-hero__deck">
+              A quick glance about how I think, how I work, and what it’s like to work together.
+            </p>
+          </div>
         </div>
-      </aside>
+      </div>
+    </section>
 
-      <div class="doc-content">
-        <!-- 01 OPERATING LOOP -->
-        <section id="operating-loop" class="doc-block">
-          <p class="eyebrow">01 / Operating Loop</p>
-          <h2>Six stages from rough brief to clean handoff</h2>
-          <p>
-            Whether the work is a market feasibility study, a hiring pipeline, or shipping a
-            website from scratch, I run the same six-stage loop so scope stays bounded and quality
-            stays inspectable.
-          </p>
+    <section class="section section--no-border">
+      <div class="container doc-layout">
+        <!-- STICKY TOC -->
+        <aside class="doc-toc" aria-label="On this page">
+          <div class="doc-toc__box card">
+            <p class="mono doc-toc__title">On this page</p>
+            <ul class="doc-toc__list">
+              {toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
 
-          <figure class="diagram-frame">
-            <div class="diagram-scroll">
+        <article class="doc-content hiw-prose">
+          <!-- 01 THE ESSENTIALS BEFORE WE MEET -->
+          <section id="head-start" class="doc-block">
+            <p class="eyebrow">01 / A Head Start</p>
+            <h2>The essentials before we meet: a head start</h2>
+            <p class="hiw-greeting">Hello, and welcome.</p>
+            <p>
+              I made this page to give you a better sense of how I work before you decide whether
+              you’d like to get in touch.
+            </p>
+            <p>
+              Think of it as a head start on our “getting to know each other” phase. Some things
+              don’t fit neatly into a resume or a list of skills, but they can make a big difference
+              in how two people work together.
+            </p>
+            <p>
+              You can take a quick look around, explore the parts you’re curious about, and leave
+              with a much better picture of the person you might be working with.
+            </p>
+          </section>
+
+          <!-- 02 HOW I THINK ABOUT WORK AND CAREER IN GENERAL -->
+          <section id="mindset" class="doc-block">
+            <p class="eyebrow">02 / Mindset</p>
+            <h2>How I think about work and career in general</h2>
+            <p>
+              I’m a generalist at heart, and I like understanding how the different parts of a
+              business connect.
+            </p>
+            <p>
+              Early-stage companies have a lot going on at once. Priorities shift, resources are
+              limited, and the work doesn’t always fall neatly under one job title. That’s an
+              environment I find interesting. I enjoy seeing the bigger picture, figuring out what
+              needs attention, and getting involved in the work that helps move things forward.
+            </p>
+            <p>
+              When I’m working with a business, I find it important to understand where it’s going
+              and how the work in front of me fits into that bigger picture. It helps me notice what
+              needs attention, where an idea could be improved, and what might be worth building.
+            </p>
+            <p>
+              I like that feeling of power that things can be shaped as we go. This quote captures
+              some of that for me:
+            </p>
+
+            <blockquote class="hiw-quote">
+              <p>
+                “The world is a very malleable place. If you know what you want, and you go for it
+                with maximum energy and drive and passion, the world will often reconfigure itself
+                around you much more quickly and easily than you would think.”
+              </p>
+              <footer class="mono hiw-quote__cite">
+                <cite>Marc Andreessen</cite>
+              </footer>
+            </blockquote>
+          </section>
+
+          <!-- 03 FROM AN IDEA TO SOMETHING USEFUL -->
+          <section id="process" class="doc-block">
+            <p class="eyebrow">03 / Working Rhythm</p>
+            <h2>From an idea to something useful</h2>
+            <p>
+              Every project is a little different, but there’s a general rhythm I tend to follow. I
+              move between these steps as needed, depending on the work and what we learn along the
+              way.
+            </p>
+
+            <!-- HANDWRITTEN-STYLE CIRCULAR DIAGRAM (BORDERLESS, MONOCHROME) -->
+            <figure class="sketch-canvas">
               <svg
-                viewBox="0 0 820 148"
+                viewBox="0 0 700 360"
                 role="img"
-                aria-label="Six-stage operating loop diagram: Diagnose, Structure, Build, Review, Improve, Document"
-                class="diagram-svg"
+                aria-label="Simple hand-drawn circular rhythm diagram connecting Understand, Plan, Make, Check, Refine, and Share with curved arrows."
+                class="sketch-svg sketch-svg--loop"
               >
-                <rect x="8" y="28" width="116" height="84" rx="2" fill="#FAF4E6" stroke="#1F1D1A" stroke-width="2" />
-                <text x="20" y="54" font-family="monospace" font-size="11" fill="#D94426">01</text>
-                <text x="20" y="78" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1F1D1A">Diagnose</text>
-                <text x="20" y="96" font-family="sans-serif" font-size="10.5" fill="#5A544B">Frame problem</text>
-
-                <path d="M128 70 H144" stroke="#1F1D1A" stroke-width="2" marker-end="url(#arrow)" />
-
-                <rect x="148" y="28" width="116" height="84" rx="2" fill="#FAF4E6" stroke="#1F1D1A" stroke-width="2" />
-                <text x="160" y="54" font-family="monospace" font-size="11" fill="#D94426">02</text>
-                <text x="160" y="78" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1F1D1A">Structure</text>
-                <text x="160" y="96" font-family="sans-serif" font-size="10.5" fill="#5A544B">Scope &amp; gates</text>
-
-                <path d="M268 70 H284" stroke="#1F1D1A" stroke-width="2" marker-end="url(#arrow)" />
-
-                <rect x="288" y="28" width="116" height="84" rx="2" fill="#FAF4E6" stroke="#1F1D1A" stroke-width="2" />
-                <text x="300" y="54" font-family="monospace" font-size="11" fill="#D94426">03</text>
-                <text x="300" y="78" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1F1D1A">Build</text>
-                <text x="300" y="96" font-family="sans-serif" font-size="10.5" fill="#5A544B">Ship slices</text>
-
-                <path d="M408 70 H424" stroke="#1F1D1A" stroke-width="2" marker-end="url(#arrow)" />
-
-                <rect x="428" y="28" width="116" height="84" rx="2" fill="#F7E6B7" stroke="#1F1D1A" stroke-width="2" />
-                <text x="440" y="54" font-family="monospace" font-size="11" fill="#1F1D1A">04</text>
-                <text x="440" y="78" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1F1D1A">Review</text>
-                <text x="440" y="96" font-family="sans-serif" font-size="10.5" fill="#1F1D1A">Human check</text>
-
-                <path d="M548 70 H564" stroke="#1F1D1A" stroke-width="2" marker-end="url(#arrow)" />
-
-                <rect x="568" y="28" width="116" height="84" rx="2" fill="#FAF4E6" stroke="#1F1D1A" stroke-width="2" />
-                <text x="580" y="54" font-family="monospace" font-size="11" fill="#D94426">05</text>
-                <text x="580" y="78" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1F1D1A">Improve</text>
-                <text x="580" y="96" font-family="sans-serif" font-size="10.5" fill="#5A544B">Tighten &amp; cut</text>
-
-                <path d="M688 70 H704" stroke="#1F1D1A" stroke-width="2" marker-end="url(#arrow)" />
-
-                <rect x="708" y="28" width="104" height="84" rx="2" fill="#22201D" stroke="#1F1D1A" stroke-width="2" />
-                <text x="720" y="54" font-family="monospace" font-size="11" fill="#E0AD34">06</text>
-                <text x="720" y="78" font-family="Georgia, serif" font-size="15.5" font-weight="700" fill="#F3EBDA">Document</text>
-                <text x="720" y="96" font-family="sans-serif" font-size="10.5" fill="#CDC3AE">Clean handoff</text>
-
                 <defs>
-                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F1D1A" />
+                  <marker
+                    id="sketch-arrow"
+                    viewBox="0 0 12 12"
+                    refX="9"
+                    refY="6"
+                    markerWidth="7"
+                    markerHeight="7"
+                    orient="auto-start-reverse"
+                  >
+                    <path
+                      d="M 1 2 L 10 6 L 1.5 10"
+                      fill="none"
+                      stroke="#1F1D1A"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
                   </marker>
                 </defs>
-              </svg>
-            </div>
-            <figcaption class="diagram-caption mono">
-              Fig 1. Core operating loop. Stage 04 (Review) acts as an explicit human quality gate before refinement and handoff.
-            </figcaption>
-          </figure>
 
-          <div class="stage-list">
-            {loopDetails.map((stage) => (
-              <div class="stage-row">
-                <span class="mono stage-row__num">{stage.num}</span>
-                <div>
-                  <h3>{stage.name}</h3>
-                  <p>{stage.text}</p>
+                <!-- MAIN CLOCKWISE ARROWS -->
+                <!-- Understand -> Plan -->
+                <path
+                  d="M 424 54 Q 492 64 528 102"
+                  fill="none"
+                  stroke="#1F1D1A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  marker-end="url(#sketch-arrow)"
+                />
+                <!-- Plan -> Make -->
+                <path
+                  d="M 556 154 Q 568 184 556 214"
+                  fill="none"
+                  stroke="#1F1D1A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  marker-end="url(#sketch-arrow)"
+                />
+                <!-- Make -> Check -->
+                <path
+                  d="M 526 266 Q 488 302 414 312"
+                  fill="none"
+                  stroke="#1F1D1A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  marker-end="url(#sketch-arrow)"
+                />
+                <!-- Check -> Refine -->
+                <path
+                  d="M 288 312 Q 214 302 176 266"
+                  fill="none"
+                  stroke="#1F1D1A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  marker-end="url(#sketch-arrow)"
+                />
+                <!-- Refine -> Share -->
+                <path
+                  d="M 144 214 Q 132 184 144 154"
+                  fill="none"
+                  stroke="#1F1D1A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  marker-end="url(#sketch-arrow)"
+                />
+                <!-- Share -> Understand -->
+                <path
+                  d="M 174 102 Q 210 64 276 54"
+                  fill="none"
+                  stroke="#1F1D1A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  marker-end="url(#sketch-arrow)"
+                />
+
+                <!-- WORDS ONLY (NO BOXES, NO NUMBERS, NO COLORS) -->
+                <text x="350" y="60" text-anchor="middle" font-family="Caveat, cursive" font-size="30" font-weight="700" fill="#1F1D1A">
+                  Understand
+                </text>
+                <text x="556" y="138" text-anchor="middle" font-family="Caveat, cursive" font-size="30" font-weight="700" fill="#1F1D1A">
+                  Plan
+                </text>
+                <text x="556" y="248" text-anchor="middle" font-family="Caveat, cursive" font-size="30" font-weight="700" fill="#1F1D1A">
+                  Make
+                </text>
+                <text x="350" y="320" text-anchor="middle" font-family="Caveat, cursive" font-size="30" font-weight="700" fill="#1F1D1A">
+                  Check
+                </text>
+                <text x="144" y="248" text-anchor="middle" font-family="Caveat, cursive" font-size="30" font-weight="700" fill="#1F1D1A">
+                  Refine
+                </text>
+                <text x="144" y="138" text-anchor="middle" font-family="Caveat, cursive" font-size="30" font-weight="700" fill="#1F1D1A">
+                  Share
+                </text>
+              </svg>
+              <figcaption class="sketch-caption mono">
+                A general rhythm I move through and loop back on as the work evolves.
+              </figcaption>
+            </figure>
+
+            <div class="rhythm-grid">
+              {rhythmSteps.map((step) => (
+                <div class="rhythm-item">
+                  <div class="rhythm-item__head">
+                    <span class="mono rhythm-item__num">{step.num}</span>
+                    <h3>{step.name}</h3>
+                  </div>
+                  <p>{step.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <!-- 04 WORKING TOGETHER -->
+          <section id="working-together" class="doc-block">
+            <p class="eyebrow">04 / Collaboration</p>
+            <h2>Working together</h2>
+            <p>
+              I work remotely from the Philippines and prefer an async-first way of working. I value
+              having space to focus, with important context and decisions shared in writing so we
+              have something useful to return to.
+            </p>
+            <p>
+              That doesn’t mean working in isolation. I still very much enjoy thoughtful
+              conversations, collaborative problem-solving, and talking things through when a
+              discussion would be more useful than another message. We can agree on a working
+              rhythm, availability, and time-zone overlap that make sense for both of us.
+            </p>
+            <p>
+              I do my best work when there’s trust, room to take ownership, and a shared
+              understanding of what matters. I’ll communicate progress, raise questions when
+              something needs your input, and be honest when I see a concern or a better way to
+              approach something.
+            </p>
+
+            <p class="mono card-deck-hint">Click any card to open a closer look</p>
+            <div class="hiw-card-grid hiw-card-grid--two">
+              {workingTogetherCards.map((card) => (
+                <button
+                  type="button"
+                  class={`hiw-card hiw-card--${card.accent}`}
+                  data-hiw-open={card.slug}
+                  aria-haspopup="dialog"
+                >
+                  <span class="hiw-card__title">{card.title}</span>
+                  <span class="mono hiw-card__arrow" aria-hidden="true">→</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <!-- 05 WHERE I CAN HELP -->
+          <section id="capabilities" class="doc-block">
+            <p class="eyebrow">05 / Capabilities</p>
+            <h2>Where I can help</h2>
+            <p>
+              My experience and interests have taken me across different areas of a business. I
+              enjoy work that lets me connect those areas, pay attention to the details, and keep
+              the larger goal in view.
+            </p>
+            <p>
+              Here are some of the areas where I can contribute. You can explore each one for a
+              closer look.
+            </p>
+
+            <p class="mono card-deck-hint">Explore an area</p>
+            <div class="hiw-card-grid hiw-card-grid--capabilities">
+              {capabilityCards.map((card) => (
+                <button
+                  type="button"
+                  class={`hiw-card hiw-card--${card.accent}`}
+                  data-hiw-open={card.slug}
+                  aria-haspopup="dialog"
+                >
+                  <span class="hiw-card__title">{card.title}</span>
+                  <span class="mono hiw-card__arrow" aria-hidden="true">→</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <!-- 06 HOW AI FITS INTO MY WORK -->
+          <section id="ai-work" class="doc-block">
+            <p class="eyebrow">06 / AI & Human Judgment</p>
+            <h2>How AI fits into my work</h2>
+            <p>
+              I’m a techno-optimist, and I love how AI has become a useful part of the way my
+              everyday work gets done, from making sense of information and exploring ideas to
+              supporting projects, processes, and day-to-day execution.
+            </p>
+            <p>
+              I also believe someone needs to stay responsible for the work. I care about giving AI
+              the right context, checking what it produces, protecting sensitive information, and
+              knowing when something needs human judgment or shouldn’t be automated at all.
+            </p>
+            <p>
+              I’m actively learning more about agents, automation, and the tools around them. It’s a
+              fast-moving field! 🔥 I enjoy constantly experimenting and finding practical ways to
+              use what I learn.
+            </p>
+
+            <!-- HANDWRITTEN-STYLE AI FLOW DIAGRAM (BORDERLESS, NO BOXES, RED DOTTED RETURN) -->
+            <figure class="sketch-canvas">
+              <div class="sketch-scroll">
+                <svg
+                  viewBox="0 0 760 218"
+                  role="img"
+                  aria-label="Hand-drawn workflow diagram: Context and direction flows to AI-assisted work, then Human review, then Decision or use, with a red dotted return arrow from Human review back to earlier steps and a note that human judgment stays involved throughout."
+                  class="sketch-svg sketch-svg--ai"
+                >
+                  <defs>
+                    <marker
+                      id="ai-arrow"
+                      viewBox="0 0 12 12"
+                      refX="9"
+                      refY="6"
+                      markerWidth="7"
+                      markerHeight="7"
+                      orient="auto-start-reverse"
+                    >
+                      <path
+                        d="M 1 2 L 10 6 L 1.5 10"
+                        fill="none"
+                        stroke="#1F1D1A"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </marker>
+                    <marker
+                      id="ai-arrow-return"
+                      viewBox="0 0 12 12"
+                      refX="9"
+                      refY="6"
+                      markerWidth="6.5"
+                      markerHeight="6.5"
+                      orient="auto-start-reverse"
+                    >
+                      <path
+                        d="M 1 2 L 10 6 L 1.5 10"
+                        fill="none"
+                        stroke="#D94426"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </marker>
+                  </defs>
+
+                  <!-- Top red dotted return arrow: Human review back to Context & direction -->
+                  <path
+                    d="M 476 72 C 452 24, 224 24, 152 70"
+                    fill="none"
+                    stroke="#D94426"
+                    stroke-width="1.85"
+                    stroke-dasharray="5 4"
+                    stroke-linecap="round"
+                    marker-end="url(#ai-arrow-return)"
+                  />
+                  <text
+                    x="316"
+                    y="28"
+                    text-anchor="middle"
+                    font-family="Caveat, cursive"
+                    font-size="19"
+                    font-weight="700"
+                    fill="#B83319"
+                  >
+                    revise, clarify, or run another pass
+                  </text>
+
+                  <!-- Step 1: Context & direction -->
+                  <text x="88" y="102" text-anchor="middle" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#1F1D1A">
+                    Context &amp;
+                  </text>
+                  <text x="88" y="128" text-anchor="middle" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#1F1D1A">
+                    direction
+                  </text>
+
+                  <!-- Arrow 1 -> 2 -->
+                  <path
+                    d="M 156 108 Q 178 103 200 108"
+                    fill="none"
+                    stroke="#1F1D1A"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    marker-end="url(#ai-arrow)"
+                  />
+
+                  <!-- Step 2: AI-assisted work -->
+                  <text x="278" y="102" text-anchor="middle" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#1F1D1A">
+                    AI-assisted
+                  </text>
+                  <text x="278" y="128" text-anchor="middle" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#1F1D1A">
+                    work
+                  </text>
+
+                  <!-- Arrow 2 -> 3 -->
+                  <path
+                    d="M 354 108 Q 376 113 398 108"
+                    fill="none"
+                    stroke="#1F1D1A"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    marker-end="url(#ai-arrow)"
+                  />
+
+                  <!-- Step 3: Human review -->
+                  <text x="476" y="102" text-anchor="middle" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#1F1D1A">
+                    Human
+                  </text>
+                  <text x="476" y="128" text-anchor="middle" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#1F1D1A">
+                    review
+                  </text>
+
+                  <!-- Arrow 3 -> 4 -->
+                  <path
+                    d="M 548 108 Q 570 103 592 108"
+                    fill="none"
+                    stroke="#1F1D1A"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    marker-end="url(#ai-arrow)"
+                  />
+
+                  <!-- Step 4: Decision or use -->
+                  <text x="670" y="102" text-anchor="middle" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#1F1D1A">
+                    Decision
+                  </text>
+                  <text x="670" y="128" text-anchor="middle" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#1F1D1A">
+                    or use
+                  </text>
+
+                  <!-- Hand-drawn spanning brace underneath -->
+                  <path
+                    d="M 28 156 C 28 174, 358 164, 380 180 C 402 164, 732 174, 732 156"
+                    fill="none"
+                    stroke="#5A544B"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                  />
+                  <text
+                    x="380"
+                    y="206"
+                    text-anchor="middle"
+                    font-family="Caveat, cursive"
+                    font-size="21"
+                    font-weight="700"
+                    fill="#35312C"
+                  >
+                    human judgment stays involved throughout, not only at the end
+                  </text>
+                </svg>
+              </div>
+            </figure>
+
+            <div class="callout-strip card card--flat">
+              <p>
+                Want to read more about how I’m learning and building with AI in practice?
+              </p>
+              <a href="/becoming-ai-native" class="btn btn--secondary">
+                Becoming AI-Native →
+              </a>
+            </div>
+          </section>
+
+          <!-- 07 THE TOOLS I WORK WITH -->
+          <section id="tools" class="doc-block">
+            <p class="eyebrow">07 / Tools</p>
+            <h2>The tools I work with</h2>
+            <p>
+              These are the tools I spend most of my time with recently. I’ve worked across plenty
+              of other platforms and tools along the way, too, and while the specific stack may
+              change over time, the habits behind them travel well.
+            </p>
+
+            <div class="tools-stack">
+              {toolNotes.map((tool) => (
+                <div class="tool-note card card--flat">
+                  <div class="tool-note__logo">
+                    <img
+                      src={tool.logo}
+                      alt={`${tool.name} logo`}
+                      width="48"
+                      height="48"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <div class="tool-note__body">
+                    <div class="tool-note__head">
+                      <h3>{tool.name}</h3>
+                      <span class="mono tool-note__role">{tool.role}</span>
+                    </div>
+                    <p>{tool.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p class="tools-closing">
+              I’m comfortable learning my way around a team’s existing tools, too. What matters most
+              to me is understanding how the team works and choosing tools that support the work.
+            </p>
+          </section>
+
+          <!-- 08 A GOOD FIT GOES BOTH WAYS -->
+          <section id="good-fit" class="doc-block">
+            <p class="eyebrow">08 / Mutual Fit</p>
+            <h2>A good fit goes both ways</h2>
+            <p>
+              The best working relationships give both people room to do good work, communicate
+              honestly, and treat each other with respect.
+            </p>
+            <p>
+              I know I won’t be the right person for every situation, and that’s okay. A good fit
+              should make sense for both of us.
+            </p>
+
+            <p class="mono card-deck-hint">Click a card to explore</p>
+            <div class="hiw-card-grid hiw-card-grid--two">
+              {fitCards.map((card) => (
+                <button
+                  type="button"
+                  class={`hiw-card hiw-card--${card.accent}`}
+                  data-hiw-open={card.slug}
+                  aria-haspopup="dialog"
+                >
+                  <span class="hiw-card__title">{card.title}</span>
+                  <span class="mono hiw-card__arrow" aria-hidden="true">→</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <!-- 09 SEE HOW I PUT IT INTO PRACTICE -->
+          <section id="in-practice" class="doc-block">
+            <p class="eyebrow">09 / In Practice</p>
+            <h2>See how I put it into practice</h2>
+            <p>
+              If you’d like to see how these ideas show up in actual work, here are two places to
+              start:
+            </p>
+
+            <div class="practice-grid">
+              <a href="/boss-kanin" class="practice-card card">
+                <span class="mono practice-card__tag">Simulated Startup Case Study</span>
+                <h3>Boss Kanin</h3>
+                <p>
+                  Explore a simulated startup case study and see how I approached making sense of
+                  the research, feasibility and proposed next steps.
+                </p>
+                <span class="mono practice-card__cta">Explore Boss Kanin →</span>
+              </a>
+
+              <a href="/how-i-made-this-website" class="practice-card card">
+                <span class="mono practice-card__tag">Behind the Build</span>
+                <h3>How I Made This Website</h3>
+                <p>
+                  Take a look at the thinking and work behind the website you’re on right now.
+                </p>
+                <span class="mono practice-card__cta">See How It Was Built →</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- WARM CLOSING INVITATION -->
+          <div class="doc-next card">
+            <div>
+              <p class="mono doc-next__label">Want to talk?</p>
+              <h3>If this feels like your kind of working style</h3>
+              <p>
+                Feel free to say hello, share what you’re working on, or ask any questions this page
+                left open.
+              </p>
+            </div>
+            <div class="btn-group">
+              <a
+                href="/contact"
+                class="btn btn--primary"
+                data-track="contact_cta_click"
+                data-track-label="how_i_work_contact"
+              >
+                Get in Touch →
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- FLOATING PANEL MODAL (MODELED ON BOSS KANIN INTERACTION) -->
+  <div
+    id="hiw-modal"
+    class="hiw-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="hiw-modal-title"
+    hidden
+  >
+    <div class="hiw-modal__backdrop" data-hiw-close></div>
+    <div class="hiw-modal__sheet" id="hiw-modal-sheet" tabindex="-1">
+      <header class="hiw-modal__header">
+        <div class="hiw-modal__meta">
+          <span id="hiw-modal-section" class="badge"></span>
+          <span id="hiw-modal-counter" class="mono hiw-modal__counter"></span>
+        </div>
+        <div class="hiw-modal__actions">
+          <button
+            type="button"
+            class="hiw-icon-btn mono"
+            id="hiw-prev"
+            aria-label="Previous card in this section"
+          >
+            ← Prev
+          </button>
+          <button
+            type="button"
+            class="hiw-icon-btn mono"
+            id="hiw-next"
+            aria-label="Next card in this section"
+          >
+            Next →
+          </button>
+          <button
+            type="button"
+            class="hiw-close-btn mono"
+            id="hiw-close"
+            data-hiw-close
+            aria-label="Close panel"
+          >
+            ✕ Close
+          </button>
+        </div>
+      </header>
+
+      <div class="hiw-modal__body" id="hiw-modal-scroll">
+        <div class="hiw-modal__inner">
+          <h2 id="hiw-modal-title" class="hiw-modal__title"></h2>
+
+          {allCards
+            .filter((card) => card.items && card.items.length > 0)
+            .map((card) => (
+              <div
+                class={`hiw-modal__panel hiw-modal__panel--${card.accent ?? 'cobalt'}`}
+                data-hiw-panel={card.slug}
+                hidden
+              >
+                {card.subtitle && <h3 class="hiw-modal__subtitle">{card.subtitle}</h3>}
+                {card.intro && <p class="hiw-modal__intro">{card.intro}</p>}
+
+                <div class="hiw-modal__sections">
+                  {card.items!.map((item) => (
+                    <details class="hiw-accordion">
+                      <summary class="hiw-accordion__q">
+                        <span>{item.heading}</span>
+                      </summary>
+                      <div class="hiw-accordion__a">
+                        {item.paragraphs.map((paragraph) => (
+                          <p>{paragraph}</p>
+                        ))}
+                      </div>
+                    </details>
+                  ))}
                 </div>
               </div>
             ))}
-          </div>
-        </section>
 
-        <!-- 02 AI & HUMAN REVIEW -->
-        <section id="ai-review" class="doc-block">
-          <p class="eyebrow">02 / AI & Human Review</p>
-          <h2>Controlled AI-assisted execution</h2>
-          <p>
-            AI is great for first passes: research, rough drafts, synthesis, and lightweight
-            builds. It is terrible at owning judgment, context, or consequences. Every AI-assisted
-            workflow I run has a hard line between generated material and verified business output.
-          </p>
-
-          <figure class="diagram-frame">
-            <div class="diagram-scroll">
-              <svg
-                viewBox="0 0 820 154"
-                role="img"
-                aria-label="Controlled AI workflow diagram: Curated Inputs lead to AI-Assisted Draft, then Human Review Gate, then Verified Output, then Business Use, all protected by Safeguards"
-                class="diagram-svg"
-              >
-                <rect x="8" y="18" width="144" height="74" rx="2" fill="#FAF4E6" stroke="#1F1D1A" stroke-width="1.75" />
-                <text x="20" y="45" font-family="monospace" font-size="10" fill="#2B4C8C">INPUTS</text>
-                <text x="20" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#1F1D1A">Curated context</text>
-                <text x="20" y="82" font-family="sans-serif" font-size="10.5" fill="#5A544B">&amp; clear constraints</text>
-
-                <path d="M156 55 H174" stroke="#1F1D1A" stroke-width="1.75" marker-end="url(#arrow2)" />
-
-                <rect x="178" y="18" width="144" height="74" rx="2" fill="#FAF4E6" stroke="#1F1D1A" stroke-width="1.75" />
-                <text x="190" y="45" font-family="monospace" font-size="10" fill="#2B4C8C">PROCESS</text>
-                <text x="190" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#1F1D1A">AI-assisted draft</text>
-                <text x="190" y="82" font-family="sans-serif" font-size="10.5" fill="#5A544B">or exploration</text>
-
-                <path d="M326 55 H344" stroke="#1F1D1A" stroke-width="1.75" marker-end="url(#arrow2)" />
-
-                <rect x="348" y="18" width="148" height="74" rx="2" fill="#22201D" stroke="#1F1D1A" stroke-width="2" />
-                <text x="360" y="45" font-family="monospace" font-size="10" fill="#E0AD34">GATE</text>
-                <text x="360" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#F3EBDA">Human review</text>
-                <text x="360" y="82" font-family="sans-serif" font-size="10.5" fill="#CDC3AE">Facts, tone, logic</text>
-
-                <path d="M500 55 H518" stroke="#1F1D1A" stroke-width="1.75" marker-end="url(#arrow2)" />
-
-                <rect x="522" y="18" width="134" height="74" rx="2" fill="#D6E4DA" stroke="#2B543E" stroke-width="1.75" />
-                <text x="534" y="45" font-family="monospace" font-size="10" fill="#2B543E">OUTPUT</text>
-                <text x="534" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#1F1D1A">Verified asset</text>
-                <text x="534" y="82" font-family="sans-serif" font-size="10.5" fill="#1F1D1A">&amp; assumptions</text>
-
-                <path d="M660 55 H678" stroke="#1F1D1A" stroke-width="1.75" marker-end="url(#arrow2)" />
-
-                <rect x="682" y="18" width="130" height="74" rx="2" fill="#FAF4E6" stroke="#1F1D1A" stroke-width="1.75" />
-                <text x="694" y="45" font-family="monospace" font-size="10" fill="#2B4C8C">USE</text>
-                <text x="694" y="66" font-family="sans-serif" font-size="12" font-weight="600" fill="#1F1D1A">Business decision</text>
-                <text x="694" y="82" font-family="sans-serif" font-size="10.5" fill="#5A544B">or team handoff</text>
-
-                <rect x="8" y="108" width="804" height="34" rx="2" fill="#E9DEC6" stroke="#1F1D1A" stroke-width="1.5" stroke-dasharray="4 3" />
-                <text x="410" y="129" text-anchor="middle" font-family="monospace" font-size="11" fill="#1F1D1A">
-                  SAFEGUARDS: No unverified claims · No private data leaks · Explicit source &amp; assumption labels · Human sign-off
-                </text>
-
-                <defs>
-                  <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F1D1A" />
-                  </marker>
-                </defs>
-              </svg>
-            </div>
-            <figcaption class="diagram-caption mono">
-              Fig 2. Curated inputs, AI draft, mandatory human review gate, verified asset, and business use.
-            </figcaption>
-          </figure>
-
-          <div class="callout-strip card card--flat">
-            <p>
-              Want the candid version of how I actually use AI tools, where I am still learning, and
-              where I draw the line on automation?
+          <div class="hiw-modal__placeholder" id="hiw-modal-placeholder" hidden>
+            <p class="hiw-modal__placeholder-lead">
+              Deeper notes for this section are being written next.
             </p>
-            <a href="/becoming-ai-native" class="btn btn--secondary">
-              Read Becoming AI-Native →
-            </a>
-          </div>
-        </section>
-
-        <!-- 03 CROSS-FUNCTIONAL STRENGTHS -->
-        <section id="strengths" class="doc-block">
-          <p class="eyebrow">03 / Cross-Functional Strengths</p>
-          <h2>Seven domains where I carry real weight</h2>
-          <div class="grid-2">
-            {strengths.map((item) => (
-              <article class="card card--flat strength-card">
-                <h3>{item.domain}</h3>
-                <p>{item.detail}</p>
-                {item.linkHref && (
-                  <a
-                    href={item.linkHref}
-                    target={item.external ? '_blank' : undefined}
-                    rel={item.external ? 'noopener noreferrer' : undefined}
-                    class="mono strength-card__link"
-                  >
-                    {item.linkLabel}
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <!-- 04 COLLABORATION RHYTHM -->
-        <section id="collaboration" class="doc-block">
-          <p class="eyebrow">04 / Collaboration Rhythm</p>
-          <h2>Async-first, predictable, low-noise</h2>
-          <div class="grid-2">
-            <div class="card card--flat">
-              <h3>Written updates over status meetings</h3>
-              <p>
-                I default to short async updates covering what moved forward, what decisions need
-                your eyes, and what risks showed up. Live calls stay reserved for alignment,
-                complex trade-offs, or ambiguity that is faster to hash out in 15 minutes together.
-              </p>
-            </div>
-            <div class="card card--flat">
-              <h3>Review gates before consequential moves</h3>
-              <p>
-                I flag assumptions early and pause at high-stakes decision points instead of
-                guessing quietly. Routine execution moves forward without nagging you; external
-                commitments, budget calls, and irreversible changes always get your sign-off.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- 05 FIT & BOUNDARIES -->
-        <section id="fit-boundaries" class="doc-block">
-          <p class="eyebrow">05 / Fit & Boundaries</p>
-          <h2>Good fit vs. not the right fit</h2>
-          <div class="grid-2">
-            <div class="card card--flat fit-card fit-card--good">
-              <h3>Where I do my best work</h3>
-              <ul>
-                <li>Bounded problems with a clear owner and a visible outcome.</li>
-                <li>Direct access to founder context so decisions reflect real priorities.</li>
-                <li>Async-friendly communication with agreed overlap windows for reviews.</li>
-                <li>Founders who value honest trade-offs and plain writing over theater.</li>
-              </ul>
-            </div>
-            <div class="card card--flat fit-card fit-card--no">
-              <h3>Probably not the right fit</h3>
-              <ul>
-                <li>Unbounded 24/7 personal errands or reactive inbox-only administration.</li>
-                <li>Vague “help with anything” task dumping with zero priority or context.</li>
-                <li>Cheap hourly labor framing where output is measured by hours online.</li>
-                <li>Licensed legal/accounting sign-off or production software engineering.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- 06 DEFINITION OF DONE -->
-        <section id="definition-of-done" class="doc-block">
-          <p class="eyebrow">06 / Definition of Done</p>
-          <h2>What “finished” actually means</h2>
-          <div class="card dod-card">
-            <ol class="dod-list">
-              <li><strong>Goal verified:</strong> the deliverable answers the agreed question or solves the bounded problem.</li>
-              <li><strong>Facts checked:</strong> assumptions are labeled, sources are checked, and nothing is invented.</li>
-              <li><strong>Owner clear:</strong> next actions, owners, and open risks are explicitly stated.</li>
-              <li><strong>Documented handoff:</strong> files, links, and context live in the agreed workspace so anyone can pick them up.</li>
-              <li><strong>QA completed:</strong> links, formatting, edge cases, and readability are checked before delivery.</li>
-            </ol>
-          </div>
-        </section>
-
-        <!-- 07 PRACTICAL & PAYMENT BASICS -->
-        <section id="practical-details" class="doc-block">
-          <p class="eyebrow">07 / Pre-Interview Basics</p>
-          <h2>Practical details founders usually ask first</h2>
-          <p>
-            A few logistics up front so we do not waste an intro call on basic housekeeping.
-          </p>
-          <div class="grid-2">
-            {practicalBasics.map((item) => (
-              <div class="card card--flat">
-                <p class="mono tool-cat">{item.label}</p>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <!-- 08 TOOLS BY PURPOSE -->
-        <section id="tools" class="doc-block">
-          <p class="eyebrow">08 / Tools Snapshot</p>
-          <h2>Tools grouped by purpose</h2>
-          <p>
-            Tools change quickly and never replace judgment. Here is what I currently use to keep
-            work lightweight and portable.
-          </p>
-          <div class="grid-2">
-            {tools.map((group) => (
-              <div class="card card--flat">
-                <p class="mono tool-cat">{group.category}</p>
-                <p>{group.items}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <!-- NEXT ACTION -->
-        <div class="doc-next card">
-          <div>
-            <p class="mono doc-next__label">Next step</p>
-            <h3>See this method applied in practice</h3>
-            <p>
-              Inspect how this website was scoped and built, or check my Credentials Kit.
+            <p class="hiw-modal__placeholder-note">
+              This floating panel is ready to hold the full details once we draft them together.
             </p>
-          </div>
-          <div class="btn-group">
-            <a href="/how-i-made-this-website" class="btn btn--secondary">
-              How I Made This Website →
-            </a>
-            <a href="/contact" class="btn btn--primary" data-track="contact_cta_click" data-track-label="how_i_work_contact">
-              Work on Ideas Worth Pursuing →
-            </a>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 </BaseLayout>
 
+<script define:vars={{ allCards }}>
+  const modal = document.getElementById('hiw-modal');
+  const sheet = document.getElementById('hiw-modal-sheet');
+  const pageRoot = document.getElementById('hiw-page-root');
+  const titleEl = document.getElementById('hiw-modal-title');
+  const sectionEl = document.getElementById('hiw-modal-section');
+  const counterEl = document.getElementById('hiw-modal-counter');
+  const scrollEl = document.getElementById('hiw-modal-scroll');
+  const placeholderEl = document.getElementById('hiw-modal-placeholder');
+  const panels = Array.from(document.querySelectorAll('[data-hiw-panel]'));
+  const prevBtn = document.getElementById('hiw-prev');
+  const nextBtn = document.getElementById('hiw-next');
+  const closeBtn = document.getElementById('hiw-close');
+
+  const cardMap = new Map(allCards.map((card) => [card.slug, card]));
+
+  let activeGroupCards = [];
+  let activeGroupIndex = -1;
+  let lastTrigger = null;
+
+  function openCard(slug, shouldFocus = true) {
+    const card = cardMap.get(slug);
+    if (!card || !modal || !titleEl || !sectionEl || !counterEl) return;
+
+    activeGroupCards = allCards.filter((c) => c.group === card.group);
+    activeGroupIndex = activeGroupCards.findIndex((c) => c.slug === slug);
+
+    titleEl.textContent = card.title;
+    sectionEl.textContent = card.sectionLabel;
+    counterEl.textContent = `${activeGroupIndex + 1} / ${activeGroupCards.length}`;
+
+    let matchedPanel = false;
+    panels.forEach((panel) => {
+      const isMatch = panel.getAttribute('data-hiw-panel') === slug;
+      panel.hidden = !isMatch;
+      if (isMatch) {
+        matchedPanel = true;
+        panel.querySelectorAll('details[open]').forEach((detailsEl) => {
+          detailsEl.removeAttribute('open');
+        });
+      }
+    });
+    if (placeholderEl) {
+      placeholderEl.hidden = matchedPanel;
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    pageRoot?.classList.add('hiw-page--blurred');
+    pageRoot?.setAttribute('aria-hidden', 'true');
+    if (scrollEl) scrollEl.scrollTop = 0;
+
+    if (prevBtn) prevBtn.disabled = activeGroupIndex <= 0;
+    if (nextBtn) nextBtn.disabled = activeGroupIndex >= activeGroupCards.length - 1;
+
+    if (shouldFocus) {
+      closeBtn?.focus();
+    }
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    pageRoot?.classList.remove('hiw-page--blurred');
+    pageRoot?.removeAttribute('aria-hidden');
+    activeGroupCards = [];
+    activeGroupIndex = -1;
+
+    if (lastTrigger instanceof HTMLElement) {
+      lastTrigger.focus();
+    }
+  }
+
+  function getFocusableElements() {
+    if (!sheet) return [];
+    return Array.from(
+      sheet.querySelectorAll(
+        'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+  }
+
+  document.querySelectorAll('[data-hiw-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      lastTrigger = btn;
+      const slug = btn.getAttribute('data-hiw-open');
+      if (slug) openCard(slug, true);
+    });
+  });
+
+  document.querySelectorAll('[data-hiw-close]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    if (activeGroupIndex > 0) {
+      openCard(activeGroupCards[activeGroupIndex - 1].slug, false);
+    }
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    if (activeGroupIndex >= 0 && activeGroupIndex < activeGroupCards.length - 1) {
+      openCard(activeGroupCards[activeGroupIndex + 1].slug, false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal || modal.hidden) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+
+    if (e.key === 'ArrowLeft' && activeGroupIndex > 0) {
+      e.preventDefault();
+      openCard(activeGroupCards[activeGroupIndex - 1].slug, false);
+      return;
+    }
+
+    if (e.key === 'ArrowRight' && activeGroupIndex < activeGroupCards.length - 1) {
+      e.preventDefault();
+      openCard(activeGroupCards[activeGroupIndex + 1].slug, false);
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusable = getFocusableElements();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+</script>
+
 <style>
+  .hiw-page {
+    transition: filter 160ms ease-out;
+  }
+
+  .hiw-page--blurred {
+    filter: blur(4px);
+    user-select: none;
+  }
+
   .page-hero {
     background-color: var(--color-paper-alt);
+  }
+
+  .hiw-hero {
+    display: grid;
+    grid-template-columns: minmax(9rem, 11.5rem) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    align-items: center;
+  }
+
+  .hiw-hero__art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hiw-hero__art picture {
+    display: block;
+    width: 100%;
+    max-width: 11.5rem;
+  }
+
+  .hiw-hero__art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
   }
 
   .page-hero__title {
@@ -490,14 +1147,14 @@ const tools = [
 
   .page-hero__deck {
     font-size: var(--text-lg);
-    max-width: 44rem;
+    max-width: 42rem;
     color: var(--color-ink-soft);
   }
 
   .doc-layout {
     display: grid;
     grid-template-columns: 15.5rem minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
+    gap: clamp(2rem, 4vw, 3.75rem);
     align-items: start;
   }
 
@@ -545,6 +1202,10 @@ const tools = [
     text-decoration: underline;
   }
 
+  .hiw-prose {
+    max-width: 48rem;
+  }
+
   .doc-block {
     padding-bottom: var(--space-12);
     margin-bottom: var(--space-12);
@@ -554,38 +1215,203 @@ const tools = [
 
   .doc-block:last-of-type {
     border-bottom: none;
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-10);
     padding-bottom: 0;
   }
 
-  .diagram-frame {
-    margin: var(--space-6) 0;
-    padding: var(--space-5);
-    background-color: var(--color-surface);
-    border: 2px solid var(--color-ink);
-    border-radius: var(--radius-md);
+  .doc-block h2 {
+    margin-bottom: var(--space-5);
   }
 
-  .diagram-scroll {
+  .hiw-greeting {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: var(--space-4);
+  }
+
+  /* EDITORIAL QUOTE */
+  .hiw-quote {
+    margin: var(--space-6) 0 0;
+    padding: var(--space-5) var(--space-6);
+    border-left: 4px solid var(--color-ink);
+    background-color: var(--color-paper-alt);
+  }
+
+  .hiw-quote p {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--color-ink);
+    margin-bottom: var(--space-3);
+  }
+
+  .hiw-quote__cite {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+  }
+
+  .hiw-quote__cite cite {
+    font-style: normal;
+  }
+
+  /* HANDWRITTEN-STYLE SKETCH DIAGRAMS (BLENDED ON PAGE BACKGROUND) */
+  .sketch-canvas {
+    margin: var(--space-8) 0;
+    padding: var(--space-2) 0;
+  }
+
+  .sketch-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  .diagram-svg {
+  .sketch-svg {
     display: block;
     width: 100%;
-    min-width: 640px;
     height: auto;
   }
 
-  .diagram-caption {
+  .sketch-svg--ai {
+    min-width: 580px;
+  }
+
+  .sketch-caption {
     margin-top: var(--space-3);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--color-border);
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+    text-align: center;
+  }
+
+  /* RHYTHM STEP CARDS */
+  .rhythm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .rhythm-item {
+    padding: var(--space-5);
+    background-color: var(--color-surface);
+    border: 1.75px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+  }
+
+  .rhythm-item__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .rhythm-item__num {
+    font-size: 0.78rem;
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .rhythm-item h3 {
+    margin-bottom: 0;
+    font-size: 1.18rem;
+  }
+
+  .rhythm-item p {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  /* EXPANDABLE CARDS (TITLES ONLY, BOSS KANIN STYLE) */
+  .card-deck-hint {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
     font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--color-ink-muted);
   }
 
+  .hiw-card-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .hiw-card-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hiw-card-grid--capabilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hiw-card {
+    appearance: none;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4.5rem;
+    padding: var(--space-5) var(--space-5);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-left-width: 5px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-brutal-sm);
+    cursor: pointer;
+    color: var(--color-ink);
+    font: inherit;
+    transition: transform 110ms ease-out, box-shadow 110ms ease-out, background-color 110ms ease-out;
+  }
+
+  .hiw-card--cobalt {
+    border-left-color: var(--color-cobalt);
+  }
+
+  .hiw-card--mustard {
+    border-left-color: var(--color-mustard);
+  }
+
+  .hiw-card--forest {
+    border-left-color: var(--color-forest);
+  }
+
+  .hiw-card--vermilion {
+    border-left-color: var(--color-accent);
+  }
+
+  .hiw-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brutal);
+    background-color: var(--color-surface-tint);
+  }
+
+  .hiw-card__title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--color-ink);
+  }
+
+  .hiw-card__arrow {
+    flex-shrink: 0;
+    font-size: 0.95rem;
+    color: var(--color-cobalt);
+    opacity: 0.8;
+    transition: transform 110ms ease-out, opacity 110ms ease-out;
+  }
+
+  .hiw-card:hover .hiw-card__arrow {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+
+  /* CALLOUT STRIP */
   .callout-strip {
     display: flex;
     flex-wrap: wrap;
@@ -593,110 +1419,137 @@ const tools = [
     justify-content: space-between;
     gap: var(--space-4);
     border-left: 5px solid var(--color-mustard);
+    margin-top: var(--space-6);
   }
 
   .callout-strip p {
     margin-bottom: 0;
-    max-width: 32rem;
+    max-width: 28rem;
     font-size: var(--text-sm);
   }
 
-  .stage-list {
+  /* TOOLS STACK */
+  .tools-stack {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    margin-top: var(--space-6);
+    margin: var(--space-6) 0;
   }
 
-  .stage-row {
-    display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-5);
-    background-color: var(--color-surface);
-    border: 1.5px solid var(--color-ink);
-    border-radius: var(--radius-sm);
+  .tool-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-6);
   }
 
-  .stage-row__num {
-    font-size: var(--text-sm);
-    color: var(--color-accent);
-    font-weight: 500;
-    padding-top: 2px;
+  .tool-note__logo {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0.15rem;
   }
 
-  .stage-row h3 {
-    margin-bottom: var(--space-1);
+  .tool-note__logo img {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+
+  .tool-note__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .tool-note__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+
+  .tool-note h3 {
+    margin-bottom: 0;
     font-size: 1.2rem;
   }
 
-  .stage-row p {
-    font-size: var(--text-sm);
+  .tool-note__role {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
   }
 
-  .strength-card {
+  .tool-note p {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+  }
+
+  .tools-closing {
+    color: var(--color-ink-soft);
+  }
+
+  /* IN PRACTICE CARDS */
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+
+  .practice-card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-3);
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-brutal-sm);
+    transition: transform 110ms ease-out, box-shadow 110ms ease-out;
   }
 
-  .strength-card h3 {
-    font-size: 1.15rem;
+  .practice-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-brutal);
+    color: inherit;
+  }
+
+  .practice-card__tag {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--color-accent);
+  }
+
+  .practice-card h3 {
     margin-bottom: 0;
+    font-size: 1.28rem;
   }
 
-  .strength-card p {
+  .practice-card p {
     font-size: var(--text-sm);
     flex: 1 0 auto;
   }
 
-  .strength-card__link {
-    font-size: 0.76rem;
+  .practice-card__cta {
+    font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--color-cobalt);
     margin-top: var(--space-2);
   }
 
-  .fit-card--good {
-    border-top: 4px solid var(--color-forest);
-  }
-
-  .fit-card--no {
-    border-top: 4px solid var(--color-accent);
-  }
-
-  .dod-card {
-    box-shadow: var(--shadow-brutal);
-    border-left: 5px solid var(--color-accent);
-  }
-
-  .dod-list {
-    margin: 0;
-    padding-left: 1.35rem;
-  }
-
-  .dod-list li {
-    margin-bottom: var(--space-3);
-    font-size: var(--text-sm);
-  }
-
-  .dod-list li:last-child {
-    margin-bottom: 0;
-  }
-
-  .dod-list strong {
-    color: var(--color-ink);
-  }
-
-  .tool-cat {
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  .practice-card:hover .practice-card__cta {
     color: var(--color-accent);
-    margin-bottom: var(--space-2);
   }
 
+  /* CLOSING INVITATION */
   .doc-next {
     display: flex;
     flex-wrap: wrap;
@@ -716,6 +1569,243 @@ const tools = [
     margin-bottom: var(--space-1);
   }
 
+  .doc-next h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  .doc-next p {
+    max-width: 30rem;
+    font-size: var(--text-sm);
+  }
+
+  /* FLOATING PANEL MODAL (MODELED ON BOSS KANIN) */
+  .hiw-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.75rem, 3vw, 2rem);
+  }
+
+  .hiw-modal[hidden] {
+    display: none;
+  }
+
+  .hiw-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(31, 29, 26, 0.42);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .hiw-modal__sheet {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 44rem;
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 2.5px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    box-shadow: 10px 10px 0 var(--color-ink);
+    overflow: hidden;
+  }
+
+  .hiw-modal__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+    background-color: var(--color-paper-alt);
+    border-bottom: 2px solid var(--color-ink);
+    flex-shrink: 0;
+  }
+
+  .hiw-modal__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .hiw-modal__counter {
+    font-size: 0.76rem;
+    color: var(--color-ink-muted);
+  }
+
+  .hiw-modal__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .hiw-icon-btn,
+  .hiw-close-btn {
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .hiw-icon-btn {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .hiw-icon-btn:hover:not(:disabled) {
+    background: var(--color-mustard);
+  }
+
+  .hiw-icon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .hiw-close-btn {
+    background: var(--color-accent);
+    color: #fdf7ec;
+  }
+
+  .hiw-close-btn:hover {
+    background: var(--color-ink);
+    color: var(--color-mustard);
+  }
+
+  .hiw-modal__body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hiw-modal__inner {
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  .hiw-modal__title {
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 2px solid var(--color-ink);
+  }
+
+  .hiw-modal__panel[hidden],
+  .hiw-modal__placeholder[hidden] {
+    display: none;
+  }
+
+  .hiw-modal__subtitle {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-ink);
+    margin-bottom: var(--space-3);
+  }
+
+  .hiw-modal__intro {
+    font-size: var(--text-base);
+    line-height: 1.68;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hiw-modal__sections {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .hiw-accordion {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+
+  .hiw-accordion[open] {
+    box-shadow: 5px 5px 0 var(--color-cobalt);
+  }
+
+  .hiw-modal__panel--mustard .hiw-accordion[open] {
+    box-shadow: 5px 5px 0 var(--color-mustard);
+  }
+
+  .hiw-modal__panel--forest .hiw-accordion[open] {
+    box-shadow: 5px 5px 0 var(--color-forest);
+  }
+
+  .hiw-modal__panel--vermilion .hiw-accordion[open] {
+    box-shadow: 5px 5px 0 var(--color-accent);
+  }
+
+  .hiw-accordion__q {
+    display: block;
+    padding: 1.05rem 1.3rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--color-ink);
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 110ms ease-out;
+  }
+
+  .hiw-accordion__q:hover {
+    background-color: var(--color-mustard);
+  }
+
+  .hiw-accordion__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .hiw-accordion__a {
+    padding: 1rem 1.3rem 1.2rem;
+    border-top: 1.5px dashed var(--color-border-strong);
+    background-color: var(--color-paper);
+  }
+
+  .hiw-accordion__a p {
+    font-size: 0.95rem;
+    line-height: 1.68;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-3);
+  }
+
+  .hiw-accordion__a p:last-child {
+    margin-bottom: 0;
+  }
+
+  .hiw-modal__placeholder {
+    padding: var(--space-6);
+    background-color: var(--color-paper);
+    border: 1.5px dashed var(--color-border-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .hiw-modal__placeholder-lead {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: var(--space-2);
+  }
+
+  .hiw-modal__placeholder-note {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    margin-bottom: 0;
+  }
+
   @media (max-width: 920px) {
     .doc-layout {
       grid-template-columns: 1fr;
@@ -723,6 +1813,41 @@ const tools = [
 
     .doc-toc {
       position: static;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hiw-hero {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    .hiw-hero__art {
+      justify-content: flex-start;
+    }
+
+    .hiw-hero__art picture {
+      max-width: 9.5rem;
+    }
+
+    .rhythm-grid,
+    .hiw-card-grid--two,
+    .hiw-card-grid--capabilities,
+    .practice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hiw-modal__header {
+      padding: var(--space-3) var(--space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hiw-page,
+    .hiw-card,
+    .hiw-card__arrow,
+    .practice-card {
+      transition: none;
     }
   }
 </style>
