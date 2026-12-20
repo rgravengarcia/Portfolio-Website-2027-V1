@@ -83,43 +83,43 @@ async function applyMatteZineFilter(srcPath, W, H, outName, position = 'centre',
   }
 
   await sharp(finalBuf, { raw: { width: W, height: H, channels: 4 } })
-    .webp({ quality: 86, effort: 5 })
+    .webp({ quality: 68, effort: 6, smartSubsample: true })
     .toFile(path.join(OUT, outName));
 
   console.log('built ->', outName, `(${W}x${H})`);
 }
 
 const assets = [
-  // Intro portraits (square pair)
-  { src: 'raven selfie side view.webp', out: 'raven-cafe.webp', w: 720, h: 720, pos: 'centre' },
-  { src: 'raven selfie.jpeg', out: 'raven-selfie.webp', w: 720, h: 720, pos: 'centre' },
+  // Intro portraits (2-col square pair)
+  { src: 'raven selfie side view.webp', out: 'raven-cafe.webp', w: 600, h: 600, pos: 'centre' },
+  { src: 'raven selfie.jpeg', out: 'raven-selfie.webp', w: 600, h: 600, pos: 'centre' },
 
-  // My Story: childhood, teenage years & college (square trio)
-  { src: 'raven baby picture.jpeg', out: 'raven-baby.webp', w: 640, h: 640, pos: 'centre' },
-  { src: 'raven teenage years.jpeg', out: 'raven-teen.webp', w: 640, h: 640, pos: 'top' },
-  { src: 'raven student.jpeg', out: 'raven-student.webp', w: 640, h: 640, pos: 'top' },
+  // My Story: childhood, teenage years & college (3-col square trio)
+  { src: 'raven baby picture.jpeg', out: 'raven-baby.webp', w: 440, h: 440, pos: 'centre' },
+  { src: 'raven teenage years.jpeg', out: 'raven-teen.webp', w: 440, h: 440, pos: 'top' },
+  { src: 'raven student.jpeg', out: 'raven-student.webp', w: 440, h: 440, pos: 'top' },
 
-  // Things I Enjoy: cooking trio (3:4 portrait)
-  { src: 'maja kalabasa by raven.jpeg', out: 'food-maja-kalabasa.webp', w: 660, h: 880, pos: 'centre' },
-  { src: 'buttery empanada by raven.jpeg', out: 'food-empanada.webp', w: 660, h: 880, pos: 'centre' },
-  { src: 'jajangmyeon by raven.jpeg', out: 'food-jajangmyeon.webp', w: 660, h: 880, pos: 'centre' },
+  // Things I Enjoy: cooking trio (3-col 3:4 portrait)
+  { src: 'maja kalabasa by raven.jpeg', out: 'food-maja-kalabasa.webp', w: 440, h: 586, pos: 'centre' },
+  { src: 'buttery empanada by raven.jpeg', out: 'food-empanada.webp', w: 440, h: 586, pos: 'centre' },
+  { src: 'jajangmyeon by raven.jpeg', out: 'food-jajangmyeon.webp', w: 440, h: 586, pos: 'centre' },
 
-  // Things I Enjoy: outdoors & cycling (square pair)
-  { src: 'mount masaraga.jpeg', out: 'cycling-masaraga.webp', w: 720, h: 720, pos: 'centre', extract: { left: 180, top: 0, width: 1200, height: 1200 } },
-  { src: 'raven strava 79km.jpeg', out: 'cycling-79km.webp', w: 720, h: 720, pos: 'bottom', extract: { left: 0, top: 700, width: 899, height: 899 } },
+  // Things I Enjoy: outdoors & cycling (2-col square pair)
+  { src: 'mount masaraga.jpeg', out: 'cycling-masaraga.webp', w: 600, h: 600, pos: 'centre', extract: { left: 180, top: 0, width: 1200, height: 1200 } },
+  { src: 'raven strava 79km.jpeg', out: 'cycling-79km.webp', w: 600, h: 600, pos: 'bottom', extract: { left: 0, top: 700, width: 899, height: 899 } },
 
-  // Things I Enjoy: fictional worlds posters (2:3)
-  { src: 'the legend of zelda poster.jpg', out: 'poster-zelda.webp', w: 560, h: 840, pos: 'centre' },
-  { src: 'vinland saga poster.jpg', out: 'poster-vinland-saga.webp', w: 560, h: 840, pos: 'centre' },
-  { src: 'frieren poster.jpg', out: 'poster-frieren.webp', w: 560, h: 840, pos: 'centre' },
+  // Things I Enjoy: fictional worlds posters (3-col 2:3)
+  { src: 'the legend of zelda poster.jpg', out: 'poster-zelda.webp', w: 400, h: 600, pos: 'centre' },
+  { src: 'vinland saga poster.jpg', out: 'poster-vinland-saga.webp', w: 400, h: 600, pos: 'centre' },
+  { src: 'frieren poster.jpg', out: 'poster-frieren.webp', w: 400, h: 600, pos: 'centre' },
 
-  // Things I Enjoy: green spaces & quiet
-  { src: 'raven photo mayon volcano.jpeg', out: 'raven-mayon.webp', w: 840, h: 700, pos: 'centre' },
-  { src: 'raven green space.jpeg', out: 'raven-green-space.webp', w: 840, h: 700, pos: 'centre' },
+  // Things I Enjoy: green spaces & quiet (2-col 6:5)
+  { src: 'raven photo mayon volcano.jpeg', out: 'raven-mayon.webp', w: 600, h: 500, pos: 'centre' },
+  { src: 'raven green space.jpeg', out: 'raven-green-space.webp', w: 600, h: 500, pos: 'centre' },
 
-  // How I See the World: calm afternoon by the water + sunshine cycling selfie
-  { src: 'raven fishing.jpeg', out: 'raven-fishing.webp', w: 840, h: 700, pos: 'centre' },
-  { src: 'ghae.jpeg', out: 'raven-ghae.webp', w: 840, h: 700, pos: 'centre', extract: { left: 0, top: 150, width: 1200, height: 1000 } },
+  // How I See the World: calm afternoon by the water + sunshine cycling selfie (2-col 6:5)
+  { src: 'raven fishing.jpeg', out: 'raven-fishing.webp', w: 600, h: 500, pos: 'centre' },
+  { src: 'ghae.jpeg', out: 'raven-ghae.webp', w: 600, h: 500, pos: 'centre', extract: { left: 0, top: 150, width: 1200, height: 1000 } },
 ];
 
 (async () => {
