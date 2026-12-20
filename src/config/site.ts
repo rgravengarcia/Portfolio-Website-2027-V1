@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://ravengarcia.me',
   defaultTitle: 'Raven Garcia — Founder’s Associate | Work on ideas worth pursuing.',
   defaultDescription:
-    "Work on ideas worth pursuing. Hi there! My name is Raven. I’m a Founder’s Associate for early-stage founders who are building and scaling new ventures. I work best with zero-to-one teams that need a hands-on, high-agency generalist to own cross-functional projects and support execution across operations.",
+    "I’m a Founder’s Associate for early-stage founders who are building and scaling new ventures. A high-agency startup generalist for zero-to-one teams.",
   ogImage: '/og-default.jpg',
   ogImageAlt: 'Raven Garcia — Founder’s Associate. Work on ideas worth pursuing.',
   links: {
