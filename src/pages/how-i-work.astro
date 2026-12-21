@@ -51,6 +51,20 @@ interface CardItem {
   paragraphs: string[];
 }
 
+interface CardBlock {
+  heading: string;
+  paragraphs: string[];
+  linkLabel?: string;
+  linkHref?: string;
+}
+
+interface CertificateEmbed {
+  title: string;
+  issuer?: string;
+  driveId: string;
+  viewUrl: string;
+}
+
 interface ExpandableCard {
   slug: string;
   group: 'working-together' | 'capabilities' | 'good-fit';
@@ -59,7 +73,13 @@ interface ExpandableCard {
   accent?: 'cobalt' | 'forest' | 'mustard' | 'vermilion';
   subtitle?: string;
   intro?: string;
+  introParagraphs?: string[];
+  itemsHeading?: string;
   items?: CardItem[];
+  spotlight?: CardBlock;
+  closing?: CardBlock;
+  certificatesHeading?: string;
+  certificates?: CertificateEmbed[];
 }
 
 const workingTogetherCards: ExpandableCard[] = [
@@ -145,39 +165,241 @@ const workingTogetherCards: ExpandableCard[] = [
 
 const capabilityCards: ExpandableCard[] = [
   {
-    slug: 'project-management',
+    slug: 'leadership-support-special-projects',
     group: 'capabilities',
     sectionLabel: 'Where I Can Help',
-    title: 'Project Management',
+    title: 'Leadership Support & Special Projects',
     accent: 'mustard',
+    introParagraphs: [
+      'In an early-stage company, some of the most important work doesn’t belong to any one department. You might be prepping for a funding round, exploring a partnership, or trying to get a new idea off the ground while the rest of the business still needs you.',
+      'I like working alongside founders on those priorities. Give me a clear piece of the work, and I’ll pull together the people and context it needs and keep it moving while keeping the rest of the business in mind.',
+    ],
+    itemsHeading: 'Where I can help',
+    items: [
+      {
+        heading: 'Special projects and company priorities',
+        paragraphs: [
+          'Sometimes an idea just needs to become a workable plan, or a big priority needs someone watching the moving parts so it doesn’t stall. I’ll help shape the scope, coordinate who needs to do what, and follow through until it’s actually done.',
+        ],
+      },
+      {
+        heading: 'Decision preparation',
+        paragraphs: [
+          'When you have a call to make, I’ll gather the relevant context, lay out the options and trade-offs, and give you my recommendation. I’ll also be upfront about what we actually know, what we’re assuming, and what probably needs a second look before you commit.',
+        ],
+      },
+      {
+        heading: 'Fundraising preparation',
+        paragraphs: [
+          'A raise pulls a lot of people and documents together at once. I can organize the materials, spot gaps or numbers that don’t match up, chase down answers from the right people, and keep a running list of what’s still open.',
+        ],
+      },
+      {
+        heading: 'Partnerships and new opportunities',
+        paragraphs: [
+          'When an opportunity looks worth exploring, I can dig into it, prep you for the conversations, and coordinate what happens next. I like thinking through whether it actually fits the business, what it would ask of the team, and what we need to know before saying yes.',
+        ],
+      },
+      {
+        heading: 'Work that crosses teams',
+        paragraphs: [
+          'Some projects touch three parts of the business and belong to none of them. I’ll connect the people involved, keep decisions and dependencies visible, and make sure the work doesn’t sit idle between meetings.',
+        ],
+      },
+    ],
+    closing: {
+      heading: 'Someone to work through it with',
+      paragraphs: [
+        'Building a company means making calls while ten other things are still in motion. I want to be someone you can share the bigger picture with, trust to run with a priority, and count on for an honest perspective when it matters.',
+      ],
+    },
+    certificatesHeading: 'Project management learning',
+    certificates: [
+      {
+        title: 'Google Project Management Professional Certificate',
+        issuer: 'Coursera · Google',
+        driveId: '1VbY78tBm81u6PpT7XOUhQ0f1assy-bo9',
+        viewUrl: 'https://drive.google.com/file/d/1VbY78tBm81u6PpT7XOUhQ0f1assy-bo9/view?usp=drivesdk',
+      },
+    ],
   },
   {
-    slug: 'executive-support',
+    slug: 'operations-systems',
     group: 'capabilities',
     sectionLabel: 'Where I Can Help',
-    title: 'Executive Support',
+    title: 'Operations & Systems',
     accent: 'mustard',
+    introParagraphs: [
+      'As a company grows, the way work gets done has to grow with it. What used to live comfortably in a founder’s head gets messy fast once there are more people, more customers, and more competing priorities.',
+      'I like looking at how all those pieces connect and making the day-to-day easier to run. For me, that starts with seeing how things actually happen, listening to the people doing the work, and building something that fits where the business is right now.',
+    ],
+    itemsHeading: 'Where I can help',
+    items: [
+      {
+        heading: 'Everyday processes',
+        paragraphs: [
+          'Recurring work always finds its own rhythm. Sometimes it works fine. Other times, people are quietly patching gaps or doing the same thing twice.',
+          'I’ll map out how the work really happens, find where it gets stuck, and put a simpler, more reliable flow in place. Usually that comes down to clear ownership, obvious next steps, and cutting out unnecessary friction.',
+        ],
+      },
+      {
+        heading: 'Handoffs and shared knowledge',
+        paragraphs: [
+          'A lot gets dropped when work passes from one person to another. I can pull the right context together and document what someone actually needs to pick up where the last person left off.',
+          'My rule for documentation: it has to be easy to find, plain to read, and light enough that people will actually keep it updated.',
+        ],
+      },
+      {
+        heading: 'Operational visibility',
+        paragraphs: [
+          'Decisions get a lot easier when the right numbers and updates aren’t buried in five different places. I can organize records and simple reports so you can see what’s moving, what’s stuck, and what needs a closer look, whether that’s open requests, customer issues, sales data, or operating costs.',
+        ],
+      },
+      {
+        heading: 'Customer experience and delivery',
+        paragraphs: [
+          'How a customer experiences your company comes down to dozens of small moments, from onboarding and updates to how their questions get handed off internally. When something feels clunky on the outside, I like looking behind the scenes to fix the process causing it.',
+        ],
+      },
+      {
+        heading: 'Improving systems over time',
+        paragraphs: [
+          'A setup that worked for three people will eventually creak at ten. I can review what’s still pulling its weight, ask the team what’s slowing them down, and adjust or simplify tools without adding a heavy maintenance burden.',
+        ],
+      },
+    ],
+    closing: {
+      heading: 'Keeping the work grounded',
+      paragraphs: [
+        'Operations shouldn’t turn into another job to manage. My goal is to build ways of working that actually help the team, give you a clearer read on the business, and stay flexible enough to change as you do.',
+      ],
+    },
   },
   {
-    slug: 'hiring-recruitment',
+    slug: 'business-research-analysis',
     group: 'capabilities',
     sectionLabel: 'Where I Can Help',
-    title: 'Hiring & Recruitment',
+    title: 'Business Research & Analysis',
     accent: 'mustard',
+    introParagraphs: [
+      'Running an early-stage company means making decisions long before you have all the information you’d want. A market looks interesting, a new idea comes up, or something in the business feels off and needs a closer look before you decide what to do next.',
+      'I enjoy digging into those questions. I like pulling information together, pushing past the first obvious answer, and figuring out what it actually means for the business.',
+    ],
+    itemsHeading: 'Where I can help',
+    items: [
+      {
+        heading: 'Understanding customers and markets',
+        paragraphs: [
+          'When we’re looking at a market or a customer problem, I’ll research who the people are, what they’re trying to solve, and what they’re already using instead. I pay close attention to the context around a choice, including why someone would switch, why they’d stick with what they have, or why they might decide the problem isn’t worth solving at all.',
+        ],
+      },
+      {
+        heading: 'Exploring opportunities',
+        paragraphs: [
+          'A promising idea deserves a real look before you sink time or money into it. I can examine it from a few angles: the target customer, existing alternatives, what it would take to pull off, and where it could go wrong.',
+          'I’ll also flag what has to be true for the idea to work and which assumptions we should test first.',
+        ],
+      },
+      {
+        heading: 'Making sense of business information',
+        paragraphs: [
+          'Sales numbers, costs, customer feedback, and operating data can tell you a lot if you know what to ask. I can dig into that information to spot patterns and surface the questions worth asking next.',
+          'I’ll also be honest about the limits of the data, especially when it’s tempting to draw a clean conclusion the evidence doesn’t actually support.',
+        ],
+      },
+      {
+        heading: 'Turning research into a useful next step',
+        paragraphs: [
+          'Research only matters if it helps you decide what to do. I’ll pull the findings together, walk through the options and trade-offs, and suggest what’s worth testing or digging into next.',
+          'AI and agents can handle a big chunk of the research and analysis now, sometimes on their own. I’m comfortable using them to move faster while still owning the judgment: checking sources and conclusions, thinking about the people behind the numbers, and deciding what actually makes sense for the business.',
+        ],
+      },
+    ],
+    spotlight: {
+      heading: 'A look at my approach: Boss Kanin',
+      paragraphs: [
+        'Boss Kanin is a simulated early-stage startup built around an instant rice concept. I built it to practice what it takes to pressure-test a business idea before committing to a direction.',
+        'I worked through the customer problem, market alternatives, pricing, operational requirements, and risks, along with what would need to be tested before moving forward. It’s a look at how I work through an open business question, not a claim that the product or demand has been validated.',
+      ],
+      linkLabel: 'Explore Boss Kanin →',
+      linkHref: '/boss-kanin/',
+    },
+    closing: {
+      heading: 'A thoughtful perspective when it matters',
+      paragraphs: [
+        'There’s rarely time to investigate every angle, and decisions can’t always wait for perfect data. My aim is to give you enough of the picture to make a solid call, with a clear line between what we know, what we’re assuming, and what still needs a closer look.',
+      ],
+    },
+    certificatesHeading: 'Business analysis learning',
+    certificates: [
+      {
+        title: 'Explore a Career in Business Analysis',
+        issuer: 'LinkedIn Learning · Learning path certificate',
+        driveId: '1EF0UGiXViCfv_O_rUdW572lHCTRuEeYP',
+        viewUrl: 'https://drive.google.com/file/d/1EF0UGiXViCfv_O_rUdW572lHCTRuEeYP/view?usp=sharing',
+      },
+    ],
   },
   {
-    slug: 'operations',
+    slug: 'hiring-people-ops',
     group: 'capabilities',
     sectionLabel: 'Where I Can Help',
-    title: 'Operations',
+    title: 'Hiring and People Ops',
     accent: 'mustard',
-  },
-  {
-    slug: 'business-analysis',
-    group: 'capabilities',
-    sectionLabel: 'Where I Can Help',
-    title: 'Business Analysis',
-    accent: 'mustard',
+    introParagraphs: [
+      'Bringing someone into a small company is a big call. Finding the right person is only half of it. The other half is helping them understand the role, settle in, and actually do good work once they start.',
+      'I like supporting both sides: bringing structure to the hiring process, keeping everyone in the loop, and putting practical support in place as the team grows.',
+    ],
+    itemsHeading: 'Where I can help',
+    items: [
+      {
+        heading: 'Understanding the hiring need',
+        paragraphs: [
+          'Before a role goes live, it helps to get clear on what the business actually needs this person to own. I can work with founders and managers to pin down the responsibilities, priorities, and qualities that matter, keeping your stage and budget in mind.',
+          'That might mean shaping the job description, mapping the interview steps, or talking through what a new hire will need to succeed.',
+        ],
+      },
+      {
+        heading: 'Finding and coordinating candidates',
+        paragraphs: [
+          'I can run the moving parts of recruiting, from sourcing candidates and organizing applications to scheduling interviews and tracking next steps.',
+          'I like a pipeline that shows the team exactly where things stand without turning into a complicated system nobody wants to update.',
+        ],
+      },
+      {
+        heading: 'Creating a thoughtful candidate experience',
+        paragraphs: [
+          'How a company communicates during hiring tells candidates a lot about what it’s like to work there. I care about treating people with respect, being honest about what the role actually is, and keeping them updated so they aren’t left guessing.',
+          'I’ll keep communication timely and organized, and help the team evaluate candidates consistently against what the role needs.',
+        ],
+      },
+      {
+        heading: 'Helping people get started',
+        paragraphs: [
+          'The first few weeks in a new role are a lot to take in. I can coordinate onboarding, pull together the docs and access they’ll need, and make sure everyone involved knows their part.',
+          'I also enjoy writing practical guides and training notes that new hires can actually come back to as they ramp up.',
+        ],
+      },
+      {
+        heading: 'Supporting the team as it grows',
+        paragraphs: [
+          'People ops doesn’t stop after week one. I can organize employee records, field routine questions, handle recurring people tasks, and help with team appreciation efforts.',
+          'This work often touches sensitive situations, so I handle it with care. When something needs a specialist or a leadership call, I’ll make sure it gets to the right person quickly.',
+        ],
+      },
+    ],
+    spotlight: {
+      heading: 'Experience I bring',
+      paragraphs: [
+        'I managed full-cycle recruitment across five restaurant locations while supporting other parts of the business. That meant planning for staffing needs, keeping the candidate pipeline moving, and getting new hires onboarded, alongside employee inquiries, training, and team appreciation initiatives.',
+      ],
+    },
+    closing: {
+      heading: 'Building a team with care',
+      paragraphs: [
+        'Hiring and supporting people takes real attention, especially when a company is still finding its footing. I want to make the process easier for you to manage while making sure the people on the other side feel respected and supported.',
+      ],
+    },
   },
   {
     slug: 'quality-review-internal-controls',
@@ -185,13 +407,131 @@ const capabilityCards: ExpandableCard[] = [
     sectionLabel: 'Where I Can Help',
     title: 'Quality Review & Internal Controls',
     accent: 'mustard',
+    introParagraphs: [
+      'When a company is moving fast, small details are the first thing to slip. A number doesn’t match its source. A plan leans on an assumption nobody checked. A process looks tidy on paper while something totally different is happening on the ground.',
+      'I like taking that closer look. I enjoy figuring out what actually matters, spotting when something feels off, and catching it before it turns into a bigger headache.',
+      'AI and agents make this even more important. They can produce a lot of work very quickly, and it almost always sounds polished, even when there’s an error, a contradiction, or a shaky conclusion underneath. I care about looking past the polish to see if the work is accurate, useful, and solid enough to act on.',
+    ],
+    itemsHeading: 'Where I can help',
+    items: [
+      {
+        heading: 'Reviewing work before it moves forward',
+        paragraphs: [
+          'Before a report, research doc, or proposal gets shared or used for a decision, I can give it a thorough check. That might mean verifying key numbers against their sources, cross-checking figures across files, or flagging gaps and contradictions.',
+          'I also like asking the basic question people sometimes skip: does this actually answer what we set out to answer?',
+        ],
+      },
+      {
+        heading: 'Making sense of AI-generated work',
+        paragraphs: [
+          'AI is great for drafting, researching, and organizing information, but it still needs a human checking its work. I’ll verify the claims that matter, separate what’s backed by evidence from what still needs checking, and make the call on whether the output actually fits your business and is worth using.',
+        ],
+      },
+      {
+        heading: 'Looking at how work happens',
+        paragraphs: [
+          'What’s written in a doc and what happens on a Tuesday afternoon aren’t always the same thing. I can compare the intended process with how the team actually works and look into recurring issues or gaps.',
+          'Before suggesting a fix, I’ll talk to the people involved to understand why a workaround exists. Half the time, the workaround is pointing straight at a flaw in the process.',
+        ],
+      },
+      {
+        heading: 'Putting practical checks in place',
+        paragraphs: [
+          'Some work just needs a quick sanity check before it goes out. I can spot where a mistake would actually hurt and put a lightweight review or approval step in place, like checking a report against its source, confirming who signs off on a payment, or reviewing an AI-drafted customer message before it’s sent.',
+          'The check should protect the work without slowing everyone down.',
+        ],
+      },
+      {
+        heading: 'Raising concerns and following through',
+        paragraphs: [
+          'When something looks off, I won’t just drop a vague flag and walk away. I’ll explain what I noticed, why it matters, and what could fix it. I’m comfortable asking questions when things don’t add up, and I’ll bring in the right specialist or decision-maker when an issue calls for it.',
+        ],
+      },
+    ],
+    spotlight: {
+      heading: 'Experience I bring',
+      paragraphs: [
+        'Earlier in my career, I worked in restaurant auditing, reviewing operations against company policies, presenting findings, and flagging what needed attention. It taught me to look closely at both the written standard and the day-to-day reality.',
+      ],
+    },
+    closing: {
+      heading: 'A considered eye on the work',
+      paragraphs: [
+        'We always have a lot of information coming our way, and there isn’t always time to examine every detail personally. I want to be someone who takes that careful look, asks the questions that matter, and helps make sure the work going out is something we can stand behind.',
+      ],
+    },
   },
   {
-    slug: 'agentic-technical-fluency',
+    slug: 'ai-technical-fluency',
     group: 'capabilities',
     sectionLabel: 'Where I Can Help',
-    title: 'Agentic & Technical Fluency',
+    title: 'AI & Technical Fluency',
     accent: 'mustard',
+    introParagraphs: [
+      'AI has made it possible for small teams to explore ideas, sort through information, and move projects forward in ways that used to take way more time and headcount.',
+      'I use AI in my everyday work and I’m actively learning more about agents, automation, and the systems behind them. What I care about most is finding where these tools actually help the business while keeping the workflow understandable and manageable for the people using it.',
+    ],
+    itemsHeading: 'Where I can help',
+    items: [
+      {
+        heading: 'Working with AI on everyday business needs',
+        paragraphs: [
+          'I use AI across research, planning, writing, and organizing information, whether that’s thinking through a question, turning messy notes into something structured, or putting together a first draft the team can react to.',
+          'I like starting with the outcome we want, then giving the tool enough real context to do useful work.',
+        ],
+      },
+      {
+        heading: 'Working with agents',
+        paragraphs: [
+          'AI agents can handle multi-step tasks and use tools to move work forward, like pulling information together, prepping materials, or working across different sources.',
+          'I can scope the task, supply the right context, and review what comes back. I’m also continuing to learn how to manage agents well, where they need guardrails, and when a simpler approach makes more sense.',
+        ],
+      },
+      {
+        heading: 'Exploring better ways to work',
+        paragraphs: [
+          'When the same task keeps coming up, it’s worth asking if part of it can be easier. I can look at how the work happens today, spot where AI or automation might help, and figure out what still needs a human in the loop.',
+          'I’ll weigh the setup and maintenance time, the data involved, and whether the change actually makes the work better instead of just fancier.',
+        ],
+      },
+      {
+        heading: 'Connecting business and technical work',
+        paragraphs: [
+          'I enjoy learning how the tools and systems behind a business fit together. As I keep building my technical fluency, I can bring business context into technical conversations, organize requirements, and help bridge questions across the team.',
+          'I’ll also be plain about where my knowledge stops and when it’s time to bring in a developer or specialist.',
+        ],
+      },
+    ],
+    spotlight: {
+      heading: 'A look at my approach',
+      paragraphs: [
+        'I used AI throughout planning and building this portfolio, from sorting through ideas and organizing information to shaping the site’s structure and content. It gave me hands-on practice directing the work, making the judgment calls, and refining what I actually wanted to put out into the world.',
+      ],
+      linkLabel: 'See How I Made This Website →',
+      linkHref: '/how-i-made-this-website/',
+    },
+    closing: {
+      heading: 'Learning as the tools evolve',
+      paragraphs: [
+        'This space moves fast, and I enjoy being a student of it. I’m still deepening my understanding of agents, automation, and the technical foundations behind them, always looking for grounded ways to apply what I learn.',
+        'For a founder, I hope that means having someone curious enough to explore what’s possible and practical enough to ask whether it makes sense for the work in front of us.',
+      ],
+    },
+    certificatesHeading: 'AI learning',
+    certificates: [
+      {
+        title: 'Google AI Professional Certificate',
+        issuer: 'Google',
+        driveId: '1UcLCGutaEB_bm6kxprw-iCvZeHkOSK9z',
+        viewUrl: 'https://drive.google.com/file/d/1UcLCGutaEB_bm6kxprw-iCvZeHkOSK9z/view?usp=drivesdk',
+      },
+      {
+        title: 'OpenAI Apply AI at Work Certificate',
+        issuer: 'OpenAI',
+        driveId: '1eveOZpQygti3qv3ffl5dxClQHTJDyjZa',
+        viewUrl: 'https://drive.google.com/file/d/1eveOZpQygti3qv3ffl5dxClQHTJDyjZa/view?usp=sharing',
+      },
+    ],
   },
 ];
 
@@ -924,6 +1264,17 @@ const toolNotes = [
               >
                 {card.subtitle && <h3 class="hiw-modal__subtitle">{card.subtitle}</h3>}
                 {card.intro && <p class="hiw-modal__intro">{card.intro}</p>}
+                {card.introParagraphs && card.introParagraphs.length > 0 && (
+                  <div class="hiw-modal__intro-group">
+                    {card.introParagraphs.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                  </div>
+                )}
+
+                {card.itemsHeading && (
+                  <p class="mono hiw-modal__subhead">{card.itemsHeading}</p>
+                )}
 
                 <div class="hiw-modal__sections">
                   {card.items!.map((item) => (
@@ -939,6 +1290,67 @@ const toolNotes = [
                     </details>
                   ))}
                 </div>
+
+                {card.spotlight && (
+                  <div class="hiw-modal__spotlight">
+                    <h4>{card.spotlight.heading}</h4>
+                    {card.spotlight.paragraphs.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                    {card.spotlight.linkHref && card.spotlight.linkLabel && (
+                      <a href={card.spotlight.linkHref} class="mono hiw-modal__inline-link">
+                        {card.spotlight.linkLabel}
+                      </a>
+                    )}
+                  </div>
+                )}
+
+                {card.closing && (
+                  <div class="hiw-modal__closing">
+                    <h4>{card.closing.heading}</h4>
+                    {card.closing.paragraphs.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                  </div>
+                )}
+
+                {card.certificates && card.certificates.length > 0 && (
+                  <div class="hiw-modal__certs">
+                    {card.certificatesHeading && (
+                      <p class="mono hiw-modal__subhead">{card.certificatesHeading}</p>
+                    )}
+                    <div class="hiw-cert-list">
+                      {card.certificates.map((cert) => (
+                        <div class="hiw-cert-card">
+                          <div class="hiw-cert-card__head">
+                            <div>
+                              <h5 class="hiw-cert-card__title">{cert.title}</h5>
+                              {cert.issuer && (
+                                <p class="mono hiw-cert-card__issuer">{cert.issuer}</p>
+                              )}
+                            </div>
+                            <a
+                              href={cert.viewUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="mono hiw-cert-card__link"
+                            >
+                              Open PDF ↗
+                            </a>
+                          </div>
+                          <div class="hiw-cert-card__frame">
+                            <iframe
+                              data-cert-src={`https://drive.google.com/file/d/${cert.driveId}/preview`}
+                              title={`${cert.title} certificate preview`}
+                              loading="lazy"
+                              allow="autoplay"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
 
@@ -995,6 +1407,12 @@ const toolNotes = [
         matchedPanel = true;
         panel.querySelectorAll('details[open]').forEach((detailsEl) => {
           detailsEl.removeAttribute('open');
+        });
+        panel.querySelectorAll('iframe[data-cert-src]').forEach((iframe) => {
+          if (!iframe.getAttribute('src')) {
+            const src = iframe.getAttribute('data-cert-src');
+            if (src) iframe.setAttribute('src', src);
+          }
         });
       }
     });
@@ -1718,6 +2136,162 @@ const toolNotes = [
     margin-bottom: var(--space-6);
     padding-bottom: var(--space-5);
     border-bottom: 1px solid var(--color-border);
+  }
+
+  .hiw-modal__intro-group {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hiw-modal__intro-group p {
+    font-size: var(--text-base);
+    line-height: 1.68;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-4);
+  }
+
+  .hiw-modal__intro-group p:last-child {
+    margin-bottom: 0;
+  }
+
+  .hiw-modal__subhead {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+  }
+
+  .hiw-modal__spotlight {
+    margin-top: var(--space-6);
+    padding: var(--space-5) var(--space-6);
+    background-color: var(--color-paper-alt);
+    border: 1.75px solid var(--color-ink);
+    border-left: 5px solid var(--color-mustard);
+    border-radius: var(--radius-sm);
+  }
+
+  .hiw-modal__spotlight h4,
+  .hiw-modal__closing h4 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: var(--space-3);
+  }
+
+  .hiw-modal__spotlight p,
+  .hiw-modal__closing p {
+    font-size: 0.95rem;
+    line-height: 1.68;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-3);
+  }
+
+  .hiw-modal__spotlight p:last-child,
+  .hiw-modal__closing p:last-child {
+    margin-bottom: 0;
+  }
+
+  .hiw-modal__inline-link {
+    display: inline-block;
+    margin-top: var(--space-2);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-cobalt);
+    text-decoration: none;
+  }
+
+  .hiw-modal__inline-link:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .hiw-modal__closing {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hiw-modal__certs {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hiw-cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .hiw-cert-card {
+    background-color: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-brutal-sm);
+    overflow: hidden;
+  }
+
+  .hiw-cert-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--color-paper-alt);
+    border-bottom: 1.5px solid var(--color-ink);
+  }
+
+  .hiw-cert-card__title {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .hiw-cert-card__issuer {
+    font-size: 0.72rem;
+    color: var(--color-ink-muted);
+    margin: var(--space-1) 0 0;
+  }
+
+  .hiw-cert-card__link {
+    flex-shrink: 0;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-cobalt);
+    text-decoration: none;
+    padding: 0.3rem 0.6rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+  }
+
+  .hiw-cert-card__link:hover {
+    background-color: var(--color-mustard);
+    color: var(--color-ink);
+  }
+
+  .hiw-cert-card__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-surface);
+  }
+
+  .hiw-cert-card__frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 
   .hiw-modal__sections {
