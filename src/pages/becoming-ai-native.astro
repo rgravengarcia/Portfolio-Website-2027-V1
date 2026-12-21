@@ -1,111 +1,44 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const substackUrl = 'https://ravengarciarg.substack.com/p/becoming-ai-native';
+
 const toc = [
-  { id: 'starting-point', label: '01 · Honest Starting Point' },
-  { id: 'multiplier', label: '02 · Why AI Multiplies a Generalist' },
-  { id: 'workflow-gates', label: '03 · Context, Gates & Limits' },
-  { id: 'real-uses', label: '04 · What I Actually Built & Tested' },
-  { id: 'stack', label: '05 · Current Stack (Time-Sensitive)' },
-  { id: 'learning-map', label: '06 · What I Am Learning Next' },
-];
-
-const realUses = [
-  {
-    tag: 'Web & Specs',
-    title: 'Shipping this portfolio from five spec docs',
-    detail:
-      'Instead of paying for a drag-and-drop website builder, I wrote the project brief, PRD, technical spec, content inventory, and build plan in Notion, then directed AI coding agents to build and deploy a static Astro site on GitHub and Cloudflare Pages with human review at every step.',
-  },
-  {
-    tag: 'Research & Synthesis',
-    title: 'Structured research without copy-paste slop',
-    detail:
-      'Used deep research tools and notebooks to pressure-test the Boss Kanin simulated startup case study and build structured operator guides, separating primary evidence, practitioner heuristics, and labeled assumptions.',
-  },
-  {
-    tag: 'Local Plumbing',
-    title: 'Everyday operational chores & file workflows',
-    detail:
-      'Used agentic IDE workflows to audit hidden storage hogs on my laptop, bulk-rename assets, generate optimized image pipelines, and keep my Notion project board and living build log synced.',
-  },
-];
-
-const stack = [
-  {
-    role: 'Thinking, Specs & Living Knowledge',
-    tools: 'Notion & Notion AI',
-    note: 'Where project briefs, voice rules, career facts, and decision logs live so models work from curated context instead of guessing.',
-  },
-  {
-    role: 'Research, Drafting & Synthesis',
-    tools: 'Gemini, ChatGPT, Claude, NotebookLM',
-    note: 'Used for deep research, comparing sources, first-pass drafts, and stress-testing arguments.',
-  },
-  {
-    role: 'Agentic Building & Static Web',
-    tools: 'Google Antigravity, Astro, GitHub, Cloudflare Pages',
-    note: 'My practical non-engineer setup for building fast, low-maintenance sites and lightweight operational tools without bloated subscriptions.',
-  },
-  {
-    role: 'Workflow & Automations',
-    tools: 'Zapier, MCP connectors, lightweight scripts',
-    note: 'Used when a deterministic rule or clean connector beats babysitting a chat window.',
-  },
-];
-
-const learningModules = [
-  {
-    num: '01',
-    title: 'AI & Agent Foundations',
-    focus: 'Separating models, prompts, context, tools, deterministic workflows, and actual agents.',
-  },
-  {
-    num: '02',
-    title: 'Technical Landscape for Operators',
-    focus: 'Clients, servers, databases, JSON, schemas, and state: enough depth to diagnose issues and collaborate cleanly with engineers.',
-  },
-  {
-    num: '03',
-    title: 'Workflow Diagnosis & Automation',
-    focus: 'Knowing when a checklist, template, or fixed rule beats an AI agent on cost, speed, and reliability.',
-  },
-  {
-    num: '04',
-    title: 'Agent Design & Management',
-    focus: 'Defining bounded jobs, tool permissions, approval gates, stop conditions, and accountable human ownership.',
-  },
-  {
-    num: '05',
-    title: 'Orchestration & Multi-Step Handoffs',
-    focus: 'Designing sequential and parallel handoffs only when a single agent or fixed workflow genuinely hits a ceiling.',
-  },
-  {
-    num: '06',
-    title: 'Evaluation, Security & Ongoing Ops',
-    focus: 'Testing edge cases, reading traces, protecting sensitive data, watching token economics, and knowing when to retire a brittle workflow.',
-  },
-  {
-    num: '07',
-    title: 'Applied Practice (Real Systems)',
-    focus: 'Turning recurring operational friction into small, reviewable experiments and honest proof.',
-  },
+  { id: 'familiar-change', label: '01 · A Familiar Kind of Change' },
+  { id: 'chat-box', label: '02 · Starting With the Chat Box' },
+  { id: 'why-antigravity', label: '03 · Why I Started With Antigravity' },
+  { id: 'in-practice', label: '04 · What That Looks Like in Practice' },
+  { id: 'pieces-connect', label: '05 · Learning How the Pieces Connect' },
+  { id: 'use-and-slow-down', label: '06 · Where I Use AI, and Where I Slow Down' },
+  { id: 'choosing-well', label: '07 · Learning to Choose Well' },
+  { id: 'still-becoming', label: '08 · Still Becoming' },
 ];
 ---
 
 <BaseLayout
   title="Becoming AI-Native | Raven Garcia"
-  description="First draft of Raven Garcia’s Becoming AI-Native page: an honest look at moving past chat-box AI into context curation, human review gates, and agentic workflows."
+  description="What I’m learning, building, and figuring out along the way. How a non-technical operator works with AI and agents, where human judgment leads, and how the tools connect."
+  image="/images/becoming-ai-native/01-familiar-change.png"
   ogType="article"
 >
   <section class="section page-hero">
     <div class="container">
-      <p class="eyebrow">First Draft // AI Practice & Philosophy</p>
+      <div class="page-hero__top">
+        <p class="eyebrow">AI Practice &amp; Philosophy</p>
+        <a
+          href={substackUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mono page-hero__source"
+          data-track="outbound_proof_click"
+          data-track-label="becoming_ai_native_substack"
+        >
+          Also on Substack ↗
+        </a>
+      </div>
       <h1 class="page-hero__title">Becoming AI-Native</h1>
       <p class="page-hero__deck">
-        Notice the word “becoming.” I am not an AI guru, and I am not going to pretend I have all
-        of this figured out. This is a plain record of how a non-technical operator actually uses
-        AI today, where human judgment stays non-negotiable, and what I am building next.
+        What I’m learning, building, and figuring out along the way.
       </p>
     </div>
   </section>
@@ -125,166 +58,309 @@ const learningModules = [
         </div>
       </aside>
 
-      <div class="doc-content">
-        <!-- 01 HONEST STARTING POINT -->
-        <section id="starting-point" class="doc-block">
-          <p class="eyebrow">01 / Honest Starting Point</p>
-          <h2>Three years on level 1, then getting serious</h2>
+      <article class="doc-content essay-prose">
+        <!-- INTRO -->
+        <div class="doc-intro">
           <p>
-            I started using AI about three years ago. For most of that time, I stayed on “level 1”:
-            typing into a chat box for brainstorming, summarizing, research, and rough drafts. The
-            basics.
+            When people talk about being AI-native, they often mean companies building AI into the
+            way they operate from the beginning.
           </p>
           <p>
-            Then agents and real workflow tools started maturing fast. My social feeds filled up
-            with people shouting about the latest launch every morning, and as a knowledge worker
-            whose livelihood depends on staying useful, it is easy to feel like you are constantly
-            running out of time.
+            I’ve been thinking about what that means for the people inside those companies, too. The
+            people learning to work with AI, figuring out where it helps, and deciding where their
+            own judgment needs to lead.
           </p>
-          <p>
-            The most useless response to that pressure is panicking or buying ten subscriptions you
-            never open. The useful response is picking real problems, learning how the plumbing
-            actually works, and building habits that hold up even when specific tools change next
-            quarter.
-          </p>
-        </section>
-
-        <!-- 02 MULTIPLIER -->
-        <section id="multiplier" class="doc-block">
-          <p class="eyebrow">02 / The Thesis</p>
-          <h2>Why AI multiplies a generalist operator</h2>
-          <p>
-            Early-stage founders do not need another person pasting generic prompts into a chat
-            window. They can do that themselves in thirty seconds.
-          </p>
-          <p>
-            Where AI genuinely changes the math is when it sits behind an operator who already knows
-            how to frame a business problem, curate the right context, and spot when an answer looks
-            polished on the surface while missing the point underneath. AI handles speed, first
-            passes, and tedious plumbing. Human judgment handles framing, taste, trade-offs, and
-            accountability.
-          </p>
-        </section>
-
-        <!-- 03 CONTEXT, GATES & LIMITS -->
-        <section id="workflow-gates" class="doc-block">
-          <p class="eyebrow">03 / Context Engineering & Safeguards</p>
-          <h2>Where AI fails, and where I draw the line</h2>
-          <p>
-            Most “AI slop” is not a model problem. It is a context and review problem: vague
-            inputs go in, confident filler comes out, and nobody checks the work before hitting
-            send.
-          </p>
-
-          <div class="grid-2">
-            <div class="card card--flat gate-card gate-card--yes">
-              <p class="mono sub-k">Where I use AI heavily</p>
-              <ul>
-                <li>First-pass research synthesis and structured comparisons across sources.</li>
-                <li>Turning clear specs into working static web pages, scripts, and trackers.</li>
-                <li>Stress-testing blind spots, edge cases, and draft clarity before review.</li>
-                <li>Eliminating repetitive file, formatting, and documentation chores.</li>
-              </ul>
-            </div>
-            <div class="card card--flat gate-card gate-card--no">
-              <p class="mono sub-k">Where human review is non-negotiable</p>
-              <ul>
-                <li>Problem framing, priorities, and choosing what not to build.</li>
-                <li>Fact verification: separating primary sources from assumptions or filler.</li>
-                <li>Voice, tone, and external communication carrying a founder’s reputation.</li>
-                <li>Permissions, private data handling, and any irreversible external action.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="card card--flat rule-box">
-            <p class="mono sub-k">Simpler-First Rule</p>
-            <p>
-              An AI agent is not automatically better than a checklist, a clean Notion template, or
-              a fixed rule. Before automating anything, I ask whether the step should be simplified
-              or deleted first.
-            </p>
-          </div>
-        </section>
-
-        <!-- 04 REAL USES -->
-        <section id="real-uses" class="doc-block">
-          <p class="eyebrow">04 / Practical Evidence</p>
-          <h2>What I have actually built and tested</h2>
-          <div class="use-stack">
-            {realUses.map((item) => (
-              <article class="card card--flat">
-                <p class="mono sub-k">{item.tag}</p>
-                <h3>{item.title}</h3>
-                <p>{item.detail}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <!-- 05 CURRENT STACK -->
-        <section id="stack" class="doc-block">
-          <p class="eyebrow">05 / Current Stack</p>
-          <h2>Tools I use right now (subject to change)</h2>
-          <p>
-            Specific tools and pricing shift every few months, so I treat the stack below as a
-            dated snapshot rather than a religion. The durable skill is knowing how to specify
-            inputs, verify outputs, and connect systems cleanly.
-          </p>
-          <div class="grid-2">
-            {stack.map((item) => (
-              <div class="card card--flat">
-                <p class="mono sub-k">{item.role}</p>
-                <h3>{item.tools}</h3>
-                <p>{item.note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <!-- 06 LEARNING MAP -->
-        <section id="learning-map" class="doc-block">
-          <p class="eyebrow">06 / Active Learning Roadmap</p>
-          <h2>What I am building depth in right now</h2>
-          <p>
-            I am not trying to become a software engineer, but I do want real technical fluency as
-            an operator. Right now I am working through a seven-part curriculum to move from basic
-            AI usage into designing, evaluating, and managing reliable workflows and bounded agents.
-          </p>
-
-          <div class="module-list">
-            {learningModules.map((mod) => (
-              <div class="module-row">
-                <span class="mono module-row__num">{mod.num}</span>
-                <div>
-                  <h3>{mod.title}</h3>
-                  <p>{mod.focus}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <!-- NEXT -->
-        <div class="doc-next card">
-          <div>
-            <p class="mono doc-next__label">Inspect the build</p>
-            <h3>Want to see this workflow applied to a real project?</h3>
-            <p>
-              Read the full breakdown of how I scoped, built, and QA’d this portfolio, or check my
-              broader operating manual.
-            </p>
-          </div>
-          <div class="btn-group">
-            <a href="/how-i-made-this-website/" class="btn btn--secondary">
-              How I Made This Website →
-            </a>
-            <a href="/how-i-work/" class="btn btn--primary">
-              How I Work →
-            </a>
-          </div>
+          <p>That’s the journey I’m on.</p>
         </div>
-      </div>
+
+        <!-- 01 A FAMILIAR KIND OF CHANGE -->
+        <section id="familiar-change" class="doc-block">
+          <h2>A familiar kind of change</h2>
+
+          <figure class="essay-figure essay-figure--medium">
+            <img
+              src="/images/becoming-ai-native/01-familiar-change.png"
+              alt="Meme reading 'If you were born between 1992 and 1999, studies show you got the rarest version of childhood' with Raven's pixel avatar sitting at a classic 1990s desktop computer desk"
+              width="1080"
+              height="1080"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </figure>
+
+          <p>
+            I’m a Zillennial, which means I grew up with computers and the internet. They were
+            already part of the world as I came to know it. Using software to work, talk to people,
+            learn, and entertain myself felt normal.
+          </p>
+          <p>
+            My parents had a different experience. They grew up with paper, typewriters, and a lot
+            more analog ways of doing things. Then computers and the internet came along, and they
+            had to learn their way around an entirely different world.
+          </p>
+          <p>
+            I never really thought I’d find myself in a similar position. But here I am, watching AI
+            change how we work and trying to figure out how to grow with it.
+          </p>
+          <p>
+            A few years ago, that thought scared me. My feeds were full of people talking about AI
+            and agents replacing knowledge workers. As someone whose livelihood depends on doing
+            that kind of work, I’d be lying if I said it didn’t get to me.
+          </p>
+          <p>
+            I started using AI in my daily work in January 2024. And the more I used it, the more
+            that fear made room for curiosity. I began to see possibilities I hadn’t considered
+            before, and I felt a little more capable of navigating the changes ahead.
+          </p>
+        </section>
+
+        <!-- 02 STARTING WITH THE CHAT BOX -->
+        <section id="chat-box" class="doc-block">
+          <h2>Starting with the chat box</h2>
+
+          <figure class="essay-figure essay-figure--compact">
+            <img
+              src="/images/becoming-ai-native/02-chat-box.png"
+              alt="Screenshot of a lighthearted ChatGPT exchange where a user asks 'Hii You know what happened today???????' and ChatGPT jokes 'no rashi not today bro please i've had enough'"
+              width="323"
+              height="239"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <p>
+            For more than two years, most of my AI use stayed at what I like to call “level 1.”
+            Brainstorming, research, summaries, rough drafts, and plenty of copying and pasting
+            things into a chat box.
+          </p>
+          <p>
+            Those tools were useful. They helped me think through ideas and get work moving. But
+            eventually, I became curious about what was possible beyond the chat window.
+          </p>
+          <p>
+            Recently, I started working with agents and the environments that let them use tools,
+            work with files, and carry out parts of a task. I’m still early in learning how to
+            design and manage them properly. There’s a lot to understand, and the field moves fast
+            enough to make anyone feel like they missed a few chapters.
+          </p>
+          <p>
+            Still, that same feeling is there: <em>I can do more with this than I could before.</em>
+          </p>
+          <p>
+            I’m a non-technical person. I’m not a software engineer, and I don’t pretend to be one.
+            What I do have is a willingness to learn how things work, ask questions, and get my
+            hands dirty when there’s a problem worth solving.
+          </p>
+        </section>
+
+        <!-- 03 WHY I STARTED WITH ANTIGRAVITY -->
+        <section id="why-antigravity" class="doc-block">
+          <h2>Why I started with Antigravity</h2>
+
+          <figure class="essay-figure essay-figure--icon">
+            <img
+              src="/images/becoming-ai-native/03-antigravity.webp"
+              alt="Google Antigravity logo"
+              width="240"
+              height="240"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <p>
+            When I decided to start exploring agents, I considered Codex and Claude Cowork. I chose
+            Google Antigravity because I was already familiar with Google Workspace, and it felt
+            like a more comfortable place for me to start connecting the tools I use. I also got a
+            discount on Google AI Pro, which made the decision a little easier for my wallet.
+          </p>
+          <p>A very practical reason, I know.</p>
+          <p>
+            That choice isn’t a declaration that one tool is better than all the others. It was the
+            one that made sense for my circumstances at the time. I’m also interested in exploring
+            other environments, including Hermes, as I learn more about what different setups are
+            good at.
+          </p>
+        </section>
+
+        <!-- 04 WHAT THAT LOOKS LIKE IN PRACTICE -->
+        <section id="in-practice" class="doc-block">
+          <h2>What that looks like in practice</h2>
+
+          <figure class="essay-figure essay-figure--wide">
+            <img
+              src="/images/becoming-ai-native/04-in-practice.png"
+              alt="Raven's Notion Website Project Board showing milestones and tasks organized across Backlog, Ready, In Progress, Review / QA, Done, and Deferred columns"
+              width="1820"
+              height="935"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <p>One of my first experiments was building my portfolio website.</p>
+          <p>
+            I used Antigravity to help turn my existing Notion briefs, project board, and
+            specifications into the foundations of the website. It helped with the setup, the code,
+            and connecting parts of the technology behind it. I still had to decide what the site
+            should communicate, provide the context, review the work, and make sure the result felt
+            like mine.
+          </p>
+          <p>
+            I’ve also used AI while working on <strong>Boss Kanin</strong>, my simulated startup
+            case study. It helped me work through research, organize information, and explore
+            questions around the business. The case study is a simulation, so I’m careful to
+            separate what the research supports from assumptions that would still need testing in
+            the real world.
+          </p>
+          <p>
+            And then there are the less glamorous jobs. AI has helped me look through my laptop
+            storage, figure out what was taking up space, and rename files in bulk. Not everything
+            needs to be a grand, sophisticated system. Sometimes it just needs to save me from
+            opening the same folder 200 times.
+          </p>
+        </section>
+
+        <!-- 05 LEARNING HOW THE PIECES CONNECT -->
+        <section id="pieces-connect" class="doc-block">
+          <h2>Learning how the pieces connect</h2>
+
+          <figure class="essay-figure essay-figure--panel">
+            <img
+              src="/images/becoming-ai-native/05-pieces-connect.png"
+              alt="Screenshot of installed Antigravity plugins including Google Docs, Google Drive, Gemini API, Gmail, Google Sheets, Google Slides, Notion, Obsidian, and GitHub"
+              width="861"
+              height="945"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <p>
+            As I started working beyond the chat box, I became interested in how AI tools connect to
+            the places where my work already lives.
+          </p>
+          <p>
+            I’ve used an MCP connection to let Antigravity work with my Notion workspace, with the
+            appropriate access and instructions. That means I can work with an agent across project
+            information and files instead of manually carrying everything between tools.
+          </p>
+          <p>
+            I’m also learning about APIs, which give software a way to request information or
+            actions from another application. I’m still building my understanding of how these
+            connections work, what access they need, and where they can fail. Those details matter
+            when a workflow touches someone else’s information or changes something in a live
+            system.
+          </p>
+          <p>
+            Another thing I’m experimenting with is being more thoughtful about usage. If an agent
+            needs to perform the same predictable operation over and over, I can ask it to explore
+            whether a small Python script might handle that part instead of repeatedly using the
+            model or making individual tool calls.
+          </p>
+          <p>
+            That won’t be the right answer every time. A script still needs to be checked, and the
+            setup needs to be worth the effort. But I like learning how to make the work more
+            efficient instead of letting an agent burn through resources because I didn’t stop to
+            consider another way.
+          </p>
+          <p>
+            I’ve been curious about how <strong>Gemini Notebook</strong> can work with selected
+            source material, too. There’s a concept called{' '}
+            <strong>retrieval-augmented generation</strong>, or RAG, where a system finds relevant
+            information from sources and uses it to help answer a question. I’m still learning the
+            details, but I’m interested in how approaches like this can make research more useful
+            and easier to trace back to its sources.
+          </p>
+        </section>
+
+        <!-- 06 WHERE I USE AI, AND WHERE I SLOW DOWN -->
+        <section id="use-and-slow-down" class="doc-block">
+          <h2>Where I use AI, and where I slow down</h2>
+
+          <figure class="essay-figure essay-figure--medium">
+            <img
+              src="/images/becoming-ai-native/06-use-and-slow-down.png"
+              alt="Toy Story Buzz Lightyear and Woody meme reading 'AI SLOP — AI SLOP EVERYWHERE' below examples of low-effort AI-generated images"
+              width="586"
+              height="587"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <p>
+            I use AI throughout my work, but I don’t want to use it thoughtlessly. These are some of
+            the distinctions I keep in mind:
+          </p>
+
+          <ul>
+            <li>
+              <strong>Where it helps me move faster:</strong> Research and synthesis, comparing
+              options, organizing information, preparing first drafts, repetitive tasks, working
+              through ideas, and building simple custom tools.
+            </li>
+            <li>
+              <strong>Where I take a closer look:</strong> Facts and sources, business decisions,
+              writing that represents a person or company, sensitive information, permissions, and
+              actions that affect other people.
+            </li>
+            <li>
+              <strong>Where I question the setup:</strong> If a task comes up repeatedly, I’ll look
+              at whether it should be automated. But I’ll also ask whether a checklist, a template,
+              or simply removing an unnecessary step would solve the problem more easily.
+            </li>
+          </ul>
+
+          <p>
+            A polished answer can still be wrong. A fast workflow can still take you in the wrong
+            direction. And an automation that nobody understands or maintains can create another
+            problem for the team.
+          </p>
+          <p>I want the work to be useful, understandable, and something we can stand behind.</p>
+        </section>
+
+        <!-- 07 LEARNING TO CHOOSE WELL -->
+        <section id="choosing-well" class="doc-block">
+          <h2>Learning to choose well</h2>
+
+          <p>
+            There is a <em>lot</em> out there. Models, agents, harnesses, subscriptions, new
+            releases, and people on X telling you that everything changed again this morning.
+          </p>
+          <p>
+            I enjoy reading through my feed and following the conversations. There are thoughtful
+            people sharing useful experiments and perspectives. But it can also get overwhelming,
+            especially when every new tool seems like something you’re supposed to try immediately.
+          </p>
+          <p>
+            I’m learning to come back to a few questions: What am I trying to do? What context does
+            the work need? Which tool is suitable for the task? And is there a simpler way to do
+            it?
+          </p>
+          <p>
+            Cost matters, too. Different models and tools use resources differently, and it’s easy
+            to spend more than necessary if you reach for the heaviest option every time. I’d rather
+            learn how to make thoughtful choices than collect subscriptions I barely use.
+          </p>
+        </section>
+
+        <!-- 08 STILL BECOMING -->
+        <section id="still-becoming" class="doc-block">
+          <h2>Still becoming</h2>
+
+          <p>
+            I called this page <em>Becoming AI-Native</em> for a reason. I’m still learning,
+            experimenting, and making sense of what all of this means for the way I work.
+          </p>
+          <p>
+            I don’t know exactly what the future of work will look like. I do know I’d rather meet
+            it with curiosity than spend all my time worrying about being left behind.
+          </p>
+        </section>
+      </article>
     </div>
   </section>
 </BaseLayout>
@@ -292,6 +368,30 @@ const learningModules = [
 <style>
   .page-hero {
     background-color: var(--color-paper-alt);
+  }
+
+  .page-hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .page-hero__top .eyebrow {
+    margin-bottom: 0;
+  }
+
+  .page-hero__source {
+    font-size: var(--text-xs);
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .page-hero__source:hover {
+    text-decoration: underline;
+    color: var(--color-ink);
   }
 
   .page-hero__title {
@@ -302,6 +402,7 @@ const learningModules = [
     font-size: var(--text-lg);
     max-width: 45rem;
     color: var(--color-ink-soft);
+    margin-bottom: 0;
   }
 
   .doc-layout {
@@ -355,6 +456,54 @@ const learningModules = [
     text-decoration: underline;
   }
 
+  /* Blog-style editorial prose (aligned with About & How I Work) */
+  .essay-prose {
+    max-width: 45rem;
+  }
+
+  .doc-intro {
+    padding-bottom: var(--space-10);
+    margin-bottom: var(--space-10);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .essay-prose h2 {
+    font-weight: 700;
+    margin-bottom: var(--space-5);
+  }
+
+  .essay-prose p {
+    font-size: 1.06rem;
+    line-height: 1.78;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-5);
+  }
+
+  .essay-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .essay-prose strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .essay-prose ul {
+    margin: 0 0 var(--space-5);
+    padding-left: 1.35rem;
+  }
+
+  .essay-prose li {
+    font-size: 1.04rem;
+    line-height: 1.74;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-3);
+  }
+
+  .essay-prose li:last-child {
+    margin-bottom: 0;
+  }
+
   .doc-block {
     padding-bottom: var(--space-12);
     margin-bottom: var(--space-12);
@@ -364,106 +513,87 @@ const learningModules = [
 
   .doc-block:last-of-type {
     border-bottom: none;
-    margin-bottom: var(--space-8);
-    padding-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: var(--space-4);
   }
 
-  .sub-k {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--color-accent);
-    margin-bottom: var(--space-2);
-  }
-
-  .gate-card--yes {
-    border-top: 4px solid var(--color-forest);
-  }
-
-  .gate-card--no {
-    border-top: 4px solid var(--color-accent);
-  }
-
-  .rule-box {
-    margin-top: var(--space-5);
-    border-left: 5px solid var(--color-cobalt);
-  }
-
-  .use-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    margin-top: var(--space-5);
-  }
-
-  .use-stack h3 {
-    font-size: 1.2rem;
-    margin-bottom: var(--space-2);
-  }
-
-  .use-stack p {
-    font-size: var(--text-sm);
-  }
-
-  .module-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    margin-top: var(--space-5);
-  }
-
-  .module-row {
-    display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    gap: var(--space-4);
-    padding: var(--space-4) var(--space-5);
+  /* Blog figures */
+  .essay-figure {
+    margin: 0 0 var(--space-6);
     background-color: var(--color-surface);
     border: 1.5px solid var(--color-ink);
     border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-brutal-sm);
+    overflow: hidden;
   }
 
-  .module-row__num {
-    font-size: var(--text-sm);
-    color: var(--color-cobalt);
-    font-weight: 500;
-    padding-top: 2px;
+  .essay-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  .module-row h3 {
-    font-size: 1.12rem;
-    margin-bottom: var(--space-1);
+  .essay-figure--medium {
+    max-width: 24rem;
+    margin-inline: auto;
   }
 
-  .module-row p {
-    font-size: var(--text-sm);
+  .essay-figure--compact {
+    max-width: 20.5rem;
+    margin-inline: auto;
   }
 
-  .doc-next {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-6);
-    padding: var(--space-8);
-    box-shadow: var(--shadow-brutal);
-    background-color: var(--color-surface);
+  .essay-figure--icon {
+    max-width: 11.5rem;
+    margin-inline: auto;
+    padding: var(--space-4);
+    background-color: #ffffff;
   }
 
-  .doc-next__label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-accent);
-    margin-bottom: var(--space-1);
+  .essay-figure--wide {
+    max-width: 100%;
+  }
+
+  .essay-figure--panel {
+    max-width: 30rem;
+    margin-inline: auto;
   }
 
   @media (max-width: 920px) {
     .doc-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .doc-toc {
       position: static;
+      min-width: 0;
+    }
+
+    .doc-toc__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.15rem var(--space-4);
+    }
+
+    .doc-toc__list li {
+      margin-bottom: 0;
+    }
+
+    .essay-prose {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .doc-toc__list {
+      grid-template-columns: 1fr;
+    }
+
+    .doc-intro,
+    .doc-block {
+      padding-bottom: var(--space-8);
+      margin-bottom: var(--space-8);
     }
   }
 </style>

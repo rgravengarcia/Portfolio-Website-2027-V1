@@ -864,6 +864,8 @@ const extrasCards = cards.filter((c) => c.section === 'Extras');
 
   .bk-prose :global(.bk-table-wrap) {
     overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
     margin: var(--space-5) 0;
     border: 2px solid var(--color-ink);
     border-radius: var(--radius-sm);
@@ -928,7 +930,7 @@ const extrasCards = cards.filter((c) => c.section === 'Extras');
 
   @media (max-width: 960px) {
     .bk-hero-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .bk-gallery {
@@ -938,19 +940,63 @@ const extrasCards = cards.filter((c) => c.section === 'Extras');
 
   @media (max-width: 640px) {
     .bk-gallery {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .bk-gallery--single {
       max-width: none;
     }
 
+    .bk-gamma-btn {
+      width: 100%;
+    }
+
+    .bk-modal {
+      padding: 0.5rem;
+    }
+
     .bk-modal__sheet {
-      max-height: 92vh;
+      max-height: 92dvh;
+      box-shadow: 4px 4px 0 var(--color-ink);
+    }
+
+    .bk-modal__header {
+      padding: var(--space-3) var(--space-4);
+      gap: var(--space-2);
+    }
+
+    .bk-modal__actions {
+      width: 100%;
+      justify-content: flex-end;
+    }
+
+    .bk-icon-btn,
+    .bk-close-btn {
+      min-height: 40px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.72rem;
+    }
+
+    .bk-modal__inner {
+      padding: var(--space-5) var(--space-4);
+    }
+
+    .bk-prose :global(.bk-toc) {
+      padding: var(--space-3) var(--space-4);
     }
 
     .bk-prose :global(.bk-toc__list) {
       grid-template-columns: 1fr;
+    }
+
+    .bk-prose :global(.bk-table th),
+    .bk-prose :global(.bk-table td) {
+      padding: 0.5rem 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .bk-prose :global(.bk-callout) {
+      padding: var(--space-3) var(--space-4);
     }
   }
 </style>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CalInlineEmbed from '../components/CalInlineEmbed.astro';
+import PixelChatBubbles from '../components/PixelChatBubbles.astro';
 import { SITE } from '../config/site';
 ---
 
@@ -10,19 +11,26 @@ import { SITE } from '../config/site';
 >
   <section class="section page-hero">
     <div class="container">
-      <p class="eyebrow">Contact // Choose Your Route</p>
-      <h1 class="page-hero__title">Start a conversation</h1>
-      <p class="page-hero__deck">
-        Pick whichever way works best for you. Book a low-pressure call, send a quick note through
-        the form, or reach out directly.
-      </p>
-      <div class="page-hero__status mono">
-        {SITE.availabilityItems.map((status) => (
-          <span class="hero-status-item">
-            <span class="hero-status-dot" aria-hidden="true"></span>
-            <span>{status}</span>
-          </span>
-        ))}
+      <div class="contact-hero">
+        <div class="contact-hero__art">
+          <PixelChatBubbles />
+        </div>
+        <div class="contact-hero__text">
+          <p class="eyebrow">Contact // Choose Your Route</p>
+          <h1 class="page-hero__title">Start a conversation</h1>
+          <p class="page-hero__deck">
+            Pick whichever way works best for you. Book a low-pressure call, send a quick note through
+            the form, or reach out directly.
+          </p>
+          <div class="page-hero__status mono">
+            {SITE.availabilityItems.map((status) => (
+              <span class="hero-status-item">
+                <span class="hero-status-dot" aria-hidden="true"></span>
+                <span>{status}</span>
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -299,6 +307,19 @@ import { SITE } from '../config/site';
 <style>
   .page-hero {
     background-color: var(--color-paper-alt);
+  }
+
+  .contact-hero {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    align-items: center;
+  }
+
+  .contact-hero__art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .page-hero__title {
@@ -599,11 +620,45 @@ import { SITE } from '../config/site';
   @media (max-width: 900px) {
     .choice-grid,
     .direct-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .contact-embed__iframe {
-      min-height: 640px;
+      min-height: 580px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .contact-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+
+    .contact-hero__art {
+      justify-content: flex-start;
+    }
+
+    .contact-hero__art :global(.pixel-chat) {
+      width: 7.5rem;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .choice-card,
+    .direct-card {
+      padding: var(--space-4);
+    }
+
+    .contact-embed__bar {
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .direct-box-body {
+      padding: var(--space-4);
+    }
+
+    .contact-embed__iframe {
+      min-height: 500px;
     }
   }
 </style>

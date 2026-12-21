@@ -1,6 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
+
+const toc = [
+  { id: 'the-problem', label: '01 · The Problem' },
+  { id: 'what-is-a-founders-associate', label: '02 · What It Is' },
+  { id: 'how-is-it-different', label: '03 · How It Differs' },
+  { id: 'ai-agents', label: '04 · Why Not AI Agents?' },
+  { id: 'when-to-hire', label: '05 · When to Hire' },
+  { id: 'what-great-looks-like', label: '06 · What Great Looks Like' },
+  { id: 'set-them-up-to-win', label: '07 · Setting Them Up to Win' },
+];
 ---
 
 <BaseLayout
@@ -9,31 +19,43 @@ import { SITE } from '../config/site';
   image="/images/what-is-a-founders-associate/01-problem.png"
   ogType="article"
 >
-  <article class="article-page">
-    <header class="section page-hero">
-      <div class="container container--prose">
-        <div class="page-hero__meta">
-          <span class="badge badge--green">Essay</span>
-          <span class="mono page-hero__byline">By {SITE.name}</span>
-          <a
-            href={SITE.links.substackArticle}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mono page-hero__source"
-            data-track="outbound_proof_click"
-            data-track-label="article_substack_original"
-          >
-            Also on Substack ↗
-          </a>
-        </div>
-        <h1 class="page-hero__title">What is a Founder’s Associate?</h1>
-        <p class="page-hero__subtitle">Who owns the work when the work has no owner?</p>
+  <section class="section page-hero">
+    <div class="container">
+      <div class="page-hero__top">
+        <p class="eyebrow">Essay · By {SITE.name}</p>
+        <a
+          href={SITE.links.substackArticle}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mono page-hero__source"
+          data-track="outbound_proof_click"
+          data-track-label="article_substack_original"
+        >
+          Also on Substack ↗
+        </a>
       </div>
-    </header>
+      <h1 class="page-hero__title">What is a Founder’s Associate?</h1>
+      <p class="page-hero__deck">Who owns the work when the work has no owner?</p>
+    </div>
+  </section>
 
-    <div class="section section--no-border article-body">
-      <div class="container container--prose">
-        <section class="article-section">
+  <section class="section section--no-border">
+    <div class="container doc-layout">
+      <aside class="doc-toc" aria-label="On this page">
+        <div class="doc-toc__box card">
+          <p class="mono doc-toc__title">On this page</p>
+          <ul class="doc-toc__list">
+            {toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <article class="doc-content essay-prose">
+        <section id="the-problem" class="doc-block">
           <h2>The problem you already know</h2>
 
           <figure class="article-figure">
@@ -87,9 +109,7 @@ import { SITE } from '../config/site';
           </blockquote>
         </section>
 
-        <hr class="article-divider" />
-
-        <section class="article-section">
+        <section id="what-is-a-founders-associate" class="doc-block">
           <h2>“So, what is a Founder’s Associate?”</h2>
 
           <figure class="article-figure article-figure--portrait">
@@ -133,9 +153,7 @@ import { SITE } from '../config/site';
           </ul>
         </section>
 
-        <hr class="article-divider" />
-
-        <section class="article-section">
+        <section id="how-is-it-different" class="doc-block">
           <h2>“How is that different from…”</h2>
 
           <figure class="article-figure article-figure--compact">
@@ -207,7 +225,7 @@ import { SITE } from '../config/site';
           </blockquote>
         </section>
 
-        <section class="article-section">
+        <section id="ai-agents" class="doc-block">
           <h2>“Can’t I just build AI Agents instead?”</h2>
 
           <figure class="article-figure article-figure--portrait">
@@ -266,9 +284,7 @@ import { SITE } from '../config/site';
           </p>
         </section>
 
-        <hr class="article-divider" />
-
-        <section class="article-section">
+        <section id="when-to-hire" class="doc-block">
           <h2>When should you hire one?</h2>
 
           <figure class="article-figure article-figure--small">
@@ -303,9 +319,7 @@ import { SITE } from '../config/site';
           </ul>
         </section>
 
-        <hr class="article-divider" />
-
-        <section class="article-section">
+        <section id="what-great-looks-like" class="doc-block">
           <h2>What a great one looks like</h2>
 
           <figure class="article-figure">
@@ -323,23 +337,23 @@ import { SITE } from '../config/site';
 
           <ul class="trait-list">
             <li>
-              ✅ <strong>No job is beneath them.</strong> Just as comfortable prepping an investor
+              <strong>No job is beneath them.</strong> Just as comfortable prepping an investor
               update as chasing a late vendor or walking a new hire through a rough first week.
             </li>
             <li>
-              ✅ <strong>Brings solutions, not just problems.</strong> Frames the issue, lays out
+              <strong>Brings solutions, not just problems.</strong> Frames the issue, lays out
               the options, and tells you what they’d do.
             </li>
             <li>
-              ✅ <strong>Pushes back (politely).</strong> Tells you early when something might not
+              <strong>Pushes back (politely).</strong> Tells you early when something might not
               work, instead of just saying yes.
             </li>
             <li>
-              ✅ <strong>Leaves things better than they found them.</strong> Builds a simple system,
+              <strong>Leaves things better than they found them.</strong> Builds a simple system,
               then hands it off instead of hoarding the work.
             </li>
             <li>
-              ✅ <strong>Handles sensitive context well.</strong> You’re letting them into real
+              <strong>Handles sensitive context well.</strong> You’re letting them into real
               numbers, hiring calls, and candid conversations. Discretion isn’t optional.
             </li>
           </ul>
@@ -351,9 +365,7 @@ import { SITE } from '../config/site';
           </p>
         </section>
 
-        <hr class="article-divider" />
-
-        <section class="article-section">
+        <section id="set-them-up-to-win" class="doc-block">
           <h2>How to set them up to win</h2>
 
           <figure class="article-figure">
@@ -397,11 +409,9 @@ import { SITE } from '../config/site';
           <p class="article-closing">
             If a Founder’s Associate sounds like what you currently need,
             <a
-              href={SITE.links.calLink}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact/"
               data-track="contact_cta_click"
-              data-track-label="article_lets_talk_cal"
+              data-track-label="article_lets_talk_contact"
             >
               <strong>let’s talk</strong>
             </a>.
@@ -412,45 +422,40 @@ import { SITE } from '../config/site';
           <div>
             <p class="mono article-footer-nav__label">Continue Exploring</p>
             <p class="article-footer-nav__copy">
-              See how I apply these principles in practice, or reach out directly.
+              See how I apply these principles in practice:
             </p>
           </div>
           <div class="btn-group">
             <a href="/how-i-work/" class="btn btn--secondary">See How I Work →</a>
-            <a href="/contact/" class="btn btn--primary">Contact →</a>
           </div>
         </nav>
-      </div>
+      </article>
     </div>
-  </article>
+  </section>
 </BaseLayout>
 
 <style>
   .page-hero {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
     background-color: var(--color-paper-alt);
   }
 
-  .page-hero__meta {
+  .page-hero__top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-3);
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-2);
   }
 
-  .page-hero__byline {
-    font-size: var(--text-xs);
-    color: var(--color-ink-muted);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  .page-hero__top .eyebrow {
+    margin-bottom: 0;
   }
 
   .page-hero__source {
     font-size: var(--text-xs);
     color: var(--color-accent);
     text-decoration: none;
-    margin-left: auto;
   }
 
   .page-hero__source:hover {
@@ -459,51 +464,124 @@ import { SITE } from '../config/site';
   }
 
   .page-hero__title {
-    margin-bottom: var(--space-3);
-  }
-
-  .page-hero__subtitle {
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-    color: var(--color-ink-soft);
-    line-height: 1.35;
-    margin: 0;
-  }
-
-  .article-body {
-    padding-block: clamp(2.25rem, 5vw, 3.75rem) clamp(3rem, 6vw, 5rem);
-  }
-
-  .article-section {
-    margin-bottom: var(--space-8);
-  }
-
-  .article-section h2 {
-    margin-bottom: var(--space-5);
-  }
-
-  .article-section p {
-    font-size: 1.04rem;
-    line-height: 1.72;
     margin-bottom: var(--space-4);
   }
 
-  .article-section strong {
+  .page-hero__deck {
+    font-size: var(--text-lg);
+    max-width: 45rem;
+    color: var(--color-ink-soft);
+    margin-bottom: 0;
+  }
+
+  .doc-layout {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .doc-toc {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .doc-toc__box {
+    padding: var(--space-5);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+
+  .doc-toc__title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .doc-toc__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .doc-toc__list li {
+    margin-bottom: var(--space-2);
+  }
+
+  .doc-toc__list a {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    display: block;
+    padding-block: 0.25rem;
+  }
+
+  .doc-toc__list a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .essay-prose {
+    max-width: 45rem;
+  }
+
+  .doc-block {
+    padding-bottom: var(--space-12);
+    margin-bottom: var(--space-12);
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: 6rem;
+  }
+
+  .doc-block:last-of-type {
+    border-bottom: none;
+    margin-bottom: var(--space-8);
+    padding-bottom: 0;
+  }
+
+  .essay-prose h2 {
+    font-weight: 700;
+    margin-bottom: var(--space-5);
+  }
+
+  .essay-prose p {
+    font-size: 1.06rem;
+    line-height: 1.78;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-5);
+  }
+
+  .essay-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .essay-prose strong {
     color: var(--color-ink);
     font-weight: 600;
   }
 
-  .article-section ul,
-  .article-section ol {
-    margin: 0 0 var(--space-5);
-    padding-left: 1.3rem;
+  .essay-prose a strong {
+    color: inherit;
   }
 
-  .article-section li {
-    font-size: 1.02rem;
-    line-height: 1.68;
+  .essay-prose ul,
+  .essay-prose ol {
+    margin: 0 0 var(--space-5);
+    padding-left: 1.35rem;
+  }
+
+  .essay-prose li {
+    font-size: 1.04rem;
+    line-height: 1.74;
     color: var(--color-ink-soft);
     margin-bottom: var(--space-3);
+  }
+
+  .essay-prose li:last-child {
+    margin-bottom: 0;
   }
 
   .role-compare-list > li {
@@ -519,9 +597,8 @@ import { SITE } from '../config/site';
     margin-bottom: var(--space-1);
   }
 
-  .trait-list {
-    list-style: none;
-    padding-left: 0;
+  .trait-list strong {
+    color: var(--color-forest);
   }
 
   .article-subheading {
@@ -576,14 +653,15 @@ import { SITE } from '../config/site';
   .article-pullquote {
     margin: var(--space-7) 0;
     padding: var(--space-5) var(--space-6);
-    background-color: var(--color-accent-tint);
-    border: 1.5px solid var(--color-accent-border);
-    border-left: 4px solid var(--color-accent);
+    background-color: var(--color-forest-tint);
+    border: 1.5px solid var(--color-forest);
+    border-left: 4px solid var(--color-forest);
     border-radius: var(--radius-sm);
   }
 
   .article-pullquote p {
     font-family: var(--font-display);
+    font-style: italic;
     font-size: clamp(1.18rem, 2vw, 1.4rem);
     color: var(--color-ink);
     line-height: 1.35;
@@ -624,9 +702,50 @@ import { SITE } from '../config/site';
     margin: 0;
   }
 
+  @media (max-width: 920px) {
+    .doc-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .doc-toc {
+      position: static;
+      min-width: 0;
+    }
+
+    .doc-toc__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.15rem var(--space-4);
+    }
+
+    .doc-toc__list li {
+      margin-bottom: 0;
+    }
+
+    .essay-prose {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+
   @media (max-width: 640px) {
     .page-hero__source {
       margin-left: 0;
+    }
+
+    .doc-toc__list {
+      grid-template-columns: 1fr;
+    }
+
+    .doc-block {
+      padding-bottom: var(--space-8);
+      margin-bottom: var(--space-8);
+    }
+
+    .article-callout,
+    .article-pullquote,
+    .article-footer-nav {
+      padding: var(--space-4);
     }
   }
 </style>

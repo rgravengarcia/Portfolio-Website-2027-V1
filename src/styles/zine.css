@@ -265,12 +265,14 @@ a:hover {
   justify-content: center;
   gap: 0.55rem;
   min-height: 46px;
+  max-width: 100%;
   padding: 0.78rem 1.45rem;
   font-family: var(--z-font-mono);
   font-size: 0.84rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  text-align: center;
   text-decoration: none;
   border: 2px solid var(--z-ink);
   border-radius: var(--z-radius);

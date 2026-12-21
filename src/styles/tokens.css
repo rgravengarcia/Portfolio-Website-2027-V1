@@ -51,9 +51,9 @@
   --text-base: 1.03rem;
   --text-lg: 1.18rem;
   --text-xl: 1.38rem;
-  --text-2xl: clamp(1.6rem, 2.5vw, 2.05rem);
-  --text-3xl: clamp(2rem, 3.6vw, 2.75rem);
-  --text-4xl: clamp(2.45rem, 5vw, 3.85rem);
+  --text-2xl: clamp(1.45rem, 2.8vw, 2.05rem);
+  --text-3xl: clamp(1.65rem, 3.6vw, 2.75rem);
+  --text-4xl: clamp(1.85rem, 5.2vw, 3.85rem);
 
   /* Spacing */
   --space-1: 0.25rem;

@@ -286,6 +286,7 @@ const currentYear = new Date().getFullYear();
     gap: 0.75rem;
     text-decoration: none;
     color: var(--z-ink);
+    min-width: 0;
   }
 
   .z-brand__mark {
@@ -352,6 +353,7 @@ const currentYear = new Date().getFullYear();
     text-transform: uppercase;
     letter-spacing: 0.06em;
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .z-nav__list {
@@ -686,6 +688,9 @@ const currentYear = new Date().getFullYear();
       top: 100%;
       left: 0;
       right: 0;
+      max-height: calc(100dvh - 4.5rem);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background-color: var(--z-paper);
       border-bottom: 2px solid var(--z-ink);
       padding: 1rem clamp(1.1rem, 4vw, 2.5rem) 1.5rem;
@@ -740,6 +745,35 @@ const currentYear = new Date().getFullYear();
     .z-footer__grid {
       grid-template-columns: 1fr;
       gap: 2rem;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .z-header__inner {
+      gap: 0.6rem;
+    }
+
+    .z-brand {
+      gap: 0.55rem;
+    }
+
+    .z-brand__mark {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    .z-brand__name {
+      font-size: 1.06rem;
+    }
+
+    .z-brand__role {
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+    }
+
+    .z-nav-toggle {
+      padding: 0.4rem 0.65rem;
+      font-size: 0.7rem;
     }
   }
 </style>

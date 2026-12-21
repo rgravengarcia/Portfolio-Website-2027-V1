@@ -703,7 +703,7 @@ const headFrames = [
             }
           });
         },
-        { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
       );
       cutouts.forEach((el) => io.observe(el));
     }
@@ -865,13 +865,14 @@ const headFrames = [
   .z-hero__lead-line {
     font-family: var(--z-font-poster);
     font-weight: 400;
-    font-size: clamp(2.85rem, 6.4vw, 5.1rem);
-    line-height: 0.95;
+    font-size: clamp(2.05rem, 6.4vw, 5.1rem);
+    line-height: 0.96;
     letter-spacing: -0.025em;
     color: var(--z-ink);
     margin: 0;
     text-transform: uppercase;
     text-shadow: 4px 4px 0 var(--z-mustard);
+    overflow-wrap: break-word;
   }
 
   .z-hero__identity {
@@ -922,6 +923,7 @@ const headFrames = [
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
     padding: 1.25rem;
   }
 
@@ -1847,12 +1849,18 @@ const headFrames = [
     .z-hero__grid,
     .z-value__grid,
     .z-about__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .z-hero__stage {
+      width: 100%;
       max-width: 24rem;
       margin-inline: auto;
+    }
+
+    .z-head-tracker {
+      width: 100%;
+      max-width: 22rem;
     }
 
     .z-hero__raven {
@@ -1865,7 +1873,7 @@ const headFrames = [
     .z-work-grid,
     .z-dive-spread,
     .z-testimonial {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .z-testimonial__left {
@@ -1882,6 +1890,152 @@ const headFrames = [
     .z-dive__pixel {
       width: 4.25rem;
       height: 4.25rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .z-section {
+      padding-block: clamp(2.5rem, 7vw, 3.5rem);
+    }
+
+    .z-hero {
+      padding-block: 1.75rem 2.75rem;
+    }
+
+    .z-hero__shell {
+      padding-block: 1rem;
+    }
+
+    .z-hero__stack {
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .z-hero__stage {
+      padding: 0.9rem;
+      max-width: 20.5rem;
+    }
+
+    .z-hero__color-block {
+      inset: 1.1rem 0.2rem 0.2rem 1.35rem;
+    }
+
+    .z-hero__halftone-block {
+      inset: 0.2rem 1.35rem 1.1rem 0.2rem;
+    }
+
+    .z-head-tracker {
+      box-shadow: var(--z-shadow);
+    }
+
+    .z-hero__raven {
+      width: 6.75rem;
+      right: 0;
+      bottom: -0.75rem;
+    }
+
+    .z-selfie-cutout {
+      width: 100%;
+      max-width: 19rem;
+      padding-right: 10px;
+      padding-bottom: 10px;
+    }
+
+    .z-selfie-cutout__backing {
+      inset: 10px 0 0 10px;
+    }
+
+    .z-video-sleeve {
+      box-shadow: var(--z-shadow);
+      padding: 1rem;
+    }
+
+    .z-work-card {
+      box-shadow: var(--z-shadow);
+    }
+
+    .z-testimonial {
+      padding: 1.35rem;
+      box-shadow: 4px 4px 0 var(--z-cobalt);
+    }
+
+    .z-testimonial__bigquote {
+      font-size: 7rem;
+      top: -1rem;
+      right: 0.75rem;
+    }
+
+    .z-dive-card {
+      padding: 1.35rem 1.25rem;
+    }
+
+    .z-cta-poster {
+      grid-template-columns: 10px minmax(0, 1fr);
+      box-shadow: 5px 5px 0 var(--z-vermilion);
+    }
+
+    .z-cta-poster__inner {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .z-cta-poster__watermark {
+      width: 6.5rem;
+      right: 0.75rem;
+      bottom: 0.5rem;
+      opacity: 0.06;
+    }
+
+    .z-faq-item__q {
+      padding: 1rem 1.1rem;
+      font-size: 1.06rem;
+    }
+
+    .z-faq-item__a {
+      padding: 0.95rem 1.1rem 1.15rem;
+    }
+
+    .z-faq-item__link {
+      white-space: normal;
+      display: inline-block;
+      margin-top: 0.35rem;
+    }
+
+    .z-about__collage {
+      padding: 1rem 0.25rem 2.25rem;
+    }
+
+    .z-desk-print {
+      box-shadow: var(--z-shadow);
+    }
+
+    .z-about__raven {
+      left: 0;
+      bottom: -0.45rem;
+      width: 6rem;
+    }
+
+    .z-about__rg {
+      right: 0.15rem;
+      top: -0.35rem;
+      width: 3rem;
+    }
+
+    .z-contact-box {
+      padding: 1.25rem;
+      outline-offset: -6px;
+      box-shadow: var(--z-shadow);
+    }
+
+    .z-contact-box__right {
+      align-items: flex-start;
+    }
+
+    .z-postage {
+      display: none;
+    }
+
+    .z-contact-box__iframe {
+      min-height: 480px;
     }
   }
 </style>
