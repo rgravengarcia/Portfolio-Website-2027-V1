@@ -1616,6 +1616,12 @@ const headFrames = [
     color: var(--z-ink);
     cursor: pointer;
     list-style: none;
+    transition: background-color 110ms steps(2);
+  }
+
+  .z-faq-item__q:hover,
+  .z-faq-item__q:focus-visible {
+    background-color: var(--z-mustard-tint);
   }
 
   .z-faq-item__q::-webkit-details-marker {
