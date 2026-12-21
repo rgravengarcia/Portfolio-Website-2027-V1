@@ -48,53 +48,53 @@ export interface NavItem {
 export const NAV_ITEMS: readonly NavItem[] = [
   {
     label: 'How I Work',
-    href: '/how-i-work',
+    href: '/how-i-work/',
     description: 'operating rhythm, strengths, and boundaries',
   },
   {
     label: 'Exp + Side Projects',
-    href: '/exp-and-side-projects',
+    href: '/exp-and-side-projects/',
     children: [
       {
         label: 'Boss Kanin Case Study',
-        href: '/boss-kanin',
+        href: '/boss-kanin/',
         description: 'simulated cpg startup investigation',
       },
       {
         label: 'Becoming AI-Native',
-        href: '/becoming-ai-native',
+        href: '/becoming-ai-native/',
         description: 'discovering new ways of working',
       },
       {
         label: 'What is a Founder’s Associate?',
-        href: '/what-is-a-founders-associate',
+        href: '/what-is-a-founders-associate/',
         description: 'role breakdown and hiring guide',
       },
       {
         label: 'Essays & Playbooks',
-        href: '/playbooks',
+        href: '/playbooks/',
         description: 'operator notes and substack archive',
       },
       {
         label: 'Credentials Kit',
-        href: '/credentials-kit',
+        href: '/credentials-kit/',
         description: 'skills, certs, and references',
       },
     ],
   },
   {
     label: 'How I Made This',
-    href: '/how-i-made-this-website',
+    href: '/how-i-made-this-website/',
     description: 'specs, ai workflow, and build log for this site',
   },
   {
     label: 'About',
-    href: '/about',
+    href: '/about/',
     description: 'background, mindset, and life outside work',
   },
   {
     label: 'Contact',
-    href: '/contact',
+    href: '/contact/',
     description: 'book a call, use the form, or message directly',
   },
 ];

@@ -12,16 +12,17 @@ export interface Props {
 const {
   title = SITE.defaultTitle,
   description = SITE.defaultDescription,
-  image = SITE.ogImage,
   ogType = 'website',
   noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, SITE.url).toString();
-const ogImageURL = new URL(image, SITE.url).toString();
-const ogImageType = image.endsWith('.png')
+const ogTitle = SITE.defaultTitle;
+const ogDescription = SITE.defaultDescription;
+const ogImageURL = new URL(SITE.ogImage, SITE.url).toString();
+const ogImageType = SITE.ogImage.endsWith('.png')
   ? 'image/png'
-  : image.endsWith('.webp')
+  : SITE.ogImage.endsWith('.webp')
     ? 'image/webp'
     : 'image/jpeg';
 const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
@@ -64,8 +65,8 @@ const personSchema = {
 <!-- Open Graph -->
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE.name} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={ogImageURL} />
 <meta property="og:image:type" content={ogImageType} />
@@ -75,8 +76,8 @@ const personSchema = {
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={ogDescription} />
 <meta name="twitter:image" content={ogImageURL} />
 <meta name="twitter:image:alt" content={SITE.ogImageAlt} />
 

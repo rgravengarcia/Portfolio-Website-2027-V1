@@ -63,15 +63,6 @@ async function main() {
     <line x1="1064" y1="50" x2="1064" y2="586"/>
   </g>
 
-  <!-- Risograph vermilion sun/disc + cobalt registration target behind portrait -->
-  <circle cx="1045" cy="175" r="78" fill="#D94426" fill-opacity="0.88"/>
-  <g stroke="#2B4C8C" stroke-width="2" fill="none" stroke-opacity="0.75">
-    <circle cx="1045" cy="175" r="42"/>
-    <circle cx="1045" cy="175" r="20"/>
-    <line x1="1045" y1="82" x2="1045" y2="268"/>
-    <line x1="952" y1="175" x2="1138" y2="175"/>
-  </g>
-
   <!-- Stamp pill badge (offset next to RG logo) -->
   <rect x="148" y="96" width="268" height="36" rx="2" fill="#F6D5C8" stroke="#D94426" stroke-width="2"/>
   <text x="282" y="120" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" letter-spacing="1.8" fill="#1F1D1A">FOUNDER&#39;S ASSOCIATE</text>
@@ -85,7 +76,7 @@ async function main() {
 
   <!-- Identity / Subcopy -->
   <text x="86" y="408" font-family="'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#1F1D1A">Raven Garcia</text>
-  <text x="86" y="446" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="400" fill="#4A453E">Hands-on, high-agency generalist for</text>
+  <text x="86" y="446" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="400" fill="#4A453E">A high-agency startup generalist for</text>
   <text x="86" y="476" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="400" fill="#4A453E">early-stage &amp; zero-to-one teams.</text>
 
   <!-- Bottom divider & URL -->
