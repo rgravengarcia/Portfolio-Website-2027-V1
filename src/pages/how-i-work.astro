@@ -542,6 +542,35 @@ const fitCards: ExpandableCard[] = [
     sectionLabel: 'A Good Fit Goes Both Ways',
     title: 'Where I Do My Best Work',
     accent: 'forest',
+    intro:
+      'I’m drawn to early-stage companies where a founder and a small team are building, learning, and figuring things out as they go.',
+    itemsHeading: 'You might be at a point where',
+    items: [
+      {
+        heading: 'A few important things keep waiting',
+        paragraphs: [
+          'There are ideas you want to explore or projects you’d like to get moving, but the day-to-day work keeps taking precedence.',
+        ],
+      },
+      {
+        heading: 'You need support across a few areas',
+        paragraphs: [
+          'There’s enough work to benefit from another person, even if it doesn’t yet add up to a full-time role in any one function.',
+        ],
+      },
+      {
+        heading: 'You’re ready to bring someone closer to the business',
+        paragraphs: [
+          'You have a sense of what you want to make progress on and are willing to make time, especially at the beginning, to help another person understand the business and find their footing.',
+        ],
+      },
+    ],
+    closing: {
+      heading: 'No polished playbook required',
+      paragraphs: [
+        'You don’t need a perfect plan or a polished set of processes. We can start by talking about where things stand and what kind of help would be most useful.',
+      ],
+    },
   },
   {
     slug: 'when-we-might-not-be-the-right-fit',
@@ -549,6 +578,35 @@ const fitCards: ExpandableCard[] = [
     sectionLabel: 'A Good Fit Goes Both Ways',
     title: 'When We Might Not Be the Right Fit',
     accent: 'vermilion',
+    intro:
+      'Different stages call for different kinds of help. I want working together to actually make sense for you, so here are a few cases where another role, or a smaller starting point, might serve you better.',
+    itemsHeading: 'When another option may serve you better',
+    items: [
+      {
+        heading: 'Your main need is dedicated administrative support',
+        paragraphs: [
+          'If you’re primarily looking for someone to manage your calendar, inbox, travel, or personal logistics, an executive assistant will usually be a better fit. I’m always happy to pitch in with practical tasks as part of a broader role.',
+        ],
+      },
+      {
+        heading: 'You need a specialist to own one function',
+        paragraphs: [
+          'If the work calls for deep expertise in a single area, like legal, accounting, or software engineering, it’s worth hiring someone whose career is built around that craft.',
+        ],
+      },
+      {
+        heading: 'You don’t have the bandwidth to bring someone in just yet',
+        paragraphs: [
+          'Early-stage priorities shift all the time, and that’s completely normal. What helps is having a bit of time upfront to share context so I can get my bearings. If things are too full for that right now, starting with one small, defined project is often an easier way to test the waters.',
+        ],
+      },
+      {
+        heading: 'The role needs someone on real-time standby all day',
+        paragraphs: [
+          'Urgent things come up, and I get that. For ongoing work, though, I do my best thinking in an async-first setup with agreed overlap hours. If the role really requires someone glued to messages around the clock, we’d probably both feel the friction.',
+        ],
+      },
+    ],
   },
 ];
 
@@ -585,7 +643,7 @@ const toolNotes = [
 
 <BaseLayout
   title="How I Work | Raven Garcia"
-  description="A quick glance about how I think, how I work, and what it’s like to work together."
+  description="A quick glance at how I think, how I work, and what it’s like to work together."
   ogType="article"
 >
   <div class="hiw-page" id="hiw-page-root">
@@ -613,7 +671,7 @@ const toolNotes = [
             <p class="eyebrow">How I Work // A Head Start</p>
             <h1 class="page-hero__title">How I Work</h1>
             <p class="page-hero__deck">
-              A quick glance about how I think, how I work, and what it’s like to work together.
+              A quick glance at how I think, how I work, and what it’s like to work together.
             </p>
           </div>
         </div>
@@ -1353,15 +1411,6 @@ const toolNotes = [
                 )}
               </div>
             ))}
-
-          <div class="hiw-modal__placeholder" id="hiw-modal-placeholder" hidden>
-            <p class="hiw-modal__placeholder-lead">
-              Deeper notes for this section are being written next.
-            </p>
-            <p class="hiw-modal__placeholder-note">
-              This floating panel is ready to hold the full details once we draft them together.
-            </p>
-          </div>
         </div>
       </div>
     </div>
@@ -1376,7 +1425,6 @@ const toolNotes = [
   const sectionEl = document.getElementById('hiw-modal-section');
   const counterEl = document.getElementById('hiw-modal-counter');
   const scrollEl = document.getElementById('hiw-modal-scroll');
-  const placeholderEl = document.getElementById('hiw-modal-placeholder');
   const panels = Array.from(document.querySelectorAll('[data-hiw-panel]'));
   const prevBtn = document.getElementById('hiw-prev');
   const nextBtn = document.getElementById('hiw-next');
@@ -1399,12 +1447,10 @@ const toolNotes = [
     sectionEl.textContent = card.sectionLabel;
     counterEl.textContent = `${activeGroupIndex + 1} / ${activeGroupCards.length}`;
 
-    let matchedPanel = false;
     panels.forEach((panel) => {
       const isMatch = panel.getAttribute('data-hiw-panel') === slug;
       panel.hidden = !isMatch;
       if (isMatch) {
-        matchedPanel = true;
         panel.querySelectorAll('details[open]').forEach((detailsEl) => {
           detailsEl.removeAttribute('open');
         });
@@ -1416,9 +1462,6 @@ const toolNotes = [
         });
       }
     });
-    if (placeholderEl) {
-      placeholderEl.hidden = matchedPanel;
-    }
 
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1452,9 +1495,9 @@ const toolNotes = [
     if (!sheet) return [];
     return Array.from(
       sheet.querySelectorAll(
-        'button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        'button:not([disabled]), a[href], summary, input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
       )
-    );
+    ).filter((el) => !el.closest('[hidden]'));
   }
 
   document.querySelectorAll('[data-hiw-open]').forEach((btn) => {
@@ -2115,8 +2158,7 @@ const toolNotes = [
     border-bottom: 2px solid var(--color-ink);
   }
 
-  .hiw-modal__panel[hidden],
-  .hiw-modal__placeholder[hidden] {
+  .hiw-modal__panel[hidden] {
     display: none;
   }
 
@@ -2318,8 +2360,18 @@ const toolNotes = [
     box-shadow: 5px 5px 0 var(--color-forest);
   }
 
+  .hiw-modal__panel--forest .hiw-modal__subhead,
+  .hiw-modal__panel--forest .hiw-accordion__q,
+  .hiw-modal__panel--forest .hiw-accordion__a p {
+    color: var(--color-forest);
+  }
+
   .hiw-modal__panel--vermilion .hiw-accordion[open] {
     box-shadow: 5px 5px 0 var(--color-accent);
+  }
+
+  .hiw-modal__panel--vermilion .hiw-modal__subhead {
+    color: var(--color-accent);
   }
 
   .hiw-accordion__q {
@@ -2357,27 +2409,6 @@ const toolNotes = [
   }
 
   .hiw-accordion__a p:last-child {
-    margin-bottom: 0;
-  }
-
-  .hiw-modal__placeholder {
-    padding: var(--space-6);
-    background-color: var(--color-paper);
-    border: 1.5px dashed var(--color-border-strong);
-    border-radius: var(--radius-sm);
-  }
-
-  .hiw-modal__placeholder-lead {
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 700;
-    color: var(--color-ink);
-    margin-bottom: var(--space-2);
-  }
-
-  .hiw-modal__placeholder-note {
-    font-size: var(--text-sm);
-    color: var(--color-ink-muted);
     margin-bottom: 0;
   }
 
