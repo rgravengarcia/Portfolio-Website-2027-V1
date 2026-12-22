@@ -1,0 +1,86 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+}
+
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="section page-hero">
+  <div class="container">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="page-hero__title">{title}</h1>
+  </div>
+</section>
+
+<section class="section section--no-border">
+  <div class="container">
+    <div class="card construction-card">
+      <div class="construction-card__meta">
+        <span class="badge badge--mustard">Under Construction</span>
+        <span class="mono construction-card__status">Status // Coming Soon</span>
+      </div>
+      <h2>This page is currently under construction.</h2>
+      <p>
+        It is being rebuilt from scratch and will be published here soon. In the meantime, you can
+        explore the rest of the site or reach out directly.
+      </p>
+      <div class="btn-group">
+        <a href="/" class="btn btn--primary">Back to Home →</a>
+        <a href="/contact/" class="btn btn--secondary">Contact Raven →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background-color: var(--color-paper-alt);
+  }
+
+  .page-hero__title {
+    margin-bottom: 0;
+  }
+
+  .construction-card {
+    max-width: 46rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-left: 6px solid var(--color-mustard);
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .construction-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .badge--mustard {
+    background-color: var(--color-mustard);
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  .construction-card__status {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+  }
+
+  .construction-card h2 {
+    margin-bottom: var(--space-4);
+    font-size: clamp(1.35rem, 2.8vw, 2rem);
+  }
+
+  .construction-card p {
+    max-width: 38rem;
+    margin-bottom: var(--space-6);
+    color: var(--color-ink-soft);
+  }
+</style>
